@@ -17,10 +17,6 @@ export interface AutomationRepo {
   stack: string[];
   /** Two or three sentences on what the system does and how it is wired */
   summary: string;
-  /** Optional pricing or scope note shown under the summary */
-  note?: string;
-  /** Optional link for a word inside the note */
-  noteLink?: { text: string; href: string };
   /** Link to the repo (or live build, when a repo is not public) */
   repoUrl: string;
   /** Override the card's link label */
@@ -80,8 +76,6 @@ export const automationRepos: AutomationRepo[] = [
     stack: ['n8n', 'Google Sheets', 'Discord', 'Gmail'],
     summary:
       'One submit writes the row, posts a Discord alert and emails the lead a confirmation, with contact windows in their own timezone. Live on this site.',
-    note: 'Single channel and omnichannel (voice + SMS + chat) are both possible. They are priced separately because they are different builds.',
-    noteLink: { text: 'omnichannel', href: '/omnichannel-receptionist/' },
     repoUrl: '/lead-intake/',
     linkLabel: 'View the build',
     featured: true,

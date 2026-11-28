@@ -1,18 +1,6 @@
 ---
 import { featuredAutomationRepos } from '../data/projects';
 
-const base = import.meta.env.BASE_URL;
-
-/** Split a note around an optional link so one word can point at another build. */
-const noteSegments = (note: string, link?: { text: string; href: string }) => {
-  if (!link || !note.includes(link.text)) return [{ text: note }];
-  const parts = note.split(link.text);
-  return parts.flatMap((part, i) => {
-    const segments: { text: string; href?: string }[] = [{ text: part }];
-    if (i < parts.length - 1) segments.push({ text: link.text, href: link.href });
-    return segments;
-  });
-};
 ---
 
 <section class="section" id="work">
@@ -46,17 +34,6 @@ const noteSegments = (note: string, link?: { text: string; href: string }) => {
 
               <p class="repo-summary">{repo.summary}</p>
 
-              {repo.note && (
-                <p class="repo-note">
-                  {noteSegments(repo.note, repo.noteLink).map((segment) =>
-                    segment.href ? (
-                      <a href={base + segment.href.replace(/^\//, '')}>{segment.text}</a>
-                    ) : (
-                      segment.text
-                    )
-                  )}
-                </p>
-              )}
 
               <ul class="repo-stack" aria-label="Stack">
                 {repo.stack.map((tool) => <li class="tag">{tool}</li>)}
@@ -193,25 +170,8 @@ const noteSegments = (note: string, link?: { text: string; href: string }) => {
     line-height: 1.6;
   }
 
-  .repo-note {
-    padding-left: 0.8rem;
-    border-left: 2px solid color-mix(in srgb, var(--hue) 55%, transparent);
-    color: var(--ink-soft);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    line-height: 1.5;
-  }
 
-  .repo-note a {
-    color: var(--accent);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
 
-  .repo-note a:hover {
-    color: var(--accent-hover);
-  }
 
   .repo-stack {
     display: flex;
