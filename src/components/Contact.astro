@@ -1,7 +1,7 @@
 ---
 import { siteConfig } from '../data/projects';
+import DemoSlideshow from './DemoSlideshow.astro';
 
-const { extrasUrl } = Astro.props;
 const calUrl = siteConfig.calendarUrl;
 const calLink = calUrl.replace(/^https?:\/\/(app\.)?cal\.com\//, '');
 const eventTypeId = siteConfig.calendarEventTypeId;
@@ -106,10 +106,11 @@ const calTimeZone = siteConfig.calendarTimeZone;
       </noscript>
       </div>
 
-      {extrasUrl && (
-        <a class="btn btn-primary more-me" href={extrasUrl}>More of Me →</a>
-      )}
     </div>
+  </div>
+
+  <div class="container">
+    <DemoSlideshow />
   </div>
 </section>
 

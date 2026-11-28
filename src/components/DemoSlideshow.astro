@@ -1,0 +1,297 @@
+---
+const demos = [
+  {
+    name: "Heiter's Heating & Cooling",
+    kind: 'Heating & cooling',
+    line: 'A 2am emergency call, an online booking, and an invoice that chases itself.',
+    href: '/demo/furnaceworks/',
+    image: '/websites/furnaceworks.jpg',
+  },
+  {
+    name: "Mr Tow's Towing Service",
+    kind: 'Towing & recovery',
+    line: 'Phone-first dispatch for stranded drivers, one monthly statement for fleet accounts.',
+    href: '/demo/redline-towing/',
+    image: '/websites/redline-towing.jpg',
+  },
+  {
+    name: "Cab's Cabin",
+    kind: 'Cabin rental',
+    line: 'An availability checker that answers before the guest closes the tab.',
+    href: '/demo/fernhollow/',
+    image: '/websites/fernhollow.jpg',
+  },
+  {
+    name: "Dr. D's Dentistry",
+    kind: 'Dental practice',
+    line: 'Text-first intake and reminders that keep the chair full without a phone tree.',
+    href: '/demo/lumen-dental/',
+    image: '/websites/lumen-dental.jpg',
+  },
+];
+---
+
+<section class="ds" data-ds aria-label="Demo builds slideshow">
+  <div class="ds-head">
+    <h3 class="ds-title">Demo builds</h3>
+    <p class="ds-lede">Four fictional businesses, real booking and request flows.</p>
+  </div>
+
+  <div class="ds-stage" data-ds-stage>
+    {demos.map((demo, i) => (
+      <article class="ds-slide" data-ds-slide data-index={i} class:list={[i === 0 && 'is-active']}>
+        <img
+          class="ds-shot"
+          src={demo.image}
+          alt={`Preview of the ${demo.name} demo site`}
+          width="1200"
+          height="780"
+          loading={i === 0 ? 'eager' : 'lazy'}
+        />
+        <div class="ds-body">
+          <p class="ds-kind">{demo.kind}</p>
+          <h4 class="ds-name">{demo.name}</h4>
+          <p class="ds-line">{demo.line}</p>
+          <a class="ds-link" href={demo.href}>
+            Open the demo
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="ds-controls">
+    <button type="button" class="ds-btn" data-ds-prev aria-label="Previous slide">←</button>
+    <div class="ds-dots" role="tablist" aria-label="Slides">
+      {demos.map((_, i) => (
+        <button
+          type="button"
+          class:list={['ds-dot', i === 0 && 'is-active']}
+          data-ds-dot={i}
+          aria-label={`Slide ${i + 1}`}
+        />
+      ))}
+    </div>
+    <button type="button" class="ds-btn" data-ds-next aria-label="Next slide">→</button>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const root = document.querySelector('[data-ds]');
+    if (!root) return;
+    const slides = Array.from(root.querySelectorAll('[data-ds-slide]'));
+    const dots = Array.from(root.querySelectorAll('[data-ds-dot]'));
+    const prev = root.querySelector('[data-ds-prev]');
+    const next = root.querySelector('[data-ds-next]');
+    const stage = root.querySelector('[data-ds-stage]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0;
+    let paused = false;
+    let timer = null;
+
+    const show = (n) => {
+      i = ((n % slides.length) + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
+    };
+
+    const advance = () => { if (!paused && !reduced) show(i + 1); };
+
+    const start = () => { if (!reduced && !timer) timer = setInterval(advance, 4000); };
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+
+    const pause = () => { paused = true; stop(); };
+    const resume = () => { paused = false; start(); };
+
+    show(0);
+    start();
+
+    stage.addEventListener('mouseenter', pause);
+    stage.addEventListener('mouseleave', resume);
+    stage.addEventListener('focusin', pause);
+    stage.addEventListener('focusout', () => {
+      if (!stage.contains(document.activeElement)) resume();
+    });
+
+    prev.addEventListener('click', () => { pause(); show(i - 1); setTimeout(resume, 4000); });
+    next.addEventListener('click', () => { pause(); show(i + 1); setTimeout(resume, 4000); });
+    dots.forEach((d, k) => d.addEventListener('click', () => { pause(); show(k); setTimeout(resume, 4000); }));
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); pause(); show(i - 1); setTimeout(resume, 4000); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); pause(); show(i + 1); setTimeout(resume, 4000); }
+    });
+  })();
+</script>
+
+<style>
+  .ds {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .ds-head {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .ds-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 620;
+    letter-spacing: -0.02em;
+  }
+
+  .ds-lede {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .ds-stage {
+    position: relative;
+    aspect-ratio: 1200 / 780;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+
+  .ds-slide {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    opacity: 0;
+    transition: opacity 420ms ease;
+    pointer-events: none;
+  }
+
+  .ds-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .ds-shot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    background: var(--panel-raised);
+  }
+
+  .ds-body {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.85rem 1rem 1rem;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+  }
+
+  .ds-kind {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+
+  .ds-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 620;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  .ds-line {
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .ds-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.35rem;
+    color: var(--accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .ds-link svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .ds-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ds-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .ds-btn {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition:
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .ds-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .ds-dots {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .ds-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border: none;
+    border-radius: 50%;
+    background: var(--line-strong);
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 140ms ease, transform 140ms ease;
+  }
+
+  .ds-dot.is-active {
+    background: var(--accent);
+    transform: scale(1.2);
+  }
+
+  .ds-dot:hover {
+    background: var(--ink-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-slide {
+      transition: none;
+    }
+  }
+</style>
