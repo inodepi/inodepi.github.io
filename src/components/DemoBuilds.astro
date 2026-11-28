@@ -1,0 +1,195 @@
+---
+const demos = [
+  {
+    name: "Heiter's Heating & Cooling",
+    kind: 'Heating & cooling',
+    line: 'A 2am emergency call, an online booking, and an invoice that chases itself.',
+    href: '/demo/furnaceworks/',
+    image: '/websites/furnaceworks.jpg',
+  },
+  {
+    name: "Mr Tow's Towing Service",
+    kind: 'Towing & recovery',
+    line: 'Phone-first dispatch for stranded drivers, one monthly statement for fleet accounts.',
+    href: '/demo/redline-towing/',
+    image: '/websites/redline-towing.jpg',
+  },
+  {
+    name: "Cab's Cabin",
+    kind: 'Cabin rental',
+    line: 'An availability checker that answers before the guest closes the tab.',
+    href: '/demo/fernhollow/',
+    image: '/websites/fernhollow.jpg',
+  },
+  {
+    name: "Dr. D's Dentistry",
+    kind: 'Dental practice',
+    line: 'Text-first intake and reminders that keep the chair full without a phone tree.',
+    href: '/demo/lumen-dental/',
+    image: '/websites/lumen-dental.jpg',
+  },
+];
+---
+
+<section class="section demo-section" id="websites">
+  <div class="container">
+    <div class="section-head">
+      <p class="demo-kicker">Websites</p>
+      <h2>Site and system, one build.</h2>
+      <p class="section-lede">
+        Four fictional businesses in the verticals I build for. Each is a real site with a real
+        booking or request flow — and the workflows that catch the lead behind it.
+      </p>
+    </div>
+
+    <ul class="demo-grid">
+      {demos.map((demo) => (
+        <li class="demo-card">
+          <img
+            class="demo-shot"
+            src={demo.image}
+            alt={`Preview of the ${demo.name} demo site`}
+            width="1200"
+            height="780"
+            loading="lazy"
+          />
+          <div class="demo-body">
+            <p class="demo-kind">{demo.kind}</p>
+            <h3>{demo.name}</h3>
+            <p>{demo.line}</p>
+          </div>
+          <a class="demo-link" href={demo.href}>
+            Open the demo
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M5 11 11 5M6 5h5v5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="demo-note">
+      Demo builds, not client work: the businesses and prices are invented, and every form says so.
+      Nothing on those pages sends data.
+    </p>
+  </div>
+</section>
+
+<style>
+  .demo-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    padding: 0.32rem 0.7rem 0.32rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .demo-kicker::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--node-amber);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--node-amber) 16%, transparent);
+  }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .demo-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    overflow: hidden;
+  }
+
+  .demo-shot {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1200 / 780;
+    object-fit: cover;
+    object-position: top;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel-raised);
+  }
+
+  .demo-body {
+    display: grid;
+    gap: 0.45rem;
+    padding: 1.4rem 1.35rem 1.2rem;
+    flex: 1;
+  }
+
+  .demo-kind {
+    color: var(--ink-dim);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .demo-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .demo-body p:last-child {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .demo-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.9rem 1.35rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .demo-link:hover {
+    background: var(--panel-raised);
+  }
+
+  .demo-link svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    color: var(--ink-dim);
+  }
+
+  .demo-link:hover svg {
+    color: var(--accent);
+  }
+
+  .demo-note {
+    margin-top: 1.25rem;
+    color: var(--ink-dim);
+    font-size: 0.875rem;
+  }
+</style>

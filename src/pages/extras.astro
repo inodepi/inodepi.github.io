@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import AgentSkills from '../components/AgentSkills.astro';
+import DemoBuilds from '../components/DemoBuilds.astro';
 import SideProjects from '../components/SideProjects.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
@@ -27,11 +28,12 @@ const jsonLd = {
           Packaged agent skills for Claude Code, Cursor and Codex, plus side projects built out of
           curiosity. Same habit as the builds above: wire the system, not the script.
         </p>
-        <a class="extras-link" href="/websites/">See the demo builds</a>
+        <a class="extras-link" href="#websites">See the demo builds</a>
       </div>
     </div>
   </section>
 
+  <DemoBuilds />
   <AgentSkills />
   <SideProjects />
   <Contact />
