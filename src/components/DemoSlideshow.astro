@@ -1,59 +1,95 @@
 ---
+import { featuredAgentSkills } from '../data/skills';
+import { featuredSideProjects } from '../data/projects';
+
 const demos = [
   {
     name: "Heiter's Heating & Cooling",
-    kind: 'Heating & cooling',
     line: 'A 2am emergency call, an online booking, and an invoice that chases itself.',
     href: '/demo/furnaceworks/',
     image: '/websites/furnaceworks.jpg',
   },
   {
     name: "Mr Tow's Towing Service",
-    kind: 'Towing & recovery',
     line: 'Phone-first dispatch for stranded drivers, one monthly statement for fleet accounts.',
     href: '/demo/redline-towing/',
     image: '/websites/redline-towing.jpg',
   },
   {
     name: "Cab's Cabin",
-    kind: 'Cabin rental',
     line: 'An availability checker that answers before the guest closes the tab.',
     href: '/demo/fernhollow/',
     image: '/websites/fernhollow.jpg',
   },
   {
     name: "Dr. D's Dentistry",
-    kind: 'Dental practice',
     line: 'Text-first intake and reminders that keep the chair full without a phone tree.',
     href: '/demo/lumen-dental/',
     image: '/websites/lumen-dental.jpg',
   },
 ];
+
+const slides = [
+  ...demos.map((demo) => ({
+    kind: 'Demo build',
+    title: demo.name,
+    line: demo.line,
+    href: demo.href,
+    image: demo.image,
+    external: false,
+  })),
+  ...featuredAgentSkills.map((skill) => ({
+    kind: 'Agent skill',
+    title: skill.title,
+    line: skill.tagline,
+    href: skill.agensiUrl,
+    image: undefined,
+    external: true,
+  })),
+  ...featuredSideProjects.map((project) => {
+    const href = project.buildUrl ?? project.demoUrl ?? project.repoUrl ?? '#';
+    return {
+      kind: 'Side project',
+      title: project.title,
+      line: project.summary.split('. ')[0] + '.',
+      href,
+      image: undefined,
+      external: href.startsWith('http'),
+    };
+  }),
+];
 ---
 
-<section class="ds" data-ds aria-label="Demo builds slideshow">
+<section class="ds" data-ds aria-label="Extras slideshow">
   <div class="ds-head">
-    <h3 class="ds-title">Demo builds</h3>
-    <p class="ds-lede">Four fictional businesses, real booking and request flows.</p>
+    <h3 class="ds-title">Extras</h3>
+    <p class="ds-lede">Demo builds, agent skills and side projects.</p>
   </div>
 
   <div class="ds-stage" data-ds-stage>
-    {demos.map((demo, i) => (
+    {slides.map((slide, i) => (
       <article class="ds-slide" data-ds-slide data-index={i} class:list={[i === 0 && 'is-active']}>
-        <img
-          class="ds-shot"
-          src={demo.image}
-          alt={`Preview of the ${demo.name} demo site`}
-          width="1200"
-          height="780"
-          loading={i === 0 ? 'eager' : 'lazy'}
-        />
-        <div class="ds-body">
-          <p class="ds-kind">{demo.kind}</p>
-          <h4 class="ds-name">{demo.name}</h4>
-          <p class="ds-line">{demo.line}</p>
-          <a class="ds-link" href={demo.href}>
-            Open the demo
+        {slide.image && (
+          <img
+            class="ds-shot"
+            src={slide.image}
+            alt={`Preview of the ${slide.title} demo site`}
+            width="1200"
+            height="780"
+            loading={i === 0 ? 'eager' : 'lazy'}
+          />
+        )}
+        <div class:list={['ds-body', !slide.image && 'ds-body--full']}>
+          <p class="ds-kind">{slide.kind}</p>
+          <h4 class="ds-name">{slide.title}</h4>
+          <p class="ds-line">{slide.line}</p>
+          <a
+            class="ds-link"
+            href={slide.href}
+            target={slide.external ? '_blank' : undefined}
+            rel={slide.external ? 'noopener noreferrer' : undefined}
+          >
+            {slide.kind === 'Demo build' ? 'Open the demo' : slide.kind === 'Agent skill' ? 'View the skill' : 'View the project'}
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -66,7 +102,7 @@ const demos = [
   <div class="ds-controls">
     <button type="button" class="ds-btn" data-ds-prev aria-label="Previous slide">←</button>
     <div class="ds-dots" role="tablist" aria-label="Slides">
-      {demos.map((_, i) => (
+      {slides.map((_, i) => (
         <button
           type="button"
           class:list={['ds-dot', i === 0 && 'is-active']}
@@ -131,7 +167,8 @@ const demos = [
 <style>
   .ds {
     display: grid;
-    gap: 1rem;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
   }
 
   .ds-head {
@@ -188,9 +225,20 @@ const demos = [
   .ds-body {
     display: grid;
     gap: 0.3rem;
+    align-content: start;
     padding: 0.85rem 1rem 1rem;
     background: var(--panel);
     border-top: 1px solid var(--line);
+  }
+
+  .ds-body--full {
+    grid-row: 1 / -1;
+    align-content: center;
+    padding: 1.5rem 1.35rem;
+    border-top: 0;
+    background:
+      radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+      var(--panel);
   }
 
   .ds-kind {
@@ -209,10 +257,19 @@ const demos = [
     line-height: 1.2;
   }
 
+  .ds-body--full .ds-name {
+    font-size: 1.35rem;
+  }
+
   .ds-line {
     color: var(--ink-soft);
     font-size: 0.8125rem;
     line-height: 1.45;
+  }
+
+  .ds-body--full .ds-line {
+    max-width: 34ch;
+    font-size: 0.9375rem;
   }
 
   .ds-link {
@@ -266,12 +323,14 @@ const demos = [
 
   .ds-dots {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 0.35rem;
   }
 
   .ds-dot {
-    width: 0.55rem;
-    height: 0.55rem;
+    width: 0.5rem;
+    height: 0.5rem;
     border: none;
     border-radius: 50%;
     background: var(--line-strong);
