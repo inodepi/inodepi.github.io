@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
+# AI crawlers: a plain-text summary of the site and its builds.
+# https://llmstxt.org
 Sitemap: https://inodepi.github.io/sitemap-index.xml

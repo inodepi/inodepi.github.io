@@ -9,33 +9,87 @@ import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 import { siteConfig } from '../data/projects';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'inodepi',
-  url: 'https://inodepi.github.io/',
-  description:
-    'n8n automation architecture: multi-workflow systems that connect APIs, webhooks, AI pipelines, CRM and operations tooling, and the websites those loops start on.',
-  email: siteConfig.email,
-  founder: {
-    '@type': 'Person',
-    name: 'Christian John',
-    jobTitle: 'n8n automation architect',
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': 'https://inodepi.github.io/#organization',
+    name: 'inodepi',
+    alternateName: 'inodepi — n8n automation architect',
+    url: 'https://inodepi.github.io/',
+    logo: 'https://inodepi.github.io/favicon.svg',
+    image: 'https://inodepi.github.io/og.png',
+    description:
+      'n8n automation architecture: multi-workflow systems that connect APIs, webhooks, AI pipelines, CRM and operations tooling, and the websites those loops start on.',
+    email: siteConfig.email,
+    founder: {
+      '@type': 'Person',
+      name: 'Christian John',
+      jobTitle: 'n8n automation architect',
+    },
+    areaServed: 'Worldwide',
+    knowsAbout: [
+      'n8n',
+      'workflow automation',
+      'AI automation',
+      'API integrations',
+      'webhooks',
+      'AI voice receptionists',
+      'CRM automation',
+      'cold email',
+      'invoice reminders',
+      'web design',
+      'landing pages',
+    ],
+    sameAs: [siteConfig.githubUrl],
   },
-  areaServed: 'Worldwide',
-  knowsAbout: [
-    'n8n',
-    'workflow automation',
-    'AI automation',
-    'API integrations',
-    'webhooks',
-    'AI voice receptionists',
-    'CRM automation',
-    'web design',
-    'landing pages',
-  ],
-  sameAs: [siteConfig.githubUrl],
-};
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What does inodepi do?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'inodepi builds n8n automation systems and the websites they run behind: lead intake, cold outreach, dead-lead revival, invoice reminders and AI receptionists. Each build is a multi-workflow system, not a one-off script.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How much does an automation build cost?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'A build is a flat setup fee, scoped per project. You own the n8n account, the spreadsheet, the Gmail and the Discord, so there is no retainer unless you want one.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How long does a build take?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Most builds ship in one to two weeks: a working automation in your own stack early, then the error paths, documentation and handover.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do I own the workflows and accounts?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Every build runs inside your own n8n, Google, Gmail and Discord accounts. You get the workflow JSON, documentation and a walkthrough.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do you build websites too?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. The site and the system are one handover: a fast site that catches the lead, plus the workflows that close the loop behind it.',
+        },
+      },
+    ],
+  },
+];
 ---
 
 <Base

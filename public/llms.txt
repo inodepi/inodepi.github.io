@@ -1,0 +1,33 @@
+# inodepi
+
+> n8n automation architect. I build multi-workflow systems that connect APIs, webhooks, AI pipelines, CRM and operations tooling — and the websites those loops start on. Solo builder, flat setup fee, you own every account.
+
+## Live builds
+
+- [Lead Intake](https://inodepi.github.io/lead-intake/): a five-field intake form that writes a row to a Google Sheet, posts a Discord alert and emails the lead a signed confirmation, with contact windows in the visitor's timezone.
+- [AI Lead Enrichment](https://inodepi.github.io/lead-enrichment/): three n8n workflows that enrich each lead from its own website, send 25 researched cold emails a day at 09:30 in the prospect's timezone, and follow up three times until someone replies.
+- [Dead Lead Retrieval](https://inodepi.github.io/dead-lead-retrieval/): a daily n8n run that reopens dormant leads with context-aware check-ins it sends itself, flips the row to Sent, pings Discord and marks replies as Replied.
+- [AR Invoice Reminder](https://inodepi.github.io/ar-invoice-reminder/): a daily n8n run that computes days overdue, sends a tone-matched reminder (friendly, firm, urgent) signed from your inbox, logs the follow-up and pings Discord. A reply claiming payment stops the sequence.
+- [Omnichannel AI Receptionist](https://inodepi.github.io/omnichannel-receptionist/): one n8n receptionist that answers voice, SMS and chat, books real calendar slots and logs every thread.
+
+## Extras
+
+- [Extras](https://inodepi.github.io/extras/): agent skills for Claude Code, Cursor and Codex, four demo websites, and side projects.
+
+## How it works
+
+1. A 15-minute discovery call maps the process and decides whether automation is worth it.
+2. A fixed-scope build lands a working automation in your own stack early.
+3. Handover: workflow JSON, documentation and a walkthrough. You own everything.
+
+## Contact
+
+- Email: kristiandyanbusiness@gmail.com
+- Discovery call: https://cal.com/christian-john-vallejos-adws8d/discovery
+- GitHub: https://github.com/inodepi
+
+## Notes
+
+- Stack: n8n, Google Sheets, Gmail, Discord, OpenAI-compatible models, Astro.
+- The site is https://inodepi.github.io. Sitemap: https://inodepi.github.io/sitemap-index.xml.
+- Demo pages under /demo/ are fictional concept builds and are marked noindex.
