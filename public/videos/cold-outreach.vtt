@@ -13,7 +13,7 @@ Research first. Then a send window.
 Every CSV row is scraped, enriched by any OpenAI-compatible model, and scheduled for 09:30 in the prospect's own timezone.
 
 00:22.000 --> 00:26.000
-25 a day. Three follow-ups. A reply ends it.
+25 a day. Four follow-ups. A reply ends it.
 
 00:26.000 --> 00:29.500
 One shared daily cap protects the inbox. Follow-ups ride the same thread, three business days apart, and stop the moment someone answers.

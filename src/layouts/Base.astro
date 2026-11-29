@@ -34,6 +34,8 @@ const ogImage = new URL(`${base}og.png`, Astro.site).href;
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="sitemap" type="application/xml" href={`${base}sitemap-index.xml`} />
+    <!-- Privacy-friendly analytics. Sign up at plausible.io for inodepi.github.io. -->
+    <script defer data-domain="inodepi.github.io" src="https://plausible.io/js/script.js"></script>
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

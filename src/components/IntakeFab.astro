@@ -405,6 +405,7 @@ const submitUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/intake
         if (!res.ok || json.ok === false) throw new Error(json.message || 'submit failed');
         form.hidden = true;
         done.hidden = false;
+        if (window.plausible) window.plausible('Intake submit');
       } catch (error) {
         status.textContent = email
           ? 'Could not send. Email me instead: ' + email
