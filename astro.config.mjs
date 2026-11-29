@@ -85,7 +85,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Demo builds are noindex concept pages; keep them out of the sitemap.
-      filter: (page) => !page.includes('/demo/'),
+      filter: (page) => !page.includes('/demo/') && !page.includes('/dashboard/'),
       serialize(item) {
         const path = new URL(item.url).pathname;
 

@@ -9,9 +9,11 @@ interface Props {
   title: string;
   description: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Keep the page out of search indexes (private dashboards, previews). */
+  noindex?: boolean;
 }
 
-const { title, description, jsonLd } = Astro.props;
+const { title, description, jsonLd, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const hasContact = ['/', '/extras/'].includes(Astro.url.pathname);
 const contactHref = hasContact ? '#contact' : `${base}#contact`;
@@ -29,7 +31,7 @@ const ogImage = new URL(`${base}og.png`, Astro.site).href;
     <meta name="author" content="Christian John" />
     <meta name="google-site-verification" content="BHAxusjIlUmU4TL4ARcXEBX5Dl-WmESC4wgenC5SOeo" />
     <meta name="msvalidate.01" content="95E050248B147967F0E65115CF6FB70F" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
