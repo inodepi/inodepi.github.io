@@ -8,7 +8,7 @@ const nodes = [
   { x: 230, y: 20, w: 190, h: 70, label: 'Jina scrape', sub: '2,500 chars · 3.5s', hue: '#9d8cff' },
   { x: 444, y: 20, w: 180, h: 70, label: 'AI enrich', sub: 'fit + first line', hue: '#f5a623' },
   { x: 444, y: 150, w: 180, h: 70, label: 'LEADS sheet', sub: 'send window · UTC', hue: '#46cfc0' },
-  { x: 230, y: 150, w: 190, h: 70, label: 'Gmail send', sub: '15/day cap', hue: '#f5a623' },
+  { x: 230, y: 150, w: 190, h: 70, label: 'Gmail send', sub: '25/day cap', hue: '#f5a623' },
   { x: 16, y: 150, w: 180, h: 70, label: 'Reply + follow-up', sub: '3 steps · +3 biz days', hue: '#ff7f9f' },
   { x: 230, y: 256, w: 190, h: 64, label: 'Discord logs', sub: 'uploads · sends · replies', hue: '#ff7f9f' },
 ];
@@ -36,7 +36,7 @@ const jsonLd = [
     '@type': 'CreativeWork',
     name: 'AI Lead Enrichment',
     description:
-      'An n8n pipeline that researches each lead from its own website, then sends at most 15 cold emails a day at 09:30 in the prospect\'s timezone, with three same-thread follow-ups that stop on reply.',
+      'An n8n pipeline that researches each lead from its own website, then sends at most 25 cold emails a day at 09:30 in the prospect\'s timezone, with three same-thread follow-ups that stop on reply.',
     url: 'https://inodepi.github.io/lead-enrichment/',
     author: { '@type': 'Person', name: 'Christian John', url: 'https://inodepi.github.io/' },
     keywords:
@@ -55,20 +55,20 @@ const jsonLd = [
 
 const guardrails = [
   'Every send is researched first: the site is scraped and the model writes from that context, not a template.',
-  '15 sends a day, shared across the initial and follow-up workflows, counted in UTC, at 09:30 in the prospect\u2019s own timezone; follow-ups ride the same thread three business days later.',
+  '25 sends a day, shared across the initial and follow-up workflows, counted in UTC, at 09:30 in the prospect\u2019s own timezone; follow-ups ride the same thread three business days later.',
   'A reply marks the row Replied and stops the sequence; a bounce does the same. Changing the row\u2019s status manually skips it.',
-  'Running in production on my own outreach — same 15/day cap, same reply-stopping, same thread.',
+  'Running in production on my own outreach — same 25/day cap, same reply-stopping, same thread.',
   'Model-agnostic: any OpenAI-compatible endpoint, so the model swaps without touching the workflow.',
 ];
 ---
 
 <ProjectShell
   title="AI Lead Enrichment — inodepi"
-  description="An n8n pipeline that researches each lead from its own website, then sends at most 15 cold emails a day at 09:30 in the prospect's timezone, with three same-thread follow-ups that stop on reply."
+  description="An n8n pipeline that researches each lead from its own website, then sends at most 25 cold emails a day at 09:30 in the prospect's timezone, with three same-thread follow-ups that stop on reply."
   kicker="n8n automation"
   name="AI Lead Enrichment"
-  tagline="Research before you send. 15 a day. A reply ends it."
-  badges={['Research-first', '15/day cap', 'Reply-aware']}
+  tagline="Research before you send. 25 a day. A reply ends it."
+  badges={['Research-first', '25/day cap', 'Reply-aware']}
   canvasName="cold-outreach.workflow"
   canvasTag="n8n"
   canvasNote="CSV in. Researched sends out. A reply ends the sequence."
@@ -124,7 +124,7 @@ const guardrails = [
       beats={[
         { time: '0:00', seek: 0, title: 'The blind blast', body: 'No research, no window, no follow-up.' },
         { time: '0:10', seek: 10, title: 'Research, then schedule', body: 'Scraped, enriched, queued for 09:30 local.' },
-        { time: '0:22', seek: 22, title: 'Send and follow up', body: '15 a day. Three follow-ups. A reply ends it.' },
+        { time: '0:22', seek: 22, title: 'Send and follow up', body: '25 a day. Three follow-ups. A reply ends it.' },
       ]}
     />
   </section>
@@ -137,17 +137,17 @@ const guardrails = [
         { label: 'One follow-up, if anyone remembers', value: '1 touch' },
         { label: 'Manual research per lead', value: '10 min' },
       ]}
-      fix="Three n8n workflows enrich each lead from its own website, send inside a 15-a-day cap at 09:30 local time, and follow up three times in the same thread until someone replies."
+      fix="Three n8n workflows enrich each lead from its own website, send inside a 25-a-day cap at 09:30 local time, and follow up three times in the same thread until someone replies."
       fixPoints={[
         'W1 watches a Drive folder, dedupes the CSV, scrapes each site with Jina and writes the enriched row to the LEADS sheet.',
-        'W2 sends at most 15 researched emails a day inside the prospect\u2019s 09:30 window, then checks for bounces and schedules the next touch.',
+        'W2 sends at most 25 researched emails a day inside the prospect\u2019s 09:30 window, then checks for bounces and schedules the next touch.',
         'W3 watches replies, sends three follow-ups three business days apart, marks the row Replied the moment someone answers, and Completed after the third follow-up.',
       ]}
       costFootnote="My own outreach — estimated math, not a client result."
       savedTitle="Built-in Limits"
       statsFootnote="Configured in the live build — not a client case study."
       stats={[
-        { value: '15/day', label: 'Outbound cap', note: 'Shared across initial sends and follow-ups.' },
+        { value: '25/day', label: 'Outbound cap', note: 'Shared across initial sends and follow-ups.' },
         { value: '3', label: 'Follow-ups per lead', note: 'Same thread, +3 business days, reply-aware.' },
         { value: '$0', label: 'Per-seat enrichment tools', note: 'Your own n8n, Sheets and Gmail accounts.' },
       ]}
