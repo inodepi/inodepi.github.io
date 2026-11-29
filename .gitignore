@@ -26,4 +26,3 @@ pnpm-debug.log*
 archive/
 # generated code graph
 graphify-out/
-dashboard.html
