@@ -9,7 +9,7 @@ const questions = [
   {
     id: 'bottleneck',
     label: 'What bottleneck or repetitive task do you want to solve first?',
-    why: 'Gives me the exact workflow to build a draft around instead of a generic pitch.',
+    why: 'So I know what to build instead of guessing.',
     type: 'textarea',
     placeholder: 'The repeated task, and how often it happens.',
     required: true,
@@ -17,7 +17,7 @@ const questions = [
   {
     id: 'tools',
     label: 'What tools or platforms are involved today?',
-    why: 'Clarifies your current stack (CRM, email, sheets, forms, etc.) so I know how inputs and outputs connect.',
+    why: 'So I know what connects to what.',
     type: 'text',
     placeholder: 'e.g. Gmail, Notion, Excel, QuickBooks',
     required: true,
@@ -25,7 +25,7 @@ const questions = [
   {
     id: 'done',
     label: 'What does "done" look like for this workflow?',
-    why: 'Defines the expected trigger, action, and outcome—helpful when I am scoping a fixed-price build.',
+    why: 'So we agree on the outcome before I start.',
     type: 'textarea',
     placeholder: 'The trigger, the action, and the expected outcome.',
     required: true,
@@ -33,7 +33,7 @@ const questions = [
   {
     id: 'timeline',
     label: 'How urgent is this, or what timeline are you aiming for?',
-    why: 'Helps me prioritize my queue and set realistic expectations around my build schedule.',
+    why: 'So I can fit it into my queue.',
     type: 'text',
     placeholder: 'e.g. ASAP, within 2 weeks, no rush',
     required: true,
@@ -41,7 +41,7 @@ const questions = [
   {
     id: 'budget',
     label: 'Roughly what budget range have you set aside for this?',
-    why: 'Aligns expectations early so I can propose a realistic fixed-price scope before getting on a call.',
+    why: 'So I can scope something that fits.',
     type: 'text',
     placeholder: 'e.g. $500–$1,500, not sure yet',
     required: false,
@@ -49,7 +49,7 @@ const questions = [
   {
     id: 'followup',
     label: 'What is the best way and time to follow up?',
-    why: 'Lets you share your email or booking preference cleanly without extra back-and-forth.',
+    why: 'So I reach you the right way.',
     type: 'text',
     placeholder: 'e.g. email, weekday mornings',
     required: true,
@@ -72,8 +72,7 @@ const jsonLd = {
         <p class="fitq-kicker">Qualification</p>
         <h1>Fit questions.</h1>
         <p class="section-lede">
-          Answer a few questions so I can have an idea what things we should focus on.
-          I'll contact you back as soon as possible with the draft and time we can talk.
+          Answer a few questions so I know what to focus on. I'll get back to you with a draft and a time to talk.
         </p>
       </div>
     </div>
