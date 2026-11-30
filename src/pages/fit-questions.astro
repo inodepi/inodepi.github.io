@@ -1,0 +1,321 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../data/projects';
+
+const submitUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/intake-submit';
+
+const questions = [
+  {
+    id: 'bottleneck',
+    label: 'What bottleneck or repetitive task do you want to solve first?',
+    why: 'Gives you the exact workflow to build a draft around instead of a generic pitch.',
+    type: 'textarea',
+    placeholder: 'The repeated task, and how often it happens.',
+    required: true,
+  },
+  {
+    id: 'tools',
+    label: 'What tools or platforms are involved today?',
+    why: 'Clarifies their current stack (CRM, email, sheets, forms, etc.) so you know how inputs and outputs connect.',
+    type: 'text',
+    placeholder: 'e.g. Gmail, Notion, Excel, QuickBooks',
+    required: true,
+  },
+  {
+    id: 'done',
+    label: 'What does "done" look like for this workflow?',
+    why: 'Defines the expected trigger, action, and outcome—helpful when scoping a fixed-price build.',
+    type: 'textarea',
+    placeholder: 'The trigger, the action, and the expected outcome.',
+    required: true,
+  },
+  {
+    id: 'timeline',
+    label: 'How urgent is this, or what timeline are you aiming for?',
+    why: 'Helps you prioritize your queue and set realistic expectations around your build schedule.',
+    type: 'text',
+    placeholder: 'e.g. ASAP, within 2 weeks, no rush',
+    required: true,
+  },
+  {
+    id: 'budget',
+    label: 'Roughly what budget range have you set aside for this?',
+    why: 'Aligns expectations early so you can propose a realistic fixed-price scope before getting on a call.',
+    type: 'text',
+    placeholder: 'e.g. $500–$1,500, not sure yet',
+    required: false,
+  },
+  {
+    id: 'followup',
+    label: 'What is the best way and time to follow up?',
+    why: 'Lets them share their email or booking preference cleanly without extra back-and-forth.',
+    type: 'text',
+    placeholder: 'e.g. email, weekday mornings',
+    required: true,
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Fit Questions — inodepi',
+  url: 'https://inodepi.github.io/fit-questions/',
+  description: 'Qualification questions for automation projects. Submit and get a fixed-price draft.',
+};
+---
+
+<Base title="Fit Questions — inodepi" description="Qualification questions for automation projects. Submit and get a fixed-price draft." jsonLd={jsonLd}>
+  <section class="section fitq-head">
+    <div class="container">
+      <div class="fitq-intro">
+        <p class="fitq-kicker">Qualification</p>
+        <h1>Fit questions.</h1>
+        <p class="section-lede">
+          Answer six questions so I can scope a fixed-price build instead of a generic pitch.
+          Takes about two minutes. I reply by email — usually within one business day.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fitq-form-section">
+    <div class="container">
+      <form class="fitq-form" data-fitq-form novalidate>
+        <div class="fitq-field">
+          <label for="fitq-name">Name <span class="req">*</span></label>
+          <input id="fitq-name" type="text" name="name" required autocomplete="name" />
+        </div>
+
+        <div class="fitq-field">
+          <label for="fitq-email">Email <span class="req">*</span></label>
+          <input id="fitq-email" type="email" name="email" required autocomplete="email" />
+        </div>
+
+        {questions.map((q) => (
+          <div class="fitq-field">
+            <label for={`fitq-${q.id}`}>
+              {q.label} {q.required && <span class="req">*</span>}
+            </label>
+            {q.type === 'textarea' ? (
+              <textarea
+                id={`fitq-${q.id}`}
+                name={q.id}
+                required={q.required}
+                rows="3"
+                placeholder={q.placeholder}
+              ></textarea>
+            ) : (
+              <input
+                id={`fitq-${q.id}`}
+                type="text"
+                name={q.id}
+                required={q.required}
+                placeholder={q.placeholder}
+              />
+            )}
+            <span class="fitq-why">{q.why}</span>
+          </div>
+        ))}
+
+        <button type="submit" class="fitq-submit" data-fitq-submit>Send</button>
+        <p class="fitq-status" data-fitq-status role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="fitq-done" data-fitq-done hidden>
+        Got it. I read every one of these and reply by email — usually within one business day.
+      </p>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Base>
+
+<script is:inline define:vars={{ submitUrl }}>
+  (function () {
+    const form = document.querySelector('[data-fitq-form]');
+    const status = document.querySelector('[data-fitq-status]');
+    const done = document.querySelector('[data-fitq-done]');
+    const submitBtn = document.querySelector('[data-fitq-submit]');
+
+    if (!form) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+
+      const data = new FormData(form);
+      const payload = {
+        name: (data.get('name') || '').toString().trim(),
+        email: (data.get('email') || '').toString().trim(),
+        summary: (data.get('bottleneck') || '').toString().trim(),
+        tools: (data.get('tools') || '').toString().trim(),
+        done: (data.get('done') || '').toString().trim(),
+        timeline: (data.get('timeline') || '').toString().trim(),
+        budget: (data.get('budget') || '').toString().trim(),
+        followup: (data.get('followup') || '').toString().trim(),
+        consent: true,
+      };
+
+      if (!payload.name || !payload.email || !payload.summary || !payload.tools || !payload.done || !payload.timeline || !payload.followup) {
+        status.textContent = 'Please fill in every required field.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const res = await fetch(submitUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.ok === false) throw new Error(json.message || 'submit failed');
+        form.hidden = true;
+        done.hidden = false;
+        if (window.plausible) window.plausible('Fit questions submit');
+      } catch (error) {
+        status.textContent = 'Could not send. Email me instead: ' + (payload.email || '');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send';
+      }
+    });
+  })();
+</script>
+
+<style>
+  .fitq-head {
+    padding-bottom: 1rem;
+  }
+
+  .fitq-intro {
+    max-width: 40rem;
+  }
+
+  .fitq-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .fitq-intro h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 620;
+    letter-spacing: -0.02em;
+    margin: 0 0 1rem;
+  }
+
+  .fitq-form-section {
+    padding-top: 1rem;
+  }
+
+  .fitq-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 40rem;
+  }
+
+  .fitq-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .fitq-field > label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  .fitq-field input,
+  .fitq-field textarea {
+    min-height: 2.5rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel-raised);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+
+  .fitq-field textarea {
+    min-height: 5rem;
+    resize: vertical;
+  }
+
+  .fitq-field input:focus-visible,
+  .fitq-field textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .fitq-why {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: var(--ink-dim);
+    margin-top: 0.15rem;
+  }
+
+  .req {
+    color: var(--accent);
+  }
+
+  .fitq-submit {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 140ms ease;
+    align-self: flex-start;
+  }
+
+  .fitq-submit:hover:not(:disabled) {
+    filter: brightness(1.05);
+  }
+
+  .fitq-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .fitq-status {
+    margin: 0;
+    min-height: 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .fitq-done {
+    margin: 0;
+    padding: 1.5rem 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 40rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fitq-panel {
+      animation: none;
+    }
+  }
+</style>
