@@ -1,0 +1,35 @@
+<!--
+  Fit-questions auto-responder.
+  Source of truth for the HTML built by "Build Intake Email" in the
+  Intake Auto-Responder (Gmail) workflow. Keep the two in sync.
+
+  Placeholders (filled from the Intake tab row):
+    {{Name}} {{Tools}} {{AlreadyTried}} {{Timeline}} {{Budget}}
+  The bullet list is omitted for any empty field; the whole list falls back to
+  "Your answers are saved." when all four are empty.
+-->
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#111827;">
+  Hi {{Name}},<br><br>
+  Got your answers. Thanks for taking the time.<br><br>
+  Here is what I logged:<br>
+  - Tools today: {{Tools}}<br>
+  - Already tried: {{AlreadyTried}}<br>
+  - Timeline: {{Timeline}}<br>
+  - Budget: {{Budget}}<br><br>
+  I read every one of these myself and reply by email, usually within one business day.
+  If it is urgent, just reply to this email.
+</div>
+<div style="margin-top:24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.65;color:#374151;">
+  <div style="color:#9ca3af;">--</div>
+  <div style="font-weight:700;font-size:14px;color:#111827;">Christian John Caabay Vallejos</div>
+  <div>n8n Automation Architect &bull; inodepi</div>
+  <div style="margin-top:6px;">
+    <a href="https://inodepi.github.io" style="color:#b45309;text-decoration:none;">inodepi.github.io</a> &nbsp;|&nbsp;
+    <a href="https://github.com/inodepi" style="color:#b45309;text-decoration:none;">GitHub</a> &nbsp;|&nbsp;
+    <a href="mailto:kristiandyanbusiness@gmail.com" style="color:#b45309;text-decoration:none;">kristiandyanbusiness@gmail.com</a> &nbsp;|&nbsp;
+    WhatsApp: +63 938 604 2425
+  </div>
+  <div style="margin-top:10px;font-size:11.5px;font-style:italic;color:#6b7280;">
+    Fully automated — this email was written and sent by a workflow I built. The same build can run for your business.
+  </div>
+</div>
