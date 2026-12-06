@@ -1,0 +1,191 @@
+---
+interface Props {
+  /** Vertical name, e.g. "Law firms". */
+  vertical: string;
+  headline: string;
+  /** One line naming the expensive, familiar problem. */
+  pain: string;
+  /** What the form is called in this business. */
+  formName: string;
+  jsonLdName: string;
+}
+
+const { vertical, headline, pain, formName, jsonLdName } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+const beats = [
+  { time: '0:04', seek: 3.9, label: formName },
+  { time: '0:08', seek: 7.5, label: 'Row lands in the sheet' },
+  { time: '0:12', seek: 12.2, label: 'Team gets pinged' },
+  { time: '0:15', seek: 14.8, label: 'Reply goes out' },
+];
+---
+
+<section class="vd">
+  <div class="vd-inner">
+    <p class="vd-kicker">{vertical}</p>
+    <h1 class="vd-title">{headline}</h1>
+    <p class="vd-pain">{pain}</p>
+
+    <div class="vd-grid">
+      <figure class="vd-phone">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster={`${base}videos/intake-real.jpg`}
+          width="1080"
+          height="1920"
+          data-vd-video
+        >
+          <source src={`${base}videos/intake-real.mp4`} type="video/mp4" />
+          <track kind="captions" src={`${base}videos/intake-real.vtt`} srclang="en" label="English" default />
+          Your browser cannot play this video. <a href={`${base}videos/intake-real.mp4`}>Download it</a>.
+        </video>
+      </figure>
+
+      <div class="vd-side">
+        <p class="vd-note">
+          Recorded from a live workflow, not a mock. One form submit, and the row, the ping and the
+          reply all happen without anyone typing.
+        </p>
+        <ol class="vd-beats">
+          {
+            beats.map((beat) => (
+              <li>
+                <button type="button" data-vd-seek={beat.seek}>
+                  <span class="vd-time">{beat.time}</span>
+                  {beat.label}
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+        <a class="vd-cta" href={`${base}#contact`}>Book a 15-min call</a>
+        <p class="vd-fine">Fixed scope. Live in 10 days. You keep the workflow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-vd-video]');
+  if (video) {
+    document.querySelectorAll<HTMLButtonElement>('[data-vd-seek]').forEach((button) => {
+      button.addEventListener('click', () => {
+        video.currentTime = Number(button.dataset.vdSeek) || 0;
+        video.play().catch(() => {});
+      });
+    });
+  }
+</script>
+
+<style>
+  .vd {
+    padding: clamp(2.5rem, 7vw, 5rem) 1.25rem clamp(3rem, 8vw, 6rem);
+  }
+  .vd-inner {
+    width: min(100%, 68rem);
+    margin-inline: auto;
+  }
+  .vd-kicker {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .vd-title {
+    margin: 0 0 0.9rem;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.05;
+    max-width: 22ch;
+  }
+  .vd-pain {
+    margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+    max-width: 46ch;
+    font-size: clamp(1rem, 2.2vw, 1.15rem);
+    opacity: 0.75;
+    line-height: 1.5;
+  }
+  .vd-grid {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+  @media (min-width: 820px) {
+    .vd-grid {
+      grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    }
+  }
+  .vd-phone {
+    margin: 0;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    background: #0b1522;
+  }
+  .vd-phone video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    background: #0b1522;
+  }
+  .vd-side {
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+  }
+  .vd-note {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    opacity: 0.8;
+    max-width: 34ch;
+  }
+  .vd-beats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .vd-beats button {
+    width: 100%;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    border-radius: 0.6rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .vd-beats button:hover {
+    border-color: var(--accent);
+  }
+  .vd-time {
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+  .vd-cta {
+    justify-self: start;
+    display: inline-block;
+    padding: 0.85rem 1.4rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #101a2b;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .vd-fine {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.6;
+  }
+</style>
