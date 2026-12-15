@@ -22,9 +22,9 @@ const jsonLd = [
       'Done-for-you follow-up for old roof quotes. Every open quote gets a check-in from the inbox the company already uses on day 2, 5 and 10 until the homeowner books or says no.',
     offers: {
       '@type': 'Offer',
-      price: '497',
+      price: '599',
       priceCurrency: 'USD',
-      description: 'Flat pilot: first 100 old quotes followed up, live in 5 days, 50% upfront.',
+      description: '$599 total: $299.50 upfront via PayPal, $299.50 after replies; second half waived if zero replies in 14 days. First 100 old quotes, live in 5 days.',
     },
   },
   {
@@ -36,7 +36,7 @@ const jsonLd = [
         name: 'How much does the roof-quote follow-up cost?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: '$497 flat for the first 100 old quotes, 50% upfront, live in 5 days. No retainer.',
+          text: '$599 total for the first 100 old quotes — $299.50 upfront via PayPal, $299.50 after it gets replies. Live in 5 days, no retainer.',
         },
       },
       {
@@ -60,7 +60,7 @@ const jsonLd = [
         name: 'What if nobody replies?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'If your first 100 quotes get zero replies in 14 days, the $497 is refunded.',
+          text: 'If your first 100 quotes get zero replies in 14 days, you do not pay the remaining $299.50 and you keep the workflow.',
         },
       },
       {
@@ -91,9 +91,9 @@ const steps = [
 ];
 
 const faqs = [
-  { q: 'How much does it cost?', a: '$497 flat for the first 100 old quotes — 50% upfront, live in 5 days. No retainer.' },
+  { q: 'How much does it cost?', a: '$599 total for the first 100 old quotes — $299.50 upfront via PayPal, $299.50 after it gets replies. Live in 5 days, no retainer.' },
   { q: 'What do you need from me?', a: 'Access to the inbox you send quotes from (Gmail, Google Workspace, Outlook or Microsoft 365), your old quote list as a Sheet or CSV export, and 20 minutes to connect them.' },
-  { q: 'What if nobody replies?', a: 'If your first 100 quotes get zero replies in 14 days, I refund the $497.' },
+  { q: 'What if nobody replies?', a: 'If your first 100 quotes get zero replies in 14 days, you do not pay the remaining $299.50 and you keep the workflow.' },
   { q: 'Does it stop when someone replies?', a: 'Yes. Day 2, day 5 and day 10 follow-ups run in the same thread and stop the moment the homeowner replies.' },
   { q: 'Do I need new software?', a: 'No. It connects to Gmail/Google Workspace or Outlook/Microsoft 365 (other inboxes via IMAP) and a Google Sheet you can open any time. You own everything.' },
 ];
@@ -101,7 +101,7 @@ const faqs = [
 
 <Base
   title="Old roof quote follow-up for Florida roofers — inodepi"
-  description="Turn the old roof quotes in your inbox into booked jobs. Every open quote gets followed up from your own Gmail on day 2, 5 and 10 — until they book or say no. $497 flat, live in 5 days."
+  description="Turn the old roof quotes in your inbox into booked jobs. Every open quote gets followed up from your own Gmail on day 2, 5 and 10 — until they book or say no. $599 total — $299.50 upfront, $299.50 after replies."
   jsonLd={jsonLd}
 >
   <section class="rf-hero">
@@ -118,7 +118,7 @@ const faqs = [
         <a class="btn btn-secondary" href="#how">See how it works</a>
       </div>
       <p class="rf-trust">
-        Solo builder · runs in your inbox &amp; Sheets · you own it · $497 flat, live in 5 days
+        Solo builder · runs in your inbox &amp; Sheets · you own it · $599 — $299.50 upfront
       </p>
     </div>
   </section>
@@ -126,7 +126,7 @@ const faqs = [
   <section class="rf-band">
     <div class="container">
       <p class="rf-band-big">50 old quotes × 1–2 booked = a job you're not getting today.</p>
-      <p class="rf-band-sub">$497 flat · live in 5 days · 50% upfront · 100 old quotes included</p>
+      <p class="rf-band-sub">$599 total · $299.50 upfront via PayPal · $299.50 after replies · 100 old quotes included</p>
     </div>
   </section>
 
@@ -180,15 +180,15 @@ const faqs = [
       <div class="rf-price-card">
         <div>
           <p class="rf-kicker">The pilot</p>
-          <h2>$497 flat</h2>
-          <p class="rf-price-note">50% upfront · live in 5 days · no retainer</p>
+          <h2>$599</h2>
+          <p class="rf-price-note">$299.50 upfront via <a href="https://paypal.me/GoodGuyChristian" target="_blank" rel="noopener noreferrer">PayPal</a> · $299.50 after replies · live in 5 days</p>
         </div>
         <ul>
           <li>First 100 old quotes followed up</li>
           <li>Day 2 / day 5 / day 10 from your own inbox</li>
           <li>Stops the moment the homeowner replies</li>
           <li>Status sheet: who booked, who is still open</li>
-          <li>If the first 100 quotes get zero replies in 14 days, the $497 is refunded</li>
+          <li>If the first 100 quotes get zero replies in 14 days, you don’t pay the remaining $299.50 and keep the workflow</li>
         </ul>
         <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer">Book a call</a>
       </div>
