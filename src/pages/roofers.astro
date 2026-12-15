@@ -19,7 +19,7 @@ const jsonLd = [
     },
     areaServed: 'Florida',
     description:
-      'Done-for-you follow-up for old roof quotes. Every open quote gets a check-in from the company\'s own Gmail on day 2, 5 and 10 until the homeowner books or says no.',
+      'Done-for-you follow-up for old roof quotes. Every open quote gets a check-in from the inbox the company already uses on day 2, 5 and 10 until the homeowner books or says no.',
     offers: {
       '@type': 'Offer',
       price: '497',
@@ -44,7 +44,7 @@ const jsonLd = [
         name: 'What do I need to provide?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Access to the Gmail inbox you send quotes from, a Google Sheet or export of your old quotes, and 20 minutes to connect them. The workflow runs in your own accounts.',
+          text: 'Access to the inbox you send quotes from (Gmail, Google Workspace, Outlook or Microsoft 365), your old quote list as a Sheet or CSV export, and 20 minutes to connect them. The workflow runs in your own accounts.',
         },
       },
       {
@@ -68,7 +68,7 @@ const jsonLd = [
         name: 'Do I need new software?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'No. It runs from the Gmail you already use and a Google Sheet you can open at any time.',
+          text: 'No. It connects to Gmail/Google Workspace or Outlook/Microsoft 365 (other inboxes via IMAP) and a Google Sheet you can open at any time.',
         },
       },
     ],
@@ -85,17 +85,17 @@ const jsonLd = [
 
 const steps = [
   { day: 'Day 0', title: 'Quote sent', body: 'You send the estimate the way you already do. Nothing changes for the homeowner.' },
-  { day: 'Day 2', title: 'Check-in', body: 'A short friendly check-in goes from your Gmail: did the quote land, any questions?' },
+  { day: 'Day 2', title: 'Check-in', body: 'A short friendly check-in goes from your inbox: did the quote land, any questions?' },
   { day: 'Day 5', title: 'Nudge', body: 'One gentle nudge with a clear next step — a call, a revised scope, or a yes.' },
   { day: 'Day 10', title: 'Close the loop', body: 'A final note that makes it easy to say yes or no. The sequence stops the moment they reply.' },
 ];
 
 const faqs = [
   { q: 'How much does it cost?', a: '$497 flat for the first 100 old quotes — 50% upfront, live in 5 days. No retainer.' },
-  { q: 'What do you need from me?', a: 'Access to the Gmail you send quotes from, your old quote list in a Google Sheet or export, and 20 minutes to connect them.' },
+  { q: 'What do you need from me?', a: 'Access to the inbox you send quotes from (Gmail, Google Workspace, Outlook or Microsoft 365), your old quote list as a Sheet or CSV export, and 20 minutes to connect them.' },
   { q: 'What if nobody replies?', a: 'If your first 100 quotes get zero replies in 14 days, I refund the $497.' },
   { q: 'Does it stop when someone replies?', a: 'Yes. Day 2, day 5 and day 10 follow-ups run in the same thread and stop the moment the homeowner replies.' },
-  { q: 'Do I need new software?', a: 'No. It runs from your Gmail and a Google Sheet you can open any time. You own everything.' },
+  { q: 'Do I need new software?', a: 'No. It connects to Gmail/Google Workspace or Outlook/Microsoft 365 (other inboxes via IMAP) and a Google Sheet you can open any time. You own everything.' },
 ];
 ---
 
@@ -110,14 +110,15 @@ const faqs = [
       <h1>Turn the old roof quotes in your inbox into booked&nbsp;jobs.</h1>
       <p class="rf-lede">
         Most owners have a stack of old roof quotes that never got a yes. Every open quote gets a
-        short check-in from your own Gmail on day 2, 5 and 10 — until they book or say no.
+        short check-in from the inbox you already use on day 2, 5 and 10 — until they book or say
+        no.
       </p>
       <div class="rf-cta">
         <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer">Book a call</a>
         <a class="btn btn-secondary" href="#how">See how it works</a>
       </div>
       <p class="rf-trust">
-        Solo builder · runs in your Gmail &amp; Sheets · you own it · $497 flat, live in 5 days
+        Solo builder · runs in your inbox &amp; Sheets · you own it · $497 flat, live in 5 days
       </p>
     </div>
   </section>
@@ -134,7 +135,7 @@ const faqs = [
       <div class="section-head">
         <h2>What happens to every open quote</h2>
         <p class="section-lede">
-          It runs from the Gmail you already use. Nothing new for you or the homeowner to learn.
+          It runs from the inbox you already use. Nothing new for you or the homeowner to learn.
         </p>
       </div>
       <ol class="rf-steps">
@@ -184,7 +185,7 @@ const faqs = [
         </div>
         <ul>
           <li>First 100 old quotes followed up</li>
-          <li>Day 2 / day 5 / day 10 from your Gmail</li>
+          <li>Day 2 / day 5 / day 10 from your own inbox</li>
           <li>Stops the moment the homeowner replies</li>
           <li>Status sheet: who booked, who is still open</li>
           <li>If the first 100 quotes get zero replies in 14 days, the $497 is refunded</li>
