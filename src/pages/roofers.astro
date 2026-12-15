@@ -1,0 +1,440 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../data/projects';
+
+const calUrl = siteConfig.calendarUrl;
+const email = siteConfig.email;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Old roof quote follow-up for roofing companies',
+    serviceType: 'Old-quote follow-up automation',
+    provider: {
+      '@type': 'Person',
+      name: 'Christian John Vallejos',
+      url: 'https://inodepi.github.io/',
+    },
+    areaServed: 'Florida',
+    description:
+      'Done-for-you follow-up for old roof quotes. Every open quote gets a check-in from the company\'s own Gmail on day 2, 5 and 10 until the homeowner books or says no.',
+    offers: {
+      '@type': 'Offer',
+      price: '497',
+      priceCurrency: 'USD',
+      description: 'Flat pilot: first 100 old quotes followed up, live in 5 days, 50% upfront.',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How much does the roof-quote follow-up cost?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '$497 flat for the first 100 old quotes, 50% upfront, live in 5 days. No retainer.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What do I need to provide?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Access to the Gmail inbox you send quotes from, a Google Sheet or export of your old quotes, and 20 minutes to connect them. The workflow runs in your own accounts.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does the follow-up stop when a homeowner replies?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Each open quote gets a short check-in on day 2, a nudge on day 5 and a close-the-loop note on day 10. The sequence stops the moment the homeowner replies.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What if nobody replies?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'If your first 100 quotes get zero replies in 14 days, the $497 is refunded.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do I need new software?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. It runs from the Gmail you already use and a Google Sheet you can open at any time.',
+        },
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://inodepi.github.io/' },
+      { '@type': 'ListItem', position: 2, name: 'Roofers', item: 'https://inodepi.github.io/roofers/' },
+    ],
+  },
+];
+
+const steps = [
+  { day: 'Day 0', title: 'Quote sent', body: 'You send the estimate the way you already do. Nothing changes for the homeowner.' },
+  { day: 'Day 2', title: 'Check-in', body: 'A short friendly check-in goes from your Gmail: did the quote land, any questions?' },
+  { day: 'Day 5', title: 'Nudge', body: 'One gentle nudge with a clear next step — a call, a revised scope, or a yes.' },
+  { day: 'Day 10', title: 'Close the loop', body: 'A final note that makes it easy to say yes or no. The sequence stops the moment they reply.' },
+];
+
+const faqs = [
+  { q: 'How much does it cost?', a: '$497 flat for the first 100 old quotes — 50% upfront, live in 5 days. No retainer.' },
+  { q: 'What do you need from me?', a: 'Access to the Gmail you send quotes from, your old quote list in a Google Sheet or export, and 20 minutes to connect them.' },
+  { q: 'What if nobody replies?', a: 'If your first 100 quotes get zero replies in 14 days, I refund the $497.' },
+  { q: 'Does it stop when someone replies?', a: 'Yes. Day 2, day 5 and day 10 follow-ups run in the same thread and stop the moment the homeowner replies.' },
+  { q: 'Do I need new software?', a: 'No. It runs from your Gmail and a Google Sheet you can open any time. You own everything.' },
+];
+---
+
+<Base
+  title="Old roof quote follow-up for Florida roofers — inodepi"
+  description="Turn the old roof quotes in your inbox into booked jobs. Every open quote gets followed up from your own Gmail on day 2, 5 and 10 — until they book or say no. $497 flat, live in 5 days."
+  jsonLd={jsonLd}
+>
+  <section class="rf-hero">
+    <div class="container">
+      <p class="rf-kicker">For Florida roofing companies</p>
+      <h1>Turn the old roof quotes in your inbox into booked&nbsp;jobs.</h1>
+      <p class="rf-lede">
+        Most owners have a stack of old roof quotes that never got a yes. Every open quote gets a
+        short check-in from your own Gmail on day 2, 5 and 10 — until they book or say no.
+      </p>
+      <div class="rf-cta">
+        <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer">Book a call</a>
+        <a class="btn btn-secondary" href="#how">See how it works</a>
+      </div>
+      <p class="rf-trust">
+        Solo builder · runs in your Gmail &amp; Sheets · you own it · $497 flat, live in 5 days
+      </p>
+    </div>
+  </section>
+
+  <section class="rf-band">
+    <div class="container">
+      <p class="rf-band-big">50 old quotes × 1–2 booked = a job you're not getting today.</p>
+      <p class="rf-band-sub">$497 flat · live in 5 days · 50% upfront · 100 old quotes included</p>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <h2>What happens to every open quote</h2>
+        <p class="section-lede">
+          It runs from the Gmail you already use. Nothing new for you or the homeowner to learn.
+        </p>
+      </div>
+      <ol class="rf-steps">
+        {steps.map((s) => (
+          <li>
+            <span class="rf-day">{s.day}</span>
+            <strong>{s.title}</strong>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section rf-get">
+    <div class="container">
+      <div class="section-head">
+        <h2>What you get in 5 days</h2>
+      </div>
+      <div class="rf-cards">
+        <article>
+          <span class="rf-card-num">01</span>
+          <h3>Connect</h3>
+          <p>We connect your Gmail and a Google Sheet, and load your old quotes. 20 minutes on a call.</p>
+        </article>
+        <article>
+          <span class="rf-card-num">02</span>
+          <h3>Build</h3>
+          <p>The day 2 / 5 / 10 sequence, stop-on-reply and a status sheet showing who booked and who is still open.</p>
+        </article>
+        <article>
+          <span class="rf-card-num">03</span>
+          <h3>Test &amp; hand over</h3>
+          <p>We test on your first 5 quotes, then hand over a written runbook. Your accounts, your data, yours to keep.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rf-price">
+    <div class="container">
+      <div class="rf-price-card">
+        <div>
+          <p class="rf-kicker">The pilot</p>
+          <h2>$497 flat</h2>
+          <p class="rf-price-note">50% upfront · live in 5 days · no retainer</p>
+        </div>
+        <ul>
+          <li>First 100 old quotes followed up</li>
+          <li>Day 2 / day 5 / day 10 from your Gmail</li>
+          <li>Stops the moment the homeowner replies</li>
+          <li>Status sheet: who booked, who is still open</li>
+          <li>If the first 100 quotes get zero replies in 14 days, the $497 is refunded</li>
+        </ul>
+        <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer">Book a call</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rf-proof">
+    <div class="container rf-proof-grid">
+      <div>
+        <h2>Built and run like the outreach you just read</h2>
+        <p>
+          The same workflow is already running my own outbound: leads harvested and checked, sent in
+          small daily batches, replies triaged so follow-ups stop. Proof of the build:
+        </p>
+        <p class="rf-proof-links">
+          <a href="/demo/roofing/">See the roofing demo</a>
+          <span>·</span>
+          <a href="/dead-lead-retrieval/">See the follow-up build</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rf-faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>Questions</h2>
+      </div>
+      <dl>
+        {faqs.map((f) => (
+          <div>
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section rf-final">
+    <div class="container">
+      <h2>Want one less thing to chase this month?</h2>
+      <p class="section-lede">15 minutes on how your business runs now and whether this is worth it.</p>
+      <div class="rf-cta">
+        <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer">Book a call</a>
+        <a class="btn btn-secondary" href={`mailto:${email}?subject=Old%20roof%20quotes`}>Reply by email</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Base>
+
+<style>
+  .rf-hero {
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+  }
+  .rf-kicker {
+    margin: 0 0 0.9rem;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .rf-hero h1 {
+    margin: 0;
+    max-width: 17ch;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+  .rf-lede {
+    margin: 1.25rem 0 0;
+    max-width: 44rem;
+    font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  .rf-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.6rem;
+  }
+  .rf-trust {
+    margin: 1.2rem 0 0;
+    color: var(--ink-dim);
+    font-size: 0.9rem;
+  }
+  .rf-band {
+    border-block: 1px solid var(--line);
+    background: var(--panel);
+    padding-block: 1.8rem;
+    text-align: center;
+  }
+  .rf-band-big {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+    letter-spacing: -0.02em;
+  }
+  .rf-band-sub {
+    margin: 0.5rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .rf-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rf-steps li {
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+  }
+  .rf-day {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--panel-raised);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+  .rf-steps strong {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 1.02rem;
+  }
+  .rf-steps p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .rf-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+  }
+  .rf-cards article {
+    padding: 1.35rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+  }
+  .rf-card-num {
+    font-family: var(--font-mono);
+    color: var(--ink-dim);
+    font-size: 0.8rem;
+  }
+  .rf-cards h3 {
+    margin: 0.5rem 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+  .rf-cards p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.93rem;
+    line-height: 1.55;
+  }
+  .rf-price-card {
+    display: grid;
+    gap: 1.4rem;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+  .rf-price-card h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    letter-spacing: -0.02em;
+  }
+  .rf-price-note {
+    margin: 0.35rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .rf-price-card ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+  .rf-price-card .btn {
+    justify-self: start;
+  }
+  .rf-proof-grid h2 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+  .rf-proof-grid p {
+    max-width: 42rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+  .rf-proof-links a {
+    color: var(--accent);
+  }
+  .rf-proof-links span {
+    color: var(--ink-dim);
+    margin-inline: 0.4rem;
+  }
+  .rf-faq dl {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 46rem;
+    margin: 0;
+  }
+  .rf-faq dl > div {
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+  }
+  .rf-faq dt {
+    font-weight: 600;
+  }
+  .rf-faq dd {
+    margin: 0.35rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .rf-final {
+    border-top: 1px solid var(--line);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .rf-final h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+    letter-spacing: -0.02em;
+  }
+</style>

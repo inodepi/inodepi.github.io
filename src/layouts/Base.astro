@@ -16,7 +16,8 @@ interface Props {
 const { title, description, jsonLd, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const hasContact = ['/', '/extras/'].includes(Astro.url.pathname);
-const contactHref = hasContact ? '#contact' : `${base}#contact`;
+const isRoofers = Astro.url.pathname === '/roofers/';
+const contactHref = isRoofers ? siteConfig.calendarUrl : hasContact ? '#contact' : `${base}#contact`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(`${base}og.png`, Astro.site).href;
 ---
