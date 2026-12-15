@@ -195,6 +195,28 @@ const faqs = [
     </div>
   </section>
 
+  <section class="section rf-see">
+    <div class="container">
+      <div class="section-head">
+        <h2>What the homeowner sees</h2>
+        <p class="section-lede">Short, human, from your name — not a blast.</p>
+      </div>
+      <div class="rf-thread">
+        <article class="rf-msg"><span>Day 2 · from you</span><p>Hi Sarah — just checking in on the roof quote. Did it land okay, and do you have any questions I can clear up?</p></article>
+        <article class="rf-msg"><span>Day 5 · from you</span><p>One quick nudge on the roof quote — happy to walk through the scope or adjust anything. Want me to hold the price for another week?</p></article>
+        <article class="rf-msg"><span>Day 10 · from you</span><p>Last note from me so I'm not crowding you: if the timing isn't right, no problem — just say the word and I'll close the loop.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rf-trust-sec">
+    <div class="container">
+      <h2>Built by Christian John Vallejos</h2>
+      <p class="rf-trust-copy">Solo builder focused on Florida roofers. I set up the follow-up, test it on your first 5 quotes, and hand over the keys. Reply by email or WhatsApp — usually within one business day.</p>
+      <p class="rf-proof-links"><a href={`mailto:${email}`}>{email}</a> <span>·</span> <a href="https://wa.me/639386042425" rel="noopener noreferrer">WhatsApp +63 938 604 2425</a></p>
+    </div>
+  </section>
+
   <section class="section rf-proof">
     <div class="container rf-proof-grid">
       <div>
@@ -236,6 +258,9 @@ const faqs = [
         <a class="btn btn-primary" href={calUrl} target="_blank" rel="noopener noreferrer">Book a call</a>
         <a class="btn btn-secondary" href={`mailto:${email}?subject=Old%20roof%20quotes`}>Reply by email</a>
       </div>
+      <p class="rf-secondary">
+        Not ready to book? <a href={`mailto:${email}?subject=Old%20roof%20quotes%20—%20quick%20plan`}>Email me your quote count</a> and I'll send a 2-minute plan.
+      </p>
     </div>
   </section>
 
@@ -437,5 +462,47 @@ const faqs = [
     font-family: var(--font-display);
     font-size: clamp(1.8rem, 3.4vw, 2.5rem);
     letter-spacing: -0.02em;
+  }
+  .rf-thread {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 44rem;
+  }
+  .rf-msg {
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+  }
+  .rf-msg span {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+  .rf-msg p {
+    margin: 0;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .rf-trust-sec h2 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+  .rf-trust-copy {
+    max-width: 42rem;
+    margin: 0 0 0.75rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+  .rf-secondary {
+    margin: 1.2rem 0 0;
+    color: var(--ink-dim);
+    font-size: 0.95rem;
+  }
+  .rf-secondary a {
+    color: var(--accent);
   }
 </style>

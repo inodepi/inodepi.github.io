@@ -2,6 +2,10 @@
 
 > n8n automation architect. I build multi-workflow systems that connect APIs, webhooks, AI pipelines, CRM and operations tooling — and the websites those loops start on. Solo builder, flat setup fee, you own every account.
 
+## Current offer
+
+- [Old roof quote follow-up for Florida roofers](https://inodepi.github.io/roofers/): every open roof quote gets followed up from the inbox you already use on day 2, 5 and 10 — until they book or say no. $497 flat, live in 5 days.
+
 ## Live builds
 
 - [Lead Intake](https://inodepi.github.io/lead-intake/): a five-field intake form that writes a row to a Google Sheet, posts a Discord alert and emails the lead a signed confirmation, with contact windows in the visitor's timezone.
