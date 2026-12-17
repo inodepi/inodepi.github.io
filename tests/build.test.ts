@@ -67,6 +67,7 @@ test('Ridgeline roofing demo builds, is noindex, and is linked from homepage and
   assert.match(demo, /Roof inspector|roof-stage/);
   const home = read('index.html');
   assert.match(home, /\/demo\/ridgeworks\//);
+  assert.match(demo, /github\.com\/inodepi\/ridgeworks-ai-receptionist/);
   const extras = read('extras/index.html');
   assert.match(extras, /\/demo\/ridgeworks\//);
   assert.ok(existsSync(new URL('../dist/websites/ridgeworks.jpg', import.meta.url)), 'preview card exists');

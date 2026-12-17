@@ -418,7 +418,10 @@ const faqs = [
           <li>Stops the moment the homeowner replies.</li>
           <li>The exact workflow inodepi runs for roofers at $599.</li>
         </ul>
-        <a class="btn btn-line" href="/#pricing">See pricing</a>
+        <div class="fu-cta">
+          <a class="btn btn-line" href="/#pricing">See pricing</a>
+          <a class="fu-repo" href="https://github.com/inodepi/ridgeworks-ai-receptionist" target="_blank" rel="noopener noreferrer">View the stack on GitHub →</a>
+        </div>
       </div>
 
       <div class="phone" aria-label="Sample follow-up thread">
@@ -1333,6 +1336,19 @@ const faqs = [
   @media (min-width: 980px) {
     .follow-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; }
   }
+  .fu-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .fu-repo {
+    color: var(--d-accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .fu-repo:hover { text-decoration: underline; }
   .fu-points {
     margin: 1.25rem 0 1.5rem;
     padding-left: 1.1rem;

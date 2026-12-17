@@ -4,7 +4,7 @@
 
 ## Flagships
 
-- **Speed-to-Lead AI receptionist** — answers inbound calls, qualifies the roof issue, captures an email, emails a summary + ballpark quote seconds after hangup, and books the inspection. Live demo: [Ridgeline Roof Works](https://inodepi.github.io/demo/ridgeworks/) — interactive site, a 2:57 walkthrough recording, and a live AI demo line (+1 771-222-26301) that really emails the summary + quote.
+- **Speed-to-Lead AI receptionist** — answers inbound calls, qualifies the roof issue, captures an email, emails a summary + ballpark quote seconds after hangup, and books the inspection. Live demo: [Ridgeline Roof Works](https://inodepi.github.io/demo/ridgeworks/) — interactive site, an in-browser AI test call, a 2:57 walkthrough recording, and a summary + ballpark quote emailed after the call. Stack on GitHub: https://github.com/inodepi/ridgeworks-ai-receptionist
 - **Old-quote follow-up pilot** — up to 100 old quotes chased from the inbox you already use on day 2, 5 and 10, until they book or say no. $599 total: $299.50 upfront via PayPal, $299.50 after replies; second half waived if zero replies in 14 days. Live in 5 days.
 
 ## Pricing (homepage #pricing)
