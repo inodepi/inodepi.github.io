@@ -2,20 +2,20 @@
 const steps = [
   {
     time: '0:00',
-    title: 'Missed call',
-    body: 'The call rings out and lands in voicemail. On most sites, that lead is gone.',
+    title: 'The call ends',
+    body: 'The AI receptionist finishes qualifying: clay tile, missing shingles, full replacement, Monday afternoon inspection.',
     hue: 'var(--node-rose)',
   },
   {
     time: '0:15',
-    title: 'Instant text-back',
-    body: 'A text goes back in under 30 seconds, and the lead is written to your sheet before anyone picks up a phone.',
+    title: 'Agent summary',
+    body: 'Call complete — the summary and transcript are ready before anyone picks up a phone.',
     hue: 'var(--node-amber)',
   },
   {
-    time: '0:40',
-    title: 'Follow-up and alert',
-    body: 'Three text nudges run themselves. The moment the lead replies, you get the call-now alert.',
+    time: '0:25',
+    title: 'Inbox refreshed',
+    body: 'Switch to Gmail, hit refresh, and the summary plus a ballpark quote are already in the inbox.',
     hue: 'var(--node-teal)',
   },
 ];
@@ -24,11 +24,12 @@ const steps = [
 <section class="section" id="speed-to-lead">
   <div class="container">
     <div class="section-head">
-      <p class="stl-kicker">The other leak · Speed-to-Lead</p>
-      <h2>See a missed call become a booked job.</h2>
+      <p class="stl-kicker">Speed-to-Lead · real recording · 0:30</p>
+      <h2>Hear the call. Then watch the inbox refresh.</h2>
       <p class="section-lede">
-        A 60-second look at the missed-call recovery flow: instant text-back, a logged lead,
-        three text nudges, and an alert the moment they reply.
+        Thirty seconds, unedited: the AI receptionist finishes a live call, the agent summary
+        appears, then a Gmail refresh shows the call summary and ballpark quote already waiting
+        in the inbox.
       </p>
     </div>
 
@@ -38,20 +39,20 @@ const steps = [
           controls
           preload="none"
           playsinline
-          poster="/videos/speed-to-lead.jpg"
-          width="1920"
-          height="1080"
+          poster="/videos/speed-to-lead-live.jpg"
+          width="1280"
+          height="720"
         >
-          <source src="/videos/speed-to-lead.mp4" type="video/mp4" />
-          <track kind="captions" src="/videos/speed-to-lead.vtt" srclang="en" label="English" />
-          Your browser cannot play this film. <a href="/videos/speed-to-lead.mp4">Download it</a>.
+          <source src="/videos/speed-to-lead-live.mp4" type="video/mp4" />
+          <track kind="captions" src="/videos/speed-to-lead-live.vtt" srclang="en" label="English" />
+          Your browser cannot play this film. <a href="/videos/speed-to-lead-live.mp4">Download it</a>.
         </video>
-        <figcaption>Speed-to-Lead walkthrough · 1:00 · captions available</figcaption>
+        <figcaption>Speed-to-Lead live recording · 0:30 · captions available</figcaption>
       </figure>
 
       <ol class="stl-steps">
         {steps.map((step, i) => (
-          <li style={`--stop:${step.hue}`} data-seek={i === 0 ? 0 : i === 1 ? 15 : 40}>
+          <li style={`--stop:${step.hue}`} data-seek={i === 0 ? 0 : i === 1 ? 15 : 25}>
             <span class="stl-time">{step.time}</span>
             <h3>{step.title}</h3>
             <p>{step.body}</p>
@@ -61,14 +62,14 @@ const steps = [
     </div>
 
     <div class="stl-cta">
-      <a class="btn btn-primary" href="#contact">Add missed-call text-back</a>
+      <a class="btn btn-primary" href="#contact">Get this receptionist</a>
       <p>Built inside your own accounts. You own everything.</p>
     </div>
 
     <p class="stl-note">
-      Smaller add-on to the <a href="/roofers/">old-quote follow-up</a>. Want SMS, chat and voice
-      on the same thread? That is the
-      <a href="/omnichannel-receptionist/">Omnichannel AI Receptionist</a>.
+      Recorded from a real call with the Ridgeworks demo. See the
+      <a href="/demo/ridgeworks/#walkthrough">2:57 full walkthrough</a> or the
+      <a href="/roofers/">roofers offer</a>.
     </p>
   </div>
 </section>

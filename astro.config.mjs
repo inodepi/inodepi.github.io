@@ -96,12 +96,12 @@ export default defineConfig({
             changefreq: 'weekly',
             priority: 1.0,
             video: {
-              title: 'Speed-to-Lead: a missed call becomes a booked job — inodepi',
+              title: 'Speed-to-Lead: a real AI call, then the inbox refreshes — inodepi',
               description:
-                'One-minute walkthrough: a missed call gets an instant text-back, the lead is written to your sheet, three text nudges run, and a reply triggers a call-now alert.',
-              thumbnail_loc: `${SITE}/videos/speed-to-lead.jpg`,
-              content_loc: `${SITE}/videos/speed-to-lead.mp4`,
-              duration: 60,
+                'Thirty-second real recording: the AI receptionist finishes a call, the agent summary appears, then a Gmail refresh reveals the call summary and ballpark quote email.',
+              thumbnail_loc: `${SITE}/videos/speed-to-lead-live.jpg`,
+              content_loc: `${SITE}/videos/speed-to-lead-live.mp4`,
+              duration: 30,
             },
           };
         }
