@@ -96,12 +96,12 @@ export default defineConfig({
             changefreq: 'weekly',
             priority: 1.0,
             video: {
-              title: 'Speed-to-Lead: a real AI call, then the inbox refreshes — inodepi',
+              title: 'Speed-to-Lead: goodbye, then the inbox refreshes — inodepi',
               description:
-                'Thirty-second real recording: the AI receptionist finishes a call, the agent summary appears, then a Gmail refresh reveals the call summary and ballpark quote email.',
+                'Eighteen-second real recording: the AI receptionist says goodbye, the agent summary appears, then a Gmail refresh shows the new email with the call summary and ballpark quote.',
               thumbnail_loc: `${SITE}/videos/speed-to-lead-live.jpg`,
               content_loc: `${SITE}/videos/speed-to-lead-live.mp4`,
-              duration: 30,
+              duration: 18,
             },
           };
         }

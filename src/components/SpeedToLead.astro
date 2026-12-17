@@ -2,20 +2,20 @@
 const steps = [
   {
     time: '0:00',
-    title: 'The call ends',
-    body: 'The AI receptionist finishes qualifying: clay tile, missing shingles, full replacement, Monday afternoon inspection.',
+    title: 'The AI says goodbye',
+    body: 'The receptionist closes the call: "Have a great day. Goodbye."',
     hue: 'var(--node-rose)',
   },
   {
-    time: '0:15',
+    time: '0:04',
     title: 'Agent summary',
     body: 'Call complete — the summary and transcript are ready before anyone picks up a phone.',
     hue: 'var(--node-amber)',
   },
   {
-    time: '0:25',
+    time: '0:10',
     title: 'Inbox refreshed',
-    body: 'Switch to Gmail, hit refresh, and the summary plus a ballpark quote are already in the inbox.',
+    body: 'Switch to Gmail, hit refresh, and the new email with the summary plus a ballpark quote is at the top.',
     hue: 'var(--node-teal)',
   },
 ];
@@ -24,12 +24,12 @@ const steps = [
 <section class="section" id="speed-to-lead">
   <div class="container">
     <div class="section-head">
-      <p class="stl-kicker">Speed-to-Lead · real recording · 0:30</p>
-      <h2>Hear the call. Then watch the inbox refresh.</h2>
+      <p class="stl-kicker">Speed-to-Lead · real recording · 0:18</p>
+      <h2>Goodbye. Then watch the inbox refresh.</h2>
       <p class="section-lede">
-        Thirty seconds, unedited: the AI receptionist finishes a live call, the agent summary
-        appears, then a Gmail refresh shows the call summary and ballpark quote already waiting
-        in the inbox.
+        Eighteen seconds, unedited: the AI receptionist says goodbye, the agent summary appears,
+        then a Gmail refresh shows the new email with the call summary and ballpark quote at the
+        top of the inbox.
       </p>
     </div>
 
@@ -47,12 +47,12 @@ const steps = [
           <track kind="captions" src="/videos/speed-to-lead-live.vtt" srclang="en" label="English" />
           Your browser cannot play this film. <a href="/videos/speed-to-lead-live.mp4">Download it</a>.
         </video>
-        <figcaption>Speed-to-Lead live recording · 0:30 · captions available</figcaption>
+        <figcaption>Speed-to-Lead live recording · 0:18 · captions available</figcaption>
       </figure>
 
       <ol class="stl-steps">
         {steps.map((step, i) => (
-          <li style={`--stop:${step.hue}`} data-seek={i === 0 ? 0 : i === 1 ? 15 : 25}>
+          <li style={`--stop:${step.hue}`} data-seek={i === 0 ? 0 : i === 1 ? 4 : 10}>
             <span class="stl-time">{step.time}</span>
             <h3>{step.title}</h3>
             <p>{step.body}</p>
