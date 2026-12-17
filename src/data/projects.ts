@@ -47,6 +47,7 @@ export interface SideProject {
 export interface SiteConfig {
   name: string;
   role: string;
+  founderName: string;
   email: string;
   whatsappUrl: string;
   calendarUrl: string;
@@ -58,7 +59,8 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: 'inodepi',
-  role: 'n8n automation architect',
+  role: 'workflows & websites for roofing companies',
+  founderName: 'Christian John Vallejos',
   email: 'kristiandyanbusiness@gmail.com',
   whatsappUrl: 'https://wa.me/639386042425',
   calendarUrl: 'https://cal.com/christian-john-vallejos-adws8d/discovery',
@@ -69,18 +71,6 @@ export const siteConfig: SiteConfig = {
 };
 
 export const automationRepos: AutomationRepo[] = [
-  {
-    id: 'lead-intake',
-    title: 'Lead Intake',
-    problem: 'A form that only collects goes cold — the visitor waits and books with whoever replies first.',
-    stack: ['n8n', 'Google Sheets', 'Discord', 'Gmail'],
-    summary:
-      'One submit writes the row, posts a Discord alert and emails the lead a confirmation, with contact windows in their own timezone. Live on this site.',
-    repoUrl: '/lead-intake/',
-    linkLabel: 'View the build',
-    featured: true,
-    hue: 'violet',
-  },
   {
     id: 'omnichannel-receptionist',
     title: 'Omnichannel AI Receptionist',
@@ -99,11 +89,23 @@ export const automationRepos: AutomationRepo[] = [
     problem: 'Blind blasts burn the domain — 18% bounce, one follow-up, no send window.',
     stack: ['n8n', 'Google Sheets', 'Jina', 'AI model', 'Gmail'],
     summary:
-      'Three n8n workflows enrich each lead from its own site, send 15 researched emails a day at 09:30 local, and follow up three times until someone replies. Your accounts, flat setup fee.',
+      'The stack I run on my own Florida outreach: three n8n workflows enrich each lead from its own site, send 25 researched emails a day at 09:30 local, and follow up four times until someone replies. Your accounts, flat setup fee.',
     repoUrl: '/lead-enrichment/',
     linkLabel: 'View the build',
     featured: true,
     hue: 'blue',
+  },
+  {
+    id: 'lead-intake',
+    title: 'Lead Intake',
+    problem: 'A form that only collects goes cold — the visitor waits and books with whichever contractor replies first.',
+    stack: ['n8n', 'Google Sheets', 'Discord', 'Gmail'],
+    summary:
+      'One submit writes the row, posts a Discord alert and emails the lead a confirmation, with contact windows in their own timezone. Live on this site.',
+    repoUrl: '/lead-intake/',
+    linkLabel: 'View the build',
+    featured: true,
+    hue: 'violet',
   },
   {
     id: 'dead-lead-retrieval',
@@ -114,7 +116,7 @@ export const automationRepos: AutomationRepo[] = [
       'A daily n8n run sends context-aware check-ins to dormant leads, flips the row to Sent and pings Discord with “{name} is haunting you”. A reply marks the row Replied. Your accounts, flat setup fee.',
     repoUrl: '/dead-lead-retrieval/',
     linkLabel: 'View the build',
-    featured: true,
+    featured: false,
     hue: 'rose',
   },
   {
@@ -126,7 +128,7 @@ export const automationRepos: AutomationRepo[] = [
       'A daily n8n run computes days overdue, sends a tone-matched reminder signed from your inbox, writes the follow-up back to the row and pings Discord with the client, invoice and amount. Your accounts, flat setup fee.',
     repoUrl: '/ar-invoice-reminder/',
     linkLabel: 'View the build',
-    featured: true,
+    featured: false,
     hue: 'amber',
   },
 ];

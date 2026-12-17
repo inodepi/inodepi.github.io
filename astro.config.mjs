@@ -96,9 +96,9 @@ export default defineConfig({
             changefreq: 'weekly',
             priority: 1.0,
             video: {
-              title: 'inodepi — close the loops you keep dropping',
+              title: 'Speed-to-Lead: a missed call becomes a booked job — inodepi',
               description:
-                'A one-minute walkthrough of the missed-call recovery workflow: instant text-back, a logged lead, a three-step follow-up and an alert on reply.',
+                'One-minute walkthrough: a missed call gets an instant text-back, the lead is written to your sheet, three text nudges run, and a reply triggers a call-now alert.',
               thumbnail_loc: `${SITE}/videos/speed-to-lead.jpg`,
               content_loc: `${SITE}/videos/speed-to-lead.mp4`,
               duration: 60,

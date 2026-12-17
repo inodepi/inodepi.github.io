@@ -19,6 +19,8 @@ interface Props {
   successTitle: string;
   successBody: string;
   reset?: string;
+  /** When set, the form POSTs its fields as JSON here instead of staying client-side. */
+  endpoint?: string;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   successTitle,
   successBody,
   reset = 'Send another request',
+  endpoint,
 } = Astro.props;
 ---
 
@@ -40,7 +43,7 @@ const {
     {intro && <p class="dq-intro">{intro}</p>}
   </div>
 
-  <form class="dq" data-demo-form novalidate>
+  <form class="dq" data-demo-form data-endpoint={endpoint ?? ''} novalidate>
     <div class="dq-grid">
       {
         fields.map((field) => (
@@ -82,12 +85,17 @@ const {
     </div>
 
     <button class="dq-submit" type="submit">{submit}</button>
+    <p class="dq-status" data-demo-status role="status" aria-live="polite"></p>
     {note && <p class="dq-note">{note}</p>}
 
     <div class="dq-done" data-demo-done hidden role="status" aria-live="polite" tabindex="-1">
       <h3 class="dq-done-title">{successTitle}</h3>
       <p class="dq-done-body">{successBody}</p>
-      <p class="dq-demo-note">This form is a demo: nothing was sent and no request was created.</p>
+      {endpoint ? (
+        <p class="dq-demo-note">Live demo: this really wrote a row to inodepi's test Sheet and pinged Telegram. No roofing crew will call you.</p>
+      ) : (
+        <p class="dq-demo-note">This form is a demo: nothing was sent and no request was created.</p>
+      )}
       <button class="dq-reset" type="button" data-demo-reset>{reset}</button>
     </div>
   </form>
@@ -97,10 +105,14 @@ const {
   document.querySelectorAll<HTMLFormElement>('[data-demo-form]').forEach((form) => {
     const done = form.querySelector<HTMLElement>('[data-demo-done]');
     const reset = form.querySelector<HTMLButtonElement>('[data-demo-reset]');
+    const status = form.querySelector<HTMLElement>('[data-demo-status]');
+    const submitBtn = form.querySelector<HTMLButtonElement>('.dq-submit');
     if (!done) return;
+    const endpoint = form.dataset.endpoint || '';
+    const submitLabel = submitBtn?.textContent || '';
 
     const showDone = () => {
-      form.querySelectorAll<HTMLElement>('.dq-grid, .dq-submit, .dq-note').forEach((node) => {
+      form.querySelectorAll<HTMLElement>('.dq-grid, .dq-submit, .dq-note, .dq-status').forEach((node) => {
         node.hidden = true;
       });
       done.hidden = false;
@@ -108,13 +120,38 @@ const {
       done.scrollIntoView({ block: 'center', behavior: 'smooth' });
     };
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
-      showDone();
+      if (!endpoint) {
+        showDone();
+        return;
+      }
+      if (status) { status.hidden = false; status.textContent = ''; }
+      const payload = Object.fromEntries(new FormData(form).entries());
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+      }
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.ok === false) throw new Error('request failed');
+        showDone();
+      } catch (error) {
+        if (status) status.textContent = 'Could not send. Please try again in a moment.';
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitLabel;
+        }
+      }
     });
 
     reset?.addEventListener('click', () => {
@@ -122,6 +159,11 @@ const {
       form.querySelectorAll<HTMLElement>('.dq-grid, .dq-submit, .dq-note').forEach((node) => {
         node.hidden = false;
       });
+      if (status) status.hidden = true;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitLabel;
+      }
       form.reset();
       form.querySelector<HTMLElement>('[data-demo-control]')?.focus();
     });
@@ -129,6 +171,11 @@ const {
 </script>
 
 <style>
+  .dq-status {
+    margin: 0.6rem 0 0;
+    color: #ff8a7a;
+    font-size: 0.9rem;
+  }
   .dq-wrap {
     display: grid;
     gap: 1.25rem;

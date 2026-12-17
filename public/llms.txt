@@ -1,18 +1,21 @@
 # inodepi
 
-> n8n automation architect. I build multi-workflow systems that connect APIs, webhooks, AI pipelines, CRM and operations tooling — and the websites those loops start on. Solo builder, flat setup fee, you own every account.
+> Workflows and websites for roofing companies. Old roof quotes are chased from the company's own inbox on day 2, 5 and 10 — until the homeowner books or says no. Solo builder Christian John Vallejos. Flat setup fee, you own every account.
 
 ## Current offer
 
-- [Old roof quote follow-up for Florida roofers](https://inodepi.github.io/roofers/): every open roof quote gets followed up from the inbox you already use on day 2, 5 and 10 — until they book or say no. $599 total: $299.50 upfront via PayPal, $299.50 after replies; second half waived if zero replies in 14 days.
+- [Old roof quote follow-up for roofing companies](https://inodepi.github.io/roofers/): up to 100 old roof quotes followed up from the inbox you already use on day 2, 5 and 10 — until they book or say no. $599 total: $299.50 upfront via PayPal, $299.50 after replies; second half waived if zero replies in 14 days. Pilot price for the first 3 roofing companies, then $999. Live in 5 days. Home base: Florida.
+- Missed-call text-back add-on: $399 with the pilot, $499 alone; a missed call gets a text back in under 30 seconds, a row in your sheet and three text nudges until they reply.
+- Roofing website + quote-request form: from $1,200, live in 1–2 weeks; 4–5 pages wired to the same Sheet and inbox.
+- The Roofing Lead System bundle: $1,799, live in 2–3 weeks; website, quote-request form, old-quote follow-up and missed-call text-back (saves $400+ versus the parts).
 
-## Live builds
+## Systems
 
-- [Lead Intake](https://inodepi.github.io/lead-intake/): a five-field intake form that writes a row to a Google Sheet, posts a Discord alert and emails the lead a signed confirmation, with contact windows in the visitor's timezone.
-- [AI Lead Enrichment](https://inodepi.github.io/lead-enrichment/): three n8n workflows that enrich each lead from its own website, send 25 researched cold emails a day at 09:30 in the prospect's timezone, and follow up three times until someone replies.
-- [Dead Lead Retrieval](https://inodepi.github.io/dead-lead-retrieval/): a daily n8n run that reopens dormant leads with context-aware check-ins it sends itself, flips the row to Sent, pings Discord and marks replies as Replied.
-- [AR Invoice Reminder](https://inodepi.github.io/ar-invoice-reminder/): a daily n8n run that computes days overdue, sends a tone-matched reminder (friendly, firm, urgent) signed from your inbox, logs the follow-up and pings Discord. A reply claiming payment stops the sequence.
+- [AI Lead Enrichment](https://inodepi.github.io/lead-enrichment/): the cold outreach stack run on my own Florida list — three n8n workflows that enrich each lead from its own website, send 25 researched emails a day at 09:30 in the prospect's timezone, and follow up four times until someone replies.
+- [Lead Intake](https://inodepi.github.io/lead-intake/): the form on this site — a five-field intake that writes a row to a Google Sheet, posts a Discord alert and emails the lead a signed confirmation, with contact windows in the visitor's timezone. Live on this site.
 - [Omnichannel AI Receptionist](https://inodepi.github.io/omnichannel-receptionist/): one n8n receptionist that answers voice, SMS and chat, books real calendar slots and logs every thread.
+- [Dead Lead Retrieval](https://inodepi.github.io/dead-lead-retrieval/): a daily n8n run that reopens dormant leads with context-aware check-ins, flips the row to Sent, pings Discord and marks replies as Replied.
+- [AR Invoice Reminder](https://inodepi.github.io/ar-invoice-reminder/): a daily n8n run that computes days overdue, sends a tone-matched reminder (friendly, firm, urgent) signed from your inbox, logs the follow-up and pings Discord. A reply claiming payment stops the sequence.
 
 ## Extras
 
@@ -20,12 +23,13 @@
 
 ## How it works
 
-1. A 15-minute discovery call maps the process and decides whether automation is worth it.
-2. A fixed-scope build lands a working automation in your own stack early.
-3. Handover: workflow JSON, documentation and a walkthrough. You own everything.
+1. A 15-minute call maps your current follow-up and decides whether this is worth it.
+2. The day 2 / 5 / 10 sequence is built in your own inbox and Google Sheet, tested on your first 5 quotes.
+3. Handover: written runbook, status sheet and a walkthrough. You own everything.
 
 ## Contact
 
+- Founder: Christian John Vallejos
 - Email: kristiandyanbusiness@gmail.com
 - Discovery call: https://cal.com/christian-john-vallejos-adws8d/discovery
 - GitHub: https://github.com/inodepi

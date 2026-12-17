@@ -14,7 +14,7 @@ const base = import.meta.env.BASE_URL;
         <BrandMark class="footer-mark" />
         <span class="footer-text" aria-hidden="true">inode<PiGlyph class="footer-pi" /></span>
       </a>
-      <p>{siteConfig.role} · end-to-end workflow systems</p>
+      <p>{siteConfig.role} · by {siteConfig.founderName}</p>
     </div>
 
     <nav class="footer-nav" aria-label="Footer">
@@ -32,8 +32,8 @@ const base = import.meta.env.BASE_URL;
   </div>
 
   <div class="container footer-base">
-    <p>© {year} {siteConfig.name}. Independent automation practice.</p>
-    <p>Pronounced I · node · Pi</p>
+    <p>© {year} {siteConfig.name} · {siteConfig.founderName}. Solo practice.</p>
+    <p>{siteConfig.name} — say I · node · Pi</p>
   </div>
 </footer>
 

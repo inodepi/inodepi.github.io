@@ -15,86 +15,37 @@ const jsonLd = [
     '@type': 'ProfessionalService',
     '@id': 'https://inodepi.github.io/#organization',
     name: 'inodepi',
-    alternateName: 'inodepi — n8n automation architect',
+    alternateName: 'inodepi — quote follow-up for roofing companies',
     url: 'https://inodepi.github.io/',
     logo: 'https://inodepi.github.io/favicon.svg',
     image: 'https://inodepi.github.io/og.png',
     description:
-      'n8n automation architecture: multi-workflow systems that connect APIs, webhooks, AI pipelines, CRM and operations tooling, and the websites those loops start on.',
+      'Done-for-you quote follow-up for roofing companies: old roof quotes chased from the company’s own inbox on day 2, 5 and 10 until the homeowner books or says no.',
     email: siteConfig.email,
     founder: {
       '@type': 'Person',
-      name: 'Christian John',
-      jobTitle: 'n8n automation architect',
+      name: siteConfig.founderName,
+      jobTitle: 'quote follow-up for roofing companies',
     },
-    areaServed: 'Worldwide',
+    areaServed: 'United States',
     knowsAbout: [
+      'roofing lead follow-up',
+      'old quote follow-up',
       'n8n',
       'workflow automation',
-      'AI automation',
-      'API integrations',
-      'webhooks',
-      'AI voice receptionists',
-      'CRM automation',
+      'email automation',
       'cold email',
+      'AI voice receptionists',
       'invoice reminders',
-      'web design',
-      'landing pages',
     ],
     sameAs: [siteConfig.githubUrl],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'What does inodepi do?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'inodepi builds n8n automation systems and the websites they run behind: lead intake, cold outreach, dead-lead revival, invoice reminders and AI receptionists. Each build is a multi-workflow system, not a one-off script.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How much does an automation build cost?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'A build is a flat setup fee, scoped per project. You own the n8n account, the spreadsheet, the Gmail and the Discord, so there is no retainer unless you want one.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How long does a build take?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Most builds ship in one to two weeks: a working automation in your own stack early, then the error paths, documentation and handover.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Do I own the workflows and accounts?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes. Every build runs inside your own n8n, Google, Gmail and Discord accounts. You get the workflow JSON, documentation and a walkthrough.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Do you build websites too?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes. The site and the system are one handover: a fast site that catches the lead, plus the workflows that close the loop behind it.',
-        },
-      },
-    ],
   },
 ];
 ---
 
 <Base
-  title="inodepi — old-quote follow-up for Florida roofers"
-  description="Turn the old roof quotes in your inbox into booked jobs. Every open quote gets followed up from the inbox you already use on day 2, 5 and 10 — until they book or say no. $599 total — $299.50 upfront, $299.50 after replies."
+  title="inodepi — old-quote follow-up for roofing companies"
+  description="Turn old roof quotes into booked jobs: up to 100 open quotes followed up from your inbox on day 2, 5 and 10 — until they book or say no. $599, live in 5 days."
   jsonLd={jsonLd}
 >
   <Hero />

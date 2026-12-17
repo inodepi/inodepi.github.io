@@ -52,8 +52,37 @@ test('llms.txt exists and names the builds', () => {
   }
 });
 
-test('homepage carries Organization and FAQ schema', () => {
+test('homepage carries Organization schema with the founder name and no invisible FAQ', () => {
   const html = read('index.html');
   assert.match(html, /"@type":"ProfessionalService"/);
-  assert.match(html, /"@type":"FAQPage"/);
+  assert.match(html, /"name":"Christian John Vallejos"/);
+  assert.doesNotMatch(html, /"@type":"FAQPage"/);
+});
+
+test('Ridgeline roofing demo builds, is noindex, and is linked from roofers and extras', () => {
+  const demo = read('demo/ridgeworks/index.html');
+  assert.match(demo, /Ridgeline/);
+  assert.match(demo, /name="robots" content="noindex, nofollow"/);
+  assert.match(demo, /data-demo-form/);
+  assert.match(demo, /Roof inspector|roof-stage/);
+  const roofers = read('roofers/index.html');
+  assert.match(roofers, /\/demo\/ridgeworks\//);
+  const extras = read('extras/index.html');
+  assert.match(extras, /\/demo\/ridgeworks\//);
+  assert.ok(existsSync(new URL('../dist/websites/ridgeworks.jpg', import.meta.url)), 'preview card exists');
+});
+
+test('roofers page carries the priced ladder and pilot limit', () => {
+  const html = read('roofers/index.html');
+  for (const needle of ['$599', '$399', 'from $1,200', '$1,799', 'Pilot price for the first 3 roofing companies']) {
+    assert.ok(html.includes(needle), `roofers page includes ${needle}`);
+  }
+  assert.match(html, /workflows &amp; websites for roofing companies|workflows & websites for roofing companies/);
+});
+
+test('homepage showcases only the running systems, led by the outreach stack', () => {
+  const html = read('index.html');
+  assert.ok(html.indexOf('AI Lead Enrichment') < html.indexOf('Lead Intake'), 'outreach card comes first');
+  assert.doesNotMatch(html, /repo-id[^<]*>[^<]*node\/ar-invoice-reminder-agent/);
+  assert.doesNotMatch(html, /repo-id[^<]*>[^<]*node\/dead-lead-retrieval/);
 });

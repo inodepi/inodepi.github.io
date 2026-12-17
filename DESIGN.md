@@ -5,10 +5,19 @@ and the four fictional demo builds under `/demo/`.
 
 ## Product truth
 
-inodepi is an independent n8n automation practice. The site sells one action: a 15-minute
-systems audit. The `/websites` page and the demo builds support the outbound funnel —
-prospects with broken websites see a site built for their vertical plus the automation
-behind it.
+inodepi is a one-vertical practice: **workflows and websites for roofing companies**. One
+public identity, one buyer, one flagship offer: up to 100 old roof quotes chased from the
+company's own inbox on day 2, 5 and 10 — $599, live in 5 days, second half waived if zero
+replies in 14 days (pilot price for the first 3 roofing companies, then $999). The ladder on
+`/roofers/`: missed-call text-back add-on ($399 with pilot / $499 alone), roofing website +
+quote-request form (from $1,200), and The Roofing Lead System bundle ($1,799). Guarantee
+applies to the quote-follow-up tiers only. Founder: Christian John Vallejos.
+Say: "I · node · Pi".
+
+The homepage shows only the systems that back this up: the outreach stack run on my own
+Florida list (AI Lead Enrichment) and the live intake on this site. Other build pages stay
+published as reference but are not featured. Extras (`/extras/`) holds skills, demos and
+side projects. The demo builds under `/demo/` remain the outbound funnel's vertical samples.
 
 Modes: main site and `/websites` are **Persuade**; demo pages are **Persuade** surfaces
 selling the visitor's own business back to them, with the systems layer as proof.

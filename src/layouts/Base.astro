@@ -11,15 +11,17 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Keep the page out of search indexes (private dashboards, previews). */
   noindex?: boolean;
+  /** Override the social card image, relative to the site root. */
+  ogImage?: string;
 }
 
-const { title, description, jsonLd, noindex = false } = Astro.props;
+const { title, description, jsonLd, noindex = false, ogImage: ogImagePath } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const hasContact = ['/', '/extras/'].includes(Astro.url.pathname);
 const isRoofers = Astro.url.pathname === '/roofers/';
 const contactHref = isRoofers ? siteConfig.calendarUrl : hasContact ? '#contact' : `${base}#contact`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(`${base}og.png`, Astro.site).href;
+const ogImage = new URL(ogImagePath ?? `${base}og.png`, Astro.site).href;
 ---
 
 <!doctype html>
@@ -29,7 +31,7 @@ const ogImage = new URL(`${base}og.png`, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Christian John" />
+    <meta name="author" content={siteConfig.founderName} />
     <meta name="google-site-verification" content="BHAxusjIlUmU4TL4ARcXEBX5Dl-WmESC4wgenC5SOeo" />
     <meta name="msvalidate.01" content="95E050248B147967F0E65115CF6FB70F" />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
@@ -47,7 +49,7 @@ const ogImage = new URL(`${base}og.png`, Astro.site).href;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="inodepi — n8n automation architect" />
+    <meta property="og:image:alt" content={`${siteConfig.name} — ${siteConfig.role}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
