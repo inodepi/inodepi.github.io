@@ -47,8 +47,9 @@ import Base from '../layouts/Base.astro';
     const lockBtn = $('#lock');
     const themeBtn = $('#theme');
 
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const statRow = (label, value, cls) =>
-      `<div class="stat-row"><span class="stat-label">${label}</span><span class="stat-value ${cls || ''}">${value}</span></div>`;
+      `<div class="stat-row"><span class="stat-label">${esc(label)}</span><span class="stat-value ${esc(cls || '')}">${esc(value)}</span></div>`;
 
     const setError = (msg) => { errorEl.textContent = msg || ''; };
 
@@ -124,7 +125,7 @@ import Base from '../layouts/Base.astro';
         ul.className = 'list';
         for (const r of leads.recent.slice().reverse()) {
           const li = document.createElement('li');
-          li.innerHTML = `<div class="title">${r.company || '—'}</div><div class="meta">${r.email || ''} · ${r.status || ''}${r.at ? ' · ' + new Date(r.at).toLocaleString() : ''}</div>`;
+          li.innerHTML = `<div class="title">${esc(r.company || '—')}</div><div class="meta">${esc(r.email)} · ${esc(r.status)}${r.at ? ' · ' + esc(new Date(r.at).toLocaleString()) : ''}</div>`;
           ul.appendChild(li);
         }
         card.appendChild(ul);
@@ -150,7 +151,7 @@ import Base from '../layouts/Base.astro';
         if (!matches.length) { results.innerHTML = '<li class="muted">No matches.</li>'; return; }
         for (const m of matches) {
           const li = document.createElement('li');
-          li.innerHTML = `<div class="title">${m.company || '—'}</div><div class="meta">${m.email || ''} · ${m.status || ''} · fit ${m.fit || '?'}${m.sendTime ? ' · ' + new Date(m.sendTime).toLocaleString() : ''}</div><div class="sub">${m.offer || ''}</div>`;
+          li.innerHTML = `<div class="title">${esc(m.company || '—')}</div><div class="meta">${esc(m.email)} · ${esc(m.status)} · fit ${esc(m.fit || '?')}${m.sendTime ? ' · ' + esc(new Date(m.sendTime).toLocaleString()) : ''}</div><div class="sub">${esc(m.offer)}</div>`;
           results.appendChild(li);
         }
       });
@@ -177,7 +178,7 @@ import Base from '../layouts/Base.astro';
       if (intake.recent && intake.recent.length) {
         intakeHtml += '<ul class="list">';
         for (const r of intake.recent.slice().reverse()) {
-          intakeHtml += `<li><div class="title">${r.name || '—'}</div><div class="meta">${r.email || ''} · ${r.slot || ''}</div><div class="sub">${(r.summary || '').slice(0, 120)}</div></li>`;
+          intakeHtml += `<li><div class="title">${esc(r.name || '—')}</div><div class="meta">${esc(r.email)} · ${esc(r.slot)}</div><div class="sub">${esc((r.summary || '').slice(0, 120))}</div></li>`;
         }
         intakeHtml += '</ul>';
       } else {
@@ -210,7 +211,7 @@ import Base from '../layouts/Base.astro';
       for (const w of (data.workflows || [])) {
         const item = document.createElement('div');
         item.className = 'status-item';
-        item.innerHTML = `<span class="dot"></span><span class="name">${w.name}</span>`;
+        item.innerHTML = `<span class="dot"></span><span class="name">${esc(w.name)}</span>`;
         sg.appendChild(item);
       }
       wfCard.appendChild(sg);

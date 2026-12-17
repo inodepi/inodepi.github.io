@@ -212,6 +212,46 @@ const faqs = [
     </div>
   </section>
 
+  <section class="section behind" id="behind" aria-labelledby="behind-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Behind the scenes · how it runs</p>
+        <h2 id="behind-title">Two systems, one call.</h2>
+        <p class="section-lede">
+          Retell runs the conversation and extracts the details; n8n turns the finished call into a
+          summary, a ballpark quote and an email. Both are open source on GitHub.
+        </p>
+      </div>
+      <div class="behind-grid">
+        <figure>
+          <img
+            src="/demo/ridgeworks/behind-retell.webp"
+            alt="Retell agent card: 11-step call script, voice 11labs-Brian, and the fields extracted after the call"
+            width="1400"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption><strong>Retell voice agent</strong> — one question per turn, letter-by-letter email readback, 13 extracted fields, webhook fire on <code>call_analyzed</code>.</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="/demo/ridgeworks/behind-n8n.webp"
+            alt="n8n workflow: Retell Call Analyzed webhook, Format Summary Email code node, Email Summary Gmail node, with gate and ballpark quote rules"
+            width="1400"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption><strong>n8n workflow</strong> — secret-checked webhook → summary + quote → Gmail. Skips unfinished calls and missing emails; 150 m² converts to 1,615 sq ft.</figcaption>
+        </figure>
+      </div>
+      <p class="behind-repo">
+        <a href="https://github.com/inodepi/ridgeworks-ai-receptionist" target="_blank" rel="noopener noreferrer">Browse the workflows, prompt and settings on GitHub →</a>
+      </p>
+    </div>
+  </section>
+
   <section class="section gallery-sec" id="recent" aria-labelledby="recent-title">
     <div class="wrap">
       <div class="section-head">
@@ -1021,6 +1061,51 @@ const faqs = [
     color: var(--d-muted);
     font-size: 0.82rem;
   }
+
+  /* Behind the scenes */
+  .behind { padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .behind-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 920px) {
+    .behind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .behind-grid figure {
+    margin: 0;
+    border: 1px solid var(--d-line);
+    border-radius: var(--d-radius);
+    overflow: hidden;
+    background: var(--d-surface);
+  }
+  .behind-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #0d1a1c;
+  }
+  .behind-grid figcaption {
+    padding: 0.85rem 1rem;
+    color: var(--d-muted);
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+  .behind-grid figcaption strong { color: var(--d-ink); }
+  .behind-grid code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.8em;
+    color: var(--d-accent);
+  }
+  .behind-repo {
+    margin: 1.1rem 0 0;
+    font-size: 0.92rem;
+  }
+  .behind-repo a {
+    color: var(--d-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .behind-repo a:hover { text-decoration: underline; }
 
   /* Gallery */
   .gallery {
