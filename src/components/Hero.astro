@@ -16,7 +16,7 @@ import { siteConfig } from '../data/projects';
       </p>
 
       <p class="lede-leaks">
-        And the rest of the loop: the <a href="/demo/ridgeworks/">AI receptionist that answers missed calls and emails a summary + quote</a>, the website that catches the lead, dormant-lead revival, invoice reminders. <a href="/omnichannel-receptionist/">Catch</a>, <a href="/dead-lead-retrieval/">revive</a>, <a href="/ar-invoice-reminder/">remind</a>.
+        Also: <a href="/demo/ridgeworks/">the AI receptionist demo</a> that answers calls and emails a summary + quote, <a href="/dead-lead-retrieval/">dormant-lead revival</a> and <a href="/ar-invoice-reminder/">invoice reminders</a>.
       </p>
 
       <div class="cta-row">
@@ -39,49 +39,6 @@ import { siteConfig } from '../data/projects';
 
   </div>
 
-  <div class="container">
-    <nav class="pipeline" aria-label="The four-stage pipeline">
-      <p class="pipeline-label">The loop, in four stages</p>
-      <ol>
-        <li class="pipeline-stop" style="--stop:var(--node-teal)">
-          <a href="/omnichannel-receptionist/">
-            <span class="pipeline-top">
-              <span class="pipeline-index" aria-hidden="true">01</span>
-              <span class="pipeline-name">Catch</span>
-            </span>
-            <span class="pipeline-desc">one receptionist across every channel</span>
-          </a>
-        </li>
-        <li class="pipeline-stop" style="--stop:var(--node-blue)">
-          <a href="/lead-enrichment/">
-            <span class="pipeline-top">
-              <span class="pipeline-index" aria-hidden="true">02</span>
-              <span class="pipeline-name">Enrich</span>
-            </span>
-            <span class="pipeline-desc">research, then send and follow up</span>
-          </a>
-        </li>
-        <li class="pipeline-stop" style="--stop:var(--node-rose)">
-          <a href="/dead-lead-retrieval/">
-            <span class="pipeline-top">
-              <span class="pipeline-index" aria-hidden="true">03</span>
-              <span class="pipeline-name">Revive</span>
-            </span>
-            <span class="pipeline-desc">wake the leads that went quiet</span>
-          </a>
-        </li>
-        <li class="pipeline-stop" style="--stop:var(--node-amber)">
-          <a href="/ar-invoice-reminder/">
-            <span class="pipeline-top">
-              <span class="pipeline-index" aria-hidden="true">04</span>
-              <span class="pipeline-name">Remind</span>
-            </span>
-            <span class="pipeline-desc">chase money owed without the awkwardness</span>
-          </a>
-        </li>
-      </ol>
-    </nav>
-  </div>
 </section>
 
 <style>
@@ -180,87 +137,6 @@ import { siteConfig } from '../data/projects';
     font-size: 0.6875rem;
     letter-spacing: 0.04em;
     color: var(--ink-dim);
-  }
-
-  /* Four-stage pipeline band, below the hero grid. */
-  .pipeline {
-    margin-top: clamp(2.5rem, 5vw, 4rem);
-    padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
-    border-top: 1px solid var(--line);
-    animation: hero-rise 760ms 300ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .pipeline-label {
-    margin-bottom: 0.7rem;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-dim);
-  }
-
-  .pipeline ol {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border: 1px solid var(--line);
-    background: var(--line);
-  }
-
-  @media (min-width: 800px) {
-    .pipeline ol {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  .pipeline-stop a {
-    display: grid;
-    align-content: start;
-    gap: 0.35rem;
-    height: 100%;
-    padding: 0.95rem 1rem 1.05rem;
-    background: var(--panel);
-    color: inherit;
-    text-decoration: none;
-    box-shadow: inset 0 3px 0 var(--stop);
-    transition: background-color 160ms ease;
-  }
-
-  .pipeline-stop a:hover {
-    background: var(--panel-raised);
-  }
-
-  .pipeline-stop a:hover .pipeline-name {
-    color: var(--accent);
-  }
-
-  .pipeline-top {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-  }
-
-  .pipeline-index {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.04em;
-    color: var(--ink-dim);
-  }
-
-  .pipeline-name {
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    font-weight: 640;
-    letter-spacing: -0.02em;
-  }
-
-  .pipeline-desc {
-    color: var(--ink-soft);
-    font-size: 0.8125rem;
-    line-height: 1.45;
   }
 
   .cta-row {
