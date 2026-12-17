@@ -1,31 +1,37 @@
 # inodepi
 
-> Workflows and websites for roofing companies. Old roof quotes are chased from the company's own inbox on day 2, 5 and 10 — until the homeowner books or says no. Solo builder Christian John Vallejos. Flat setup fee, you own every account.
+> Automation systems & websites for home services — and more. Quote follow-up, an AI receptionist that answers calls and emails a summary + ballpark quote, lead intake, dormant-lead revival and invoice reminders. Solo builder Christian John Vallejos. Flat setup fee, you own every account.
 
-## Current offer
+## Flagships
 
-- [Old roof quote follow-up for roofing companies](https://inodepi.github.io/roofers/): up to 100 old roof quotes followed up from the inbox you already use on day 2, 5 and 10 — until they book or say no. $599 total: $299.50 upfront via PayPal, $299.50 after replies; second half waived if zero replies in 14 days. Pilot price for the first 3 roofing companies, then $999. Live in 5 days. Home base: Florida.
-- Missed-call text-back add-on: $399 with the pilot, $499 alone; a missed call gets a text back in under 30 seconds, a row in your sheet and three text nudges until they reply.
-- Roofing website + quote-request form: from $1,200, live in 1–2 weeks; 4–5 pages wired to the same Sheet and inbox.
-- The Roofing Lead System bundle: $1,799, live in 2–3 weeks; website, quote-request form, old-quote follow-up and missed-call text-back (saves $400+ versus the parts).
+- **Speed-to-Lead AI receptionist** — answers inbound calls, qualifies the roof issue, captures an email, emails a summary + ballpark quote seconds after hangup, and books the inspection. Live demo: [Ridgeline Roof Works](https://inodepi.github.io/demo/ridgeworks/) — interactive site, a 2:57 walkthrough recording, and a live AI demo line (+1 771-222-26301) that really emails the summary + quote.
+- **Old-quote follow-up pilot** — up to 100 old quotes chased from the inbox you already use on day 2, 5 and 10, until they book or say no. $599 total: $299.50 upfront via PayPal, $299.50 after replies; second half waived if zero replies in 14 days. Live in 5 days.
+
+## Pricing (homepage #pricing)
+
+- Pilot: $599 — one loop, live in 5 days (old-quote follow-up is the example; same pilot for dormant leads or invoice chasing). Founding-client price for the first 3 builds, then $999.
+- Add a loop: $399 with the pilot, $499 alone — missed-call text-back, lead intake, AR reminders or dead-lead revival.
+- Website + intake: from $1,200, live in 1–2 weeks.
+- The full system: $1,799, live in 2–3 weeks — website, quote-request form, one follow-up loop and missed-call text-back.
+- Custom builds: "I do other systems too." — scoped on a 15-minute call.
 
 ## Systems
 
-- [AI Lead Enrichment](https://inodepi.github.io/lead-enrichment/): the cold outreach stack run on my own Florida list — three n8n workflows that enrich each lead from its own website, send 25 researched emails a day at 09:30 in the prospect's timezone, and follow up four times until someone replies.
-- [Lead Intake](https://inodepi.github.io/lead-intake/): the form on this site — a five-field intake that writes a row to a Google Sheet, posts a Discord alert and emails the lead a signed confirmation, with contact windows in the visitor's timezone. Live on this site.
-- [Omnichannel AI Receptionist](https://inodepi.github.io/omnichannel-receptionist/): one n8n receptionist that answers voice, SMS and chat, books real calendar slots and logs every thread.
+- [AI Lead Enrichment](https://inodepi.github.io/lead-enrichment/): three n8n workflows that enrich each lead from its own website, send 25 researched emails a day at 09:30 in the prospect's timezone, and follow up four times until someone replies.
+- [Lead Intake](https://inodepi.github.io/lead-intake/): a five-field intake that writes a row to a Google Sheet, posts a Discord alert and emails the lead a signed confirmation. Live on this site.
 - [Dead Lead Retrieval](https://inodepi.github.io/dead-lead-retrieval/): a daily n8n run that reopens dormant leads with context-aware check-ins, flips the row to Sent, pings Discord and marks replies as Replied.
-- [AR Invoice Reminder](https://inodepi.github.io/ar-invoice-reminder/): a daily n8n run that computes days overdue, sends a tone-matched reminder (friendly, firm, urgent) signed from your inbox, logs the follow-up and pings Discord. A reply claiming payment stops the sequence.
+- [AR Invoice Reminder](https://inodepi.github.io/ar-invoice-reminder/): a daily n8n run that computes days overdue, sends a tone-matched reminder, logs the follow-up and pings Discord.
+- [Omnichannel AI Receptionist](https://inodepi.github.io/omnichannel-receptionist/): one n8n receptionist that answers voice, SMS and chat, books calendar slots and logs every thread.
 
 ## Extras
 
-- [Extras](https://inodepi.github.io/extras/): agent skills for Claude Code, Cursor and Codex, four demo websites, and side projects.
+- [Extras](https://inodepi.github.io/extras/): agent skills for Claude Code, Cursor and Codex, demo websites, and side projects.
 
 ## How it works
 
-1. A 15-minute call maps your current follow-up and decides whether this is worth it.
-2. The day 2 / 5 / 10 sequence is built in your own inbox and Google Sheet, tested on your first 5 quotes.
-3. Handover: written runbook, status sheet and a walkthrough. You own everything.
+1. A 15-minute call maps where work enters, where it stalls, and which tool owns the truth.
+2. The loop is built and tested in your own accounts, with error paths and a status sheet.
+3. Handover: workflow JSON, runbook and a walkthrough. You own everything.
 
 ## Contact
 
@@ -36,6 +42,7 @@
 
 ## Notes
 
-- Stack: n8n, Google Sheets, Gmail, Discord, OpenAI-compatible models, Astro.
+- Stack: n8n, Retell, Google Sheets, Gmail, Discord, OpenAI-compatible models, Astro.
 - The site is https://inodepi.github.io. Sitemap: https://inodepi.github.io/sitemap-index.xml.
 - Demo pages under /demo/ are fictional concept builds and are marked noindex.
+- `/roofers/` was removed; the old-quote offer now lives on the homepage `#pricing`.

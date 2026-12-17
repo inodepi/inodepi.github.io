@@ -18,8 +18,7 @@ interface Props {
 const { title, description, jsonLd, noindex = false, ogImage: ogImagePath } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const hasContact = ['/', '/extras/'].includes(Astro.url.pathname);
-const isRoofers = Astro.url.pathname === '/roofers/';
-const contactHref = isRoofers ? siteConfig.calendarUrl : hasContact ? '#contact' : `${base}#contact`;
+const contactHref = hasContact ? '#contact' : `${base}#contact`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(ogImagePath ?? `${base}og.png`, Astro.site).href;
 ---
@@ -82,7 +81,6 @@ const ogImage = new URL(ogImagePath ?? `${base}og.png`, Astro.site).href;
           <span class="wordmark-text" aria-hidden="true">inode<PiGlyph class="wordmark-pi" /></span>
         </a>
         <nav class="header-nav" aria-label="Primary">
-          <a href={`${base}roofers/`}>Roofers</a>
           <a href={`${base}#work`}>Work</a>
           <a href={`${base}#process`}>Process</a>
           <a href={`${base}extras/#websites`}>Websites</a>

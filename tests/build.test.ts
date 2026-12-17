@@ -59,30 +59,33 @@ test('homepage carries Organization schema with the founder name and no invisibl
   assert.doesNotMatch(html, /"@type":"FAQPage"/);
 });
 
-test('Ridgeline roofing demo builds, is noindex, and is linked from roofers and extras', () => {
+test('Ridgeline roofing demo builds, is noindex, and is linked from homepage and extras', () => {
   const demo = read('demo/ridgeworks/index.html');
   assert.match(demo, /Ridgeline/);
   assert.match(demo, /name="robots" content="noindex, nofollow"/);
   assert.match(demo, /data-demo-form/);
   assert.match(demo, /Roof inspector|roof-stage/);
-  const roofers = read('roofers/index.html');
-  assert.match(roofers, /\/demo\/ridgeworks\//);
+  const home = read('index.html');
+  assert.match(home, /\/demo\/ridgeworks\//);
   const extras = read('extras/index.html');
   assert.match(extras, /\/demo\/ridgeworks\//);
   assert.ok(existsSync(new URL('../dist/websites/ridgeworks.jpg', import.meta.url)), 'preview card exists');
 });
 
-test('roofers page carries the priced ladder and pilot limit', () => {
-  const html = read('roofers/index.html');
-  for (const needle of ['$599', '$399', 'from $1,200', '$1,799', 'Pilot price for the first 3 roofing companies']) {
-    assert.ok(html.includes(needle), `roofers page includes ${needle}`);
+test('homepage carries the umbrella identity, pricing ladder, and other-systems note', () => {
+  const html = read('index.html');
+  assert.match(html, /automation systems &amp; websites for home services/i);
+  for (const needle of ['id="pricing"', '$599', '$399', 'from $1,200', '$1,799', 'I do other systems too', 'Founding-client price', '#work']) {
+    assert.ok(html.includes(needle), `homepage includes ${needle}`);
   }
-  assert.match(html, /workflows &amp; websites for roofing companies|workflows & websites for roofing companies/);
+  assert.ok(!html.includes('/roofers/'), 'no roofers links remain');
+  assert.ok(!existsSync(new URL('../dist/roofers/index.html', import.meta.url)), 'roofers page is gone');
 });
 
-test('homepage showcases only the running systems, led by the outreach stack', () => {
+test('homepage showcases the four systems cards', () => {
   const html = read('index.html');
-  assert.ok(html.indexOf('AI Lead Enrichment') < html.indexOf('Lead Intake'), 'outreach card comes first');
-  assert.doesNotMatch(html, /repo-id[^<]*>[^<]*node\/ar-invoice-reminder-agent/);
-  assert.doesNotMatch(html, /repo-id[^<]*>[^<]*node\/dead-lead-retrieval/);
+  for (const id of ['ai-lead-enrichment', 'lead-intake', 'dead-lead-retrieval', 'ar-invoice-reminder-agent']) {
+    assert.ok(html.includes(`node/${id}`), `card ${id} present`);
+  }
+  assert.ok(html.indexOf('node/ai-lead-enrichment') < html.indexOf('node/lead-intake'));
 });

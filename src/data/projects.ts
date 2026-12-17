@@ -59,7 +59,7 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: 'inodepi',
-  role: 'workflows & websites for roofing companies',
+  role: 'Automation systems & websites for home services — and more',
   founderName: 'Christian John Vallejos',
   email: 'kristiandyanbusiness@gmail.com',
   whatsappUrl: 'https://wa.me/639386042425',
@@ -116,7 +116,7 @@ export const automationRepos: AutomationRepo[] = [
       'A daily n8n run sends context-aware check-ins to dormant leads, flips the row to Sent and pings Discord with “{name} is haunting you”. A reply marks the row Replied. Your accounts, flat setup fee.',
     repoUrl: '/dead-lead-retrieval/',
     linkLabel: 'View the build',
-    featured: false,
+    featured: true,
     hue: 'rose',
   },
   {
@@ -128,7 +128,7 @@ export const automationRepos: AutomationRepo[] = [
       'A daily n8n run computes days overdue, sends a tone-matched reminder signed from your inbox, writes the follow-up back to the row and pings Discord with the client, invoice and amount. Your accounts, flat setup fee.',
     repoUrl: '/ar-invoice-reminder/',
     linkLabel: 'View the build',
-    featured: false,
+    featured: true,
     hue: 'amber',
   },
 ];

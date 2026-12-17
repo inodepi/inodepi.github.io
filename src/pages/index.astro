@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import SpeedToLead from '../components/SpeedToLead.astro';
 import Capabilities from '../components/Capabilities.astro';
 import FeaturedRepos from '../components/FeaturedRepos.astro';
+import Pricing from '../components/Pricing.astro';
 import Process from '../components/Process.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
@@ -15,28 +16,29 @@ const jsonLd = [
     '@type': 'ProfessionalService',
     '@id': 'https://inodepi.github.io/#organization',
     name: 'inodepi',
-    alternateName: 'inodepi — quote follow-up for roofing companies',
+    alternateName: 'inodepi — automation systems & websites for home services — and more',
     url: 'https://inodepi.github.io/',
     logo: 'https://inodepi.github.io/favicon.svg',
     image: 'https://inodepi.github.io/og.png',
     description:
-      'Done-for-you quote follow-up for roofing companies: old roof quotes chased from the company’s own inbox on day 2, 5 and 10 until the homeowner books or says no.',
+      'Automation systems and websites for home services — and more: quote follow-up, an AI receptionist that emails a summary and ballpark quote, lead intake, dormant-lead revival and invoice reminders.',
     email: siteConfig.email,
     founder: {
       '@type': 'Person',
       name: siteConfig.founderName,
-      jobTitle: 'quote follow-up for roofing companies',
+      jobTitle: 'automation systems & websites for home services',
     },
-    areaServed: 'United States',
+    areaServed: 'Worldwide',
     knowsAbout: [
-      'roofing lead follow-up',
+      'home service automation',
       'old quote follow-up',
+      'AI receptionists',
+      'missed call text-back',
+      'lead intake',
+      'invoice reminders',
       'n8n',
       'workflow automation',
-      'email automation',
-      'cold email',
-      'AI voice receptionists',
-      'invoice reminders',
+      'websites for home services',
     ],
     sameAs: [siteConfig.githubUrl],
   },
@@ -44,8 +46,8 @@ const jsonLd = [
 ---
 
 <Base
-  title="inodepi — old-quote follow-up for roofing companies"
-  description="Turn old roof quotes into booked jobs: up to 100 open quotes followed up from your inbox on day 2, 5 and 10 — until they book or say no. $599, live in 5 days."
+  title="inodepi — automation systems & websites for home services"
+  description="Automation systems and websites for home services — and more. Quote follow-up, an AI receptionist that emails a summary + quote, lead intake and admin loops in your own accounts."
   jsonLd={jsonLd}
 >
   <Hero />
@@ -53,6 +55,7 @@ const jsonLd = [
 
   <Capabilities />
   <FeaturedRepos />
+  <Pricing />
   <Process />
   <Contact />
 
