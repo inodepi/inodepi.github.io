@@ -6,8 +6,8 @@ import DemoMark from '../../components/demo/DemoMark.astro';
 import DemoForm from '../../components/demo/DemoForm.astro';
 import LoopTeaser from '../../components/demo/LoopTeaser.astro';
 
-const phone = '(941) 555-0164';
-const tel = '+19415550164';
+const phone = '(771) 222-6301';
+const tel = '+17712226301';
 
 const hotspots = [
   {
@@ -107,7 +107,7 @@ const faqs = [
         <a href="#estimate">Free report</a>
       </nav>
       <a class="head-call" href={`tel:${tel}`}>
-        <span class="head-call-label">Storm line</span>
+        <span class="head-call-label">AI demo line</span>
         {phone}
       </a>
     </div>
@@ -124,8 +124,8 @@ const faqs = [
           does. Free roof report in 48 hours, photo proof, no pressure.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-solid" href="#estimate">Get a free roof report</a>
-          <a class="btn btn-line" href={`tel:${tel}`}>Call the storm line</a>
+          <a class="btn btn-solid" href={`tel:${tel}`}>Call the AI demo line</a>
+          <a class="btn btn-line" href="#estimate">Request a roof report</a>
         </div>
         <ul class="hero-stats" aria-label="At a glance">
           <li><strong>48 hrs</strong><span>to inspection</span></li>
@@ -161,6 +161,21 @@ const faqs = [
       ))}
     </div>
   </div>
+
+  <section class="call-band" aria-labelledby="call-band-title">
+    <div class="wrap call-band-inner">
+      <div>
+        <p class="kicker">Live voice demo · real call, real email</p>
+        <h2 id="call-band-title">Call the AI receptionist. Get the summary and a ballpark quote by email.</h2>
+        <p class="section-lede">
+          Dial <a href={`tel:${tel}`}><strong>{phone}</strong></a>, tell it about your roof, and give it
+          your email. Seconds after you hang up, the call summary, the captured details and a
+          ballpark quote land in your inbox.
+        </p>
+      </div>
+      <a class="btn btn-solid call-band-btn" href={`tel:${tel}`}>Call {phone}</a>
+    </div>
+  </section>
 
   <section class="section gallery-sec" id="recent" aria-labelledby="recent-title">
     <div class="wrap">
@@ -400,8 +415,8 @@ const faqs = [
         <h2>Tell us what the roof is doing.</h2>
         <p class="section-lede">
           This form works: submit it and a row lands in inodepi's test Sheet with a Telegram
-          alert. On a real build the same row would text the crew and reply to the homeowner in
-          under 30 seconds.
+          alert. Prefer voice? Call the AI demo line at (771) 222-6301 and get the summary plus a
+          ballpark quote by email.
         </p>
       </div>
 
@@ -773,6 +788,33 @@ const faqs = [
   @keyframes ticker {
     to { transform: translateX(-50%); }
   }
+
+  /* Call band */
+  .call-band {
+    border-bottom: 1px solid var(--d-line);
+    background:
+      radial-gradient(38rem 16rem at 90% 0%, rgba(255, 210, 63, 0.16), transparent 70%),
+      var(--d-surface);
+    padding-block: clamp(2rem, 4vw, 3rem);
+  }
+  .call-band-inner {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .call-band-inner { grid-template-columns: minmax(0, 1.5fr) auto; }
+  }
+  .call-band h2 {
+    margin: 0 0 0.6rem;
+    font-family: var(--d-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 0.98;
+    text-transform: uppercase;
+  }
+  .call-band .section-lede a { color: var(--d-accent); }
+  .call-band-btn { justify-self: start; white-space: nowrap; }
 
   /* Gallery */
   .gallery {

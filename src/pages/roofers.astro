@@ -123,6 +123,8 @@ const ladder = [
     body: '4–5 pages, mobile-first, the quote-request form wired straight into your Sheet and inbox so no estimate request sits unread.',
     href: '/demo/ridgeworks/',
     label: 'See the roofing demo',
+    image: '/websites/ridgeworks-shot.webp',
+    imageAlt: 'Screenshot of the Ridgeline Roof Works roofing demo: storm-season hero and live storm-watch card',
   },
   {
     name: 'The Roofing Lead System',
@@ -249,14 +251,21 @@ const ladder = [
             <p class="rf-ladder-price">{item.price}</p>
             <p class="rf-ladder-unit">{item.unit}</p>
             <p>{item.body}</p>
-            <a
-              class="rf-ladder-link"
-              href={item.href}
-              target={item.external ? '_blank' : undefined}
-              rel={item.external ? 'noopener noreferrer' : undefined}
-            >
-              {item.label} →
-            </a>
+            {item.image ? (
+              <a class="rf-ladder-shot" href={item.href}>
+                <img src={item.image} alt={item.imageAlt} width="1200" height="750" loading="lazy" decoding="async" />
+                <span>{item.label} →</span>
+              </a>
+            ) : (
+              <a
+                class="rf-ladder-link"
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+              >
+                {item.label} →
+              </a>
+            )}
           </article>
         ))}
       </div>
@@ -505,6 +514,33 @@ const ladder = [
     color: var(--ink-dim) !important;
     font-family: var(--font-mono);
     font-size: 0.78rem !important;
+  }
+  .rf-ladder-shot {
+    display: block;
+    margin-top: 0.75rem;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .rf-ladder-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    transition: border-color 140ms ease, transform 180ms ease;
+  }
+  .rf-ladder-shot:hover img {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .rf-ladder-shot:hover span {
+    text-decoration: underline;
   }
   .rf-ladder-link {
     display: inline-block;
