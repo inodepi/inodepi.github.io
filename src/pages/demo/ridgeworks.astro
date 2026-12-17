@@ -6,9 +6,6 @@ import DemoMark from '../../components/demo/DemoMark.astro';
 import DemoForm from '../../components/demo/DemoForm.astro';
 import LoopTeaser from '../../components/demo/LoopTeaser.astro';
 
-const phone = '(771) 222-6301';
-const tel = '+17712226301';
-
 const hotspots = [
   {
     id: 'curling',
@@ -78,7 +75,7 @@ const followups = [
 ];
 
 const faqs = [
-  { q: 'Is this a real roofing company?', a: 'No. Ridgeline Roof Works is a fictional business built by inodepi to show the website, the quote-request form and the follow-up workflow working together. The phone number is a 555 number and the form sends nothing.' },
+  { q: 'Is this a real roofing company?', a: 'No. Ridgeline Roof Works is a fictional business built by inodepi to show the website, the AI receptionist, the quote-request form and the summary + quote email working together. The browser call and form really run; no roofing crew will call you.' },
   { q: 'What does the form do?', a: 'In this demo, nothing. On a real build the same submit writes a row to your Google Sheet, texts the crew and sends the homeowner a reply in under 30 seconds.' },
   { q: 'Why is there a follow-up section on a roofing site?', a: 'Because the estimate is where most roofers lose the job. The day 2 / 5 / 10 sequence that chases old quotes is the exact workflow inodepi sells to roofers.' },
   { q: 'What about storm damage and insurance?', a: 'The fictional crew photographs hail bruising and flashing damage, builds a photo report and meets the adjuster on site. On a real job your policy and scope come first.' },
@@ -106,9 +103,9 @@ const faqs = [
         <a href="#process">Process</a>
         <a href="#estimate">Free report</a>
       </nav>
-      <a class="head-call" href={`tel:${tel}`}>
-        <span class="head-call-label">AI demo line</span>
-        {phone}
+      <a class="head-call" href="#call">
+        <span class="head-call-label">Live demo</span>
+        Talk to the AI
       </a>
     </div>
   </header>
@@ -124,7 +121,7 @@ const faqs = [
           does. Free roof report in 48 hours, photo proof, no pressure.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-solid" href={`tel:${tel}`}>Call the AI demo line</a>
+          <a class="btn btn-solid" href="#call">Talk to the AI receptionist</a>
           <a class="btn btn-line" href="#estimate">Request a roof report</a>
         </div>
         <ul class="hero-stats" aria-label="At a glance">
@@ -162,19 +159,27 @@ const faqs = [
     </div>
   </div>
 
-  <section class="call-band" aria-labelledby="call-band-title">
+  <section class="call-band" id="call" aria-labelledby="call-band-title">
     <div class="wrap call-band-inner">
       <div>
-        <p class="kicker">Live voice demo · real call, real email</p>
-        <h2 id="call-band-title">Call the AI receptionist. Get the summary and a ballpark quote by email.</h2>
+        <p class="kicker">Live voice demo · talk right here</p>
+        <h2 id="call-band-title">Talk to the AI receptionist in your browser.</h2>
         <p class="section-lede">
-          Dial <a href={`tel:${tel}`}><strong>{phone}</strong></a>, tell it about your roof, and give it
-          your email. Seconds after you hang up, the call summary, the captured details and a
-          ballpark quote land in your inbox.
+          Tap start, allow your microphone, and tell it about your roof. Give it your email and,
+          seconds after you hang up, the call summary, the captured details and a ballpark quote
+          land in your inbox.
         </p>
         <p class="call-band-tone">Voice and tone are configurable — warmer, calmer or more upbeat, in the accent your customers use.</p>
       </div>
-      <a class="btn btn-solid call-band-btn" href={`tel:${tel}`}>Call {phone}</a>
+      <div class="webcall" data-webcall data-token-url="https://n8n-production-a6b8e1f9.up.railway.app/webhook/ridgeworks-web-call">
+        <label class="webcall-label" for="rw-mic">Microphone</label>
+        <select id="rw-mic" class="webcall-mic" data-webcall-mic>
+          <option value="">Default microphone</option>
+        </select>
+        <button type="button" class="btn btn-solid webcall-btn" data-webcall-btn>Start test call</button>
+        <p class="webcall-status" data-webcall-status role="status" aria-live="polite">Takes 1–2 minutes · mic required</p>
+        <p class="webcall-note">Live browser demo. No roofing crew will call you.</p>
+      </div>
     </div>
   </section>
 
@@ -444,8 +449,8 @@ const faqs = [
         <h2>Tell us what the roof is doing.</h2>
         <p class="section-lede">
           This form works: submit it and a row lands in inodepi's test Sheet with a Telegram
-          alert. Prefer voice? Call the AI demo line at (771) 222-6301 and get the summary plus a
-          ballpark quote by email.
+          alert. Prefer voice? Use the browser call above and get the summary plus a ballpark
+          quote by email.
         </p>
       </div>
 
@@ -490,6 +495,105 @@ const faqs = [
 
   <LoopTeaser />
 </DemoLayout>
+
+<script is:inline type="module">
+  const root = document.querySelector('[data-webcall]');
+  if (root) {
+    const btn = root.querySelector('[data-webcall-btn]');
+    const statusEl = root.querySelector('[data-webcall-status]');
+    const micSel = root.querySelector('[data-webcall-mic]');
+    const tokenUrl = root.getAttribute('data-token-url');
+    let client = null;
+    let callId = null;
+
+    const setStatus = (text, state) => {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      if (state) statusEl.setAttribute('data-state', state);
+      else statusEl.removeAttribute('data-state');
+    };
+    const resetBtn = () => {
+      if (!btn) return;
+      btn.disabled = false;
+      btn.classList.remove('is-live');
+      btn.textContent = 'Start test call';
+    };
+
+    (async () => {
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const inputs = devices.filter((d) => d.kind === 'audioinput' && !/monitor of|loopback/i.test(d.label || ''));
+        if (micSel && inputs.length) {
+          micSel.innerHTML = '';
+          for (const d of inputs) {
+            const o = document.createElement('option');
+            o.value = d.deviceId;
+            o.textContent = d.label || 'Microphone';
+            micSel.appendChild(o);
+          }
+        }
+      } catch (e) {}
+    })();
+
+    btn?.addEventListener('click', async () => {
+      if (callId) {
+        try { client?.stopCall(); } catch (e) {}
+        return;
+      }
+      btn.disabled = true;
+      setStatus('Connecting…', '');
+      try {
+        if (!client) {
+          const mod = await import('https://esm.sh/retell-client-js-sdk@3.0.3');
+          client = new mod.RetellWebClient();
+          client.on('call_started', () => {
+            setStatus('Live — speak normally, the agent hears you.', 'live');
+            btn.disabled = false;
+            btn.classList.add('is-live');
+            btn.textContent = 'End call';
+          });
+          client.on('call_ready', () => {
+            client.startAudioPlayback().catch(() => setStatus('Tap the page to enable sound.', ''));
+          });
+          client.on('call_ended', () => {
+            callId = null;
+            setStatus('Call ended — check your inbox for the summary + ballpark quote.', '');
+            resetBtn();
+          });
+          client.on('error', (err) => {
+            callId = null;
+            setStatus('Call error: ' + (err?.message || 'could not connect') + '. Try again.', 'err');
+            resetBtn();
+          });
+        }
+        const res = await fetch(tokenUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: '{}',
+        });
+        const data = await res.json();
+        if (!res.ok || !data.accessToken) throw new Error('could not start call');
+        callId = data.callId;
+        const micId = micSel?.value || '';
+        await client.startCall({
+          accessToken: data.accessToken,
+          callId: data.callId,
+          transport: data.transport,
+          iceServers: data.iceServers,
+          captureDeviceId: micId || undefined,
+        });
+        btn.disabled = false;
+        btn.classList.add('is-live');
+        btn.textContent = 'End call';
+      } catch (err) {
+        callId = null;
+        setStatus('Could not start the call. Allow microphone access and try again.', 'err');
+        resetBtn();
+      }
+    });
+  }
+</script>
+
 
 <style is:global>
   :root {
@@ -844,6 +948,46 @@ const faqs = [
   }
   .call-band .section-lede a { color: var(--d-accent); }
   .call-band-btn { justify-self: start; white-space: nowrap; }
+  .call-band { scroll-margin-top: 5rem; }
+  .webcall {
+    display: grid;
+    gap: 0.6rem;
+    width: min(22rem, 100%);
+    padding: 1.1rem;
+    border: 1px solid var(--d-line-strong, var(--d-line));
+    border-radius: var(--d-radius);
+    background: var(--d-bg);
+    box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.7);
+  }
+  .webcall-label {
+    color: var(--d-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .webcall-mic {
+    width: 100%;
+    min-height: 2.4rem;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid var(--d-line);
+    border-radius: 6px;
+    background: var(--d-surface);
+    color: var(--d-ink);
+    font: inherit;
+    font-size: 0.86rem;
+  }
+  .webcall-btn { width: 100%; }
+  .webcall-btn.is-live { background: #ff6b57; color: #190704; }
+  .webcall-status {
+    margin: 0;
+    min-height: 1.25rem;
+    color: var(--d-muted);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+  .webcall-status[data-state="live"] { color: var(--d-accent); }
+  .webcall-status[data-state="err"] { color: #ff8a7a; }
+  .webcall-note { margin: 0; color: #7f9894; font-size: 0.72rem; }
 
   .call-band-tone {
     margin: 0.6rem 0 0;
