@@ -1,0 +1,80 @@
+---
+const faqs = [
+  {
+    q: 'How fast can a loop be live?',
+    a: 'The $599 pilot is live in 5 days. A website + intake takes 1–2 weeks, and the full system (website, intake, follow-up and missed-call text-back) ships in 2–3 weeks.',
+  },
+  {
+    q: 'What do you need from me?',
+    a: 'Access to the inbox you send from, your quote or lead list as a Sheet or CSV export, and about 20 minutes to connect everything. The workflows run in your own accounts.',
+  },
+  {
+    q: 'What if nobody replies?',
+    a: 'If your first 100 quotes or leads get zero replies in 14 days, you do not pay the remaining $299.50 and you keep the workflow.',
+  },
+  {
+    q: 'Do you work with other trades and other systems?',
+    a: 'Yes. Roofing is the flagship example — the same builds work for HVAC, remodeling, clinics and more. Lead intake, missed calls, invoice chasing, dead-lead revival and websites are all on the table.',
+  },
+  {
+    q: 'Is the AI receptionist disclosed to callers?',
+    a: 'Yes. The voice assistant introduces itself as the AI assistant, and demo calls are recorded and transcribed to email the summary and ballpark quote.',
+  },
+  {
+    q: 'How do we start?',
+    a: 'Book a 15-minute call. We map where work enters, where it stalls and which tool owns the truth. Scope and price are agreed before anything is built — and if automation is not worth it, the call will say so.',
+  },
+];
+---
+
+<section class="section home-faq" id="faq" aria-labelledby="home-faq-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="faq-kicker">Questions</p>
+      <h2 id="home-faq-title">Straight answers first.</h2>
+    </div>
+    <div class="faq-grid">
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-kicker {
+    margin: 0 0 0.5rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .faq-grid {
+    display: grid;
+    gap: 0.65rem;
+    max-width: 52rem;
+  }
+  .faq-grid details {
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+  }
+  .faq-grid summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .faq-grid details[open] summary { color: var(--accent); }
+  .faq-grid p {
+    margin: 0.6rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+</style>

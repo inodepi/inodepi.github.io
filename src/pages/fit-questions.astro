@@ -117,6 +117,9 @@ const jsonLd = {
           </div>
         ))}
 
+        <p class="fitq-hp" aria-hidden="true">
+          <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </p>
         <button type="submit" class="fitq-submit" data-fitq-submit>Send</button>
         <p class="fitq-status" data-fitq-status role="status" aria-live="polite"></p>
       </form>
@@ -144,6 +147,11 @@ const jsonLd = {
       status.textContent = '';
 
       const data = new FormData(form);
+      if ((data.get('website') || '').toString().trim()) {
+        form.hidden = true;
+        done.hidden = false;
+        return;
+      }
       const payload = {
         name: (data.get('name') || '').toString().trim(),
         email: (data.get('email') || '').toString().trim(),
@@ -185,6 +193,13 @@ const jsonLd = {
 </script>
 
 <style>
+  .fitq-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
   .fitq-head {
     padding-bottom: 1rem;
   }

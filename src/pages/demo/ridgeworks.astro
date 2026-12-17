@@ -179,6 +179,7 @@ const faqs = [
         </select>
         <button type="button" class="btn btn-solid webcall-btn" data-webcall-btn>Start test call</button>
         <p class="webcall-status" data-webcall-status role="status" aria-live="polite">Takes 1–2 minutes · mic required</p>
+        <a class="webcall-book" data-webcall-book href="/#contact" hidden>Want this on your site? Book a 15-min call →</a>
         <p class="webcall-note">Demo line: calls are recorded and transcribed to email your summary. Don't share sensitive info. AI assistant for a fictional roofing company.</p>
       </div>
     </div>
@@ -546,6 +547,10 @@ const faqs = [
     const btn = root.querySelector('[data-webcall-btn]');
     const statusEl = root.querySelector('[data-webcall-status]');
     const micSel = root.querySelector('[data-webcall-mic]');
+    const bookEl = root.querySelector('[data-webcall-book]');
+    bookEl?.addEventListener('click', () => {
+      if (typeof window.plausible === 'function') window.plausible('Demo call CTA click');
+    });
     const tokenUrl = root.getAttribute('data-token-url');
     let client = null;
     let callId = null;
@@ -585,6 +590,7 @@ const faqs = [
         return;
       }
       btn.disabled = true;
+      if (bookEl) bookEl.hidden = true;
       if (typeof window.plausible === 'function') window.plausible('Demo call start clicked');
       setStatus('Connecting…', '');
       try {
@@ -605,6 +611,7 @@ const faqs = [
             if (typeof window.plausible === 'function') window.plausible('Demo call ended');
             callId = null;
             setStatus('Call ended — check your inbox for the summary + ballpark quote.', '');
+            if (bookEl) bookEl.hidden = false;
             resetBtn();
           });
           client.on('error', (err) => {
@@ -1036,6 +1043,22 @@ const faqs = [
   .webcall-status[data-state="live"] { color: var(--d-accent); }
   .webcall-status[data-state="err"] { color: #ff8a7a; }
   .webcall-note { margin: 0; color: #7f9894; font-size: 0.72rem; }
+  .webcall-book {
+    display: block;
+    padding: 0.62rem 0.8rem;
+    border-radius: 6px;
+    background: var(--d-accent);
+    color: var(--d-accent-ink);
+    font-family: var(--d-display);
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .webcall-book[hidden] { display: none; }
+  .webcall-book:hover { filter: brightness(1.06); }
 
   .call-band-tone {
     margin: 0.6rem 0 0;
