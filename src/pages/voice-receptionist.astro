@@ -5,20 +5,20 @@ import AutomationBreakdown from '../components/AutomationBreakdown.astro';
 import { siteConfig } from '../data/projects';
 
 const base = import.meta.env.BASE_URL;
-const repoUrl = 'https://github.com/inodepi/voice-receptionist';
+const repoUrl = 'https://github.com/inodepi/ridgeworks-ai-receptionist';
 
-const badges = ['HIPAA-compliant build available', 'Built on n8n', 'Live on synthetic calls'];
+const badges = ['Live demo in your browser', 'Retell + n8n', 'Summary + quote emailed'];
 
 const capabilities = [
-  'Answers missed and after-hours calls, 24/7',
-  'Captures caller intake as structured data — not a transcript to re-read',
-  'Conflict-checks Google Calendar and books a real slot',
-  'Alerts your team with a short summary',
-  'Logs every call to Google Sheets',
-  'Configurable services, hours, intake fields and escalation',
+  'Answers missed and after-hours calls 24/7 — live in the browser on this site',
+  'Qualifies one question per turn: name, issue, material, age, size, repair vs replacement',
+  'Spells the caller’s email back letter by letter and confirms it',
+  'Emails a call summary + ballpark quote seconds after hangup',
+  'Offers two inspection windows and confirms the booked slot',
+  'Extracts 13 fields for your Sheet or CRM and alerts the team on Telegram',
 ];
 
-const stack = ['n8n', 'Retell', 'Google Calendar', 'Google Sheets', 'Gmail'];
+const stack = ['Retell', 'n8n', 'Gmail', 'Google Sheets'];
 
 const nodes = [
   { x: 16, y: 34, w: 180, h: 64, label: 'Missed call', sub: 'after hours / overflow', hue: '#f5a623' },
@@ -46,14 +46,14 @@ const jsonLd = [
     '@type': 'CreativeWork',
     name: 'AI Voice Receptionist',
     description:
-      'An AI voice receptionist built on n8n: answers missed and after-hours calls, captures structured intake, books appointments, logs calls and alerts the team. HIPAA-compliant build available.',
+      'A live AI voice receptionist built on Retell and n8n: answers calls, qualifies the lead, emails a call summary + ballpark quote and logs the details. Try it in your browser.',
     url: 'https://inodepi.github.io/voice-receptionist/',
     author: {
       '@type': 'Person',
       name: 'Christian John Vallejos',
       url: 'https://inodepi.github.io/',
     },
-    keywords: 'n8n, Retell, Google Calendar, Google Sheets, Gmail, AI voice receptionist',
+    keywords: 'Retell, n8n, Gmail, Google Sheets, AI voice receptionist, speed to lead',
     isPartOf: {
       '@type': 'WebSite',
       name: 'inodepi',
@@ -83,7 +83,7 @@ const jsonLd = [
 
 <Base
   title="AI Voice Receptionist — inodepi"
-  description="An AI voice receptionist on n8n: answers missed and after-hours calls, captures intake, books appointments and alerts the team. HIPAA build available."
+  description="An AI voice receptionist on Retell + n8n: answers calls, qualifies one question at a time, emails a summary + ballpark quote and logs the lead. Try the live demo."
   jsonLd={jsonLd}
 >
   <article class="project">
@@ -98,10 +98,10 @@ const jsonLd = [
 
         <div class="proj-hero-grid">
           <div class="proj-copy">
-            <p class="proj-kicker">n8n automation</p>
+            <p class="proj-kicker">Live build · Retell + n8n</p>
             <h1>AI Voice Receptionist</h1>
             <p class="proj-tagline">
-              Answer every missed and after-hours call. Book the slot. Alert your team.
+              Answer the call. Qualify the lead. Email the summary and quote.
             </p>
 
             <ul class="proj-badges">
@@ -111,10 +111,8 @@ const jsonLd = [
             </ul>
 
             <div class="proj-actions">
-              <a class="btn btn-primary" href={`${base}#contact`}>Book a discovery call</a>
-              <a class="btn btn-secondary" href={repoUrl} target="_blank" rel="noopener noreferrer">
-                View the source
-              </a>
+              <a class="btn btn-primary" href={`${base}demo/ridgeworks/#call`}>Talk to it in your browser</a>
+              <a class="btn btn-secondary" href={`${base}demo/ridgeworks/`}>See the live demo</a>
             </div>
           </div>
 
@@ -156,7 +154,7 @@ const jsonLd = [
               </div>
             </div>
 
-            <p class="proj-canvas-note">Retell answers the call. n8n books, logs and alerts.</p>
+            <p class="proj-canvas-note">Retell answers and qualifies. n8n emails the summary + quote.</p>
           </div>
         </div>
       </div>
@@ -171,36 +169,36 @@ const jsonLd = [
               controls
               preload="none"
               playsinline
-              poster={`${base}videos/ai-voice-receptionist.jpg`}
-              width="1920"
-              height="1080"
+              poster={`${base}videos/speed-to-lead-live.jpg`}
+              width="1280"
+              height="720"
             >
-              <source src={`${base}videos/ai-voice-receptionist.mp4`} type="video/mp4" />
-                <track kind="captions" src={`${base}videos/ai-voice-receptionist.vtt`} srclang="en" label="English" />
-              Your browser cannot play this film. <a href={`${base}videos/ai-voice-receptionist.mp4`}>Download it</a>.
+              <source src={`${base}videos/speed-to-lead-live.mp4`} type="video/mp4" />
+                <track kind="captions" src={`${base}videos/speed-to-lead-live.vtt`} srclang="en" label="English" />
+              Your browser cannot play this film. <a href={`${base}videos/speed-to-lead-live.mp4`}>Download it</a>.
             </video>
-            <figcaption>Narrated build overview · 2:06</figcaption>
+            <figcaption>Speed-to-Lead live recording · 0:18 · captions available</figcaption>
           </figure>
         </section>
 
         <section class="proj-section" id="use-cases">
           <AutomationBreakdown
-            problem="Every call that rings out during a job goes to voicemail, and most callers don't leave one. After-hours and lunch-rush calls are the easiest jobs to lose."
+            problem="A call rings out while you are on a roof, or after hours, and goes to voicemail. The caller books with whoever answers next — and the quote goes cold."
             cost={[
-              { label: '4 missed calls/week × 25% close', value: '4 lost jobs/mo' },
-              { label: '4 jobs × $450 average ticket', value: '$1,800/mo gone' },
-              { label: '3 hrs/week of call-backs and notes', value: '~12 hrs/mo' },
+              { label: 'A ring-out during a job', value: 'lead goes to the next contractor' },
+              { label: 'After-hours voicemail', value: 'most callers never leave one' },
+              { label: 'Retyping the same details', value: '5–10 min per call' },
             ]}
-            fix="Retell answers the call, n8n checks the calendar, books the slot, logs it and alerts the crew — 24/7."
+            fix="Retell answers, qualifies one question at a time and spells the email back. n8n emails the summary + ballpark quote and logs the lead."
             fixPoints={[
-              'A missed or after-hours call hits a webhook; the voice agent captures name, service, address and urgency as structured fields.',
-              'n8n conflict-checks Google Calendar, books after confirmation, writes the log to Sheets and sends the team a short alert.',
-              'Runs in your Retell, n8n, Calendar and API accounts: flat setup fee, no per-minute agency markup.',
+              'Retell voice agent takes the call in the browser (or a phone line): one question per turn, letter-by-letter email confirmation, warm goodbye.',
+              'On call_analyzed, n8n checks the call succeeded and has a valid email, then builds the summary, ballpark quote and transcript into one Gmail email.',
+              'Both run in your Retell, n8n, Gmail and Google Sheets accounts: flat setup fee, you own everything.',
             ]}
             stats={[
-              { value: '4–6 hrs/wk', label: 'Admin hours saved', note: 'No voicemail call-backs or retyped notes.' },
-              { value: '$1.5K–$2.5K', label: 'Monthly revenue recovered', note: '3–5 jobs at a $500 average ticket.' },
-              { value: '$0', label: 'Agency retainers / per-seat markups', note: 'Flat setup fee. You own the accounts.' },
+              { value: '~30 sec', label: 'Hangup to summary + quote', note: 'Email arrives while the call is still warm.' },
+              { value: '13 fields', label: 'Extracted per call', note: 'Name, email, phone, roof type/age/size, issue, intent, slot and more.' },
+              { value: '$0', label: 'Agency retainers', note: 'Flat setup fee. You own the accounts.' },
             ]}
             ctaHref={`${base}#contact`}
           />
@@ -216,29 +214,41 @@ const jsonLd = [
         <section class="proj-section">
           <h2>How it’s built</h2>
           <p>
-            Retell answers, asks the configured intake questions and posts one structured JSON
-            report to the n8n workflow. n8n then checks Google Calendar for conflicts, books the
-            slot, writes the call log to Google Sheets and sends the team a short summary by Gmail.
+            Retell runs the voice agent (voice <strong>11labs-Andrew</strong>, model
+            <em>eleven_multilingual_v2</em>): it greets, qualifies one question per turn, confirms
+            the caller’s email letter by letter, offers two inspection windows and closes warmly.
+            After the call, <code>call_analyzed</code> posts 13 structured fields to a secret-checked
+            n8n webhook.
           </p>
           <p>
-            Services, hours, intake fields and escalation rules are configuration, not code. The
-            n8n branch runs end to end on synthetic call payloads — real Calendar booking, Sheets
-            logging and Gmail alerts. The phone call itself is simulated; live telephony is a
-            documented Retell setup away.
+            n8n skips unfinished calls and missing emails, then formats the call summary, captured
+            details, ballpark quote (repair $450–$1,200; replacement = size × material rate, with
+            m² converted to sq ft) and transcript into one email. A Telegram alert goes to the owner
+            for every successful demo call, so no test is missed.
+          </p>
+          <p>
+            The live demo on this site needs no phone line: an n8n webhook mints a rate-limited
+            Retell browser-call token (3 per IP per 10 min, 30/hour global). Voice and tone are
+            configurable per client.
           </p>
           <p class="proj-disclaimer">
-            Built on n8n. If your stack requires something else, the same architecture can be
-            delivered on another automation platform.
+            Stack and prompt are open source on GitHub. The demo quote rates and company details
+            are sample content, not a real quote.
           </p>
         </section>
 
         <section class="proj-section">
-          <h2>Compliance</h2>
+          <h2>Compliance &amp; disclosure</h2>
+          <p>
+            For real deployments the greeting discloses that the caller is talking to an AI
+            assistant, and calls are recorded and transcribed only with the consent your state or
+            country requires. The demo line records the call to email the summary and keeps data
+            for 30 days.
+          </p>
           <p>
             A HIPAA-compliant build is available for practices that handle real patient
             information: scoped architecture, BAAs, access controls, audit logging, PHI-safe
-            infrastructure and vendor review before go-live. Compliance is established per
-            deployment, not claimed by the public demo.
+            infrastructure and vendor review before go-live.
           </p>
         </section>
       </div>
@@ -254,14 +264,15 @@ const jsonLd = [
         <div class="proj-side-card">
           <h2>Links</h2>
           <ul class="proj-links">
-            <li><a href={repoUrl} target="_blank" rel="noopener noreferrer">Repository ↗</a></li>
+            <li><a href={`${base}demo/ridgeworks/#call`}>Talk to the live demo →</a></li>
+            <li><a href={repoUrl} target="_blank" rel="noopener noreferrer">Stack on GitHub ↗</a></li>
             <li><a href={`${base}#work`}>All builds →</a></li>
           </ul>
         </div>
 
         <div class="proj-side-card">
           <h2>Category</h2>
-          <p class="proj-side-text">Automations · voice + workflow</p>
+          <p class="proj-side-text">Automations · AI receptionist · speed-to-lead</p>
         </div>
 
         <div class="proj-side-card proj-side-cta">
@@ -276,10 +287,10 @@ const jsonLd = [
       <div class="container">
         <div class="proj-cta-inner">
           <div>
-            <h2>Answer the next missed call.</h2>
-            <p>Bring your services and hours; leave with a plan for the calls you lose today.</p>
+            <h2>Hear the next call answered.</h2>
+            <p>Talk to the live receptionist in your browser, or bring your services to a 15-minute call.</p>
           </div>
-          <a class="btn btn-primary" href={`${base}#contact`}>Book a discovery call</a>
+          <a class="btn btn-primary" href={`${base}demo/ridgeworks/#call`}>Talk to the live demo</a>
         </div>
       </div>
     </section>

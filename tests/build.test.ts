@@ -83,12 +83,15 @@ test('homepage carries the umbrella identity, pricing ladder, and other-systems 
   assert.ok(!existsSync(new URL('../dist/roofers/index.html', import.meta.url)), 'roofers page is gone');
 });
 
-test('homepage showcases the four systems cards', () => {
+test('homepage showcases only the two live proof cards', () => {
   const html = read('index.html');
-  for (const id of ['ai-lead-enrichment', 'lead-intake', 'dead-lead-retrieval', 'ar-invoice-reminder-agent']) {
+  for (const id of ['voice-receptionist', 'websites-that-catch-the-lead']) {
     assert.ok(html.includes(`node/${id}`), `card ${id} present`);
   }
-  assert.ok(html.indexOf('node/ai-lead-enrichment') < html.indexOf('node/lead-intake'));
+  for (const id of ['ai-lead-enrichment', 'lead-intake', 'dead-lead-retrieval', 'ar-invoice-reminder-agent']) {
+    assert.ok(!html.includes(`node/${id}`), `old card ${id} removed`);
+  }
+  assert.ok(html.indexOf('node/voice-receptionist') < html.indexOf('node/websites-that-catch-the-lead'));
 });
 
 test('privacy page exists and demo page has its own social card + canonical', () => {

@@ -92,7 +92,7 @@ export const automationRepos: AutomationRepo[] = [
       'The stack I run on my own Florida outreach: three n8n workflows enrich each lead from its own site, send 25 researched emails a day at 09:30 local, and follow up four times until someone replies. Your accounts, flat setup fee.',
     repoUrl: '/lead-enrichment/',
     linkLabel: 'View the build',
-    featured: true,
+    featured: false,
     hue: 'blue',
   },
   {
@@ -104,7 +104,7 @@ export const automationRepos: AutomationRepo[] = [
       'One submit writes the row, posts a Discord alert and emails the lead a confirmation, with contact windows in their own timezone. Live on this site.',
     repoUrl: '/lead-intake/',
     linkLabel: 'View the build',
-    featured: true,
+    featured: false,
     hue: 'violet',
   },
   {
@@ -116,7 +116,7 @@ export const automationRepos: AutomationRepo[] = [
       'A daily n8n run sends context-aware check-ins to dormant leads, flips the row to Sent and pings Discord with “{name} is haunting you”. A reply marks the row Replied. Your accounts, flat setup fee.',
     repoUrl: '/dead-lead-retrieval/',
     linkLabel: 'View the build',
-    featured: true,
+    featured: false,
     hue: 'rose',
   },
   {
@@ -128,6 +128,30 @@ export const automationRepos: AutomationRepo[] = [
       'A daily n8n run computes days overdue, sends a tone-matched reminder signed from your inbox, writes the follow-up back to the row and pings Discord with the client, invoice and amount. Your accounts, flat setup fee.',
     repoUrl: '/ar-invoice-reminder/',
     linkLabel: 'View the build',
+    featured: false,
+    hue: 'amber',
+  },
+  {
+    id: 'voice-receptionist',
+    title: 'AI Voice Receptionist',
+    problem: 'Missed calls and after-hours voicemails go to the next contractor.',
+    stack: ['Retell', 'n8n', 'Gmail', 'Google Sheets'],
+    summary:
+      'Retell answers, qualifies one question at a time and spells the caller’s email back letter by letter. n8n emails the call summary and ballpark quote seconds after hangup. Live on this site — talk to it in your browser.',
+    repoUrl: '/voice-receptionist/',
+    linkLabel: 'View the build',
+    featured: true,
+    hue: 'teal',
+  },
+  {
+    id: 'websites-that-catch-the-lead',
+    title: 'Websites that catch the lead',
+    problem: 'A quote request that lands in a slow inbox goes to whoever replies first.',
+    stack: ['Astro', 'Quote form', 'Retell', 'n8n'],
+    summary:
+      'A fast roofing site with a quote-request form, roof inspector, ballpark estimator and a live AI receptionist — built to catch the lead and hand it straight to the workflow.',
+    repoUrl: '/demo/ridgeworks/',
+    linkLabel: 'See the live demo',
     featured: true,
     hue: 'amber',
   },
