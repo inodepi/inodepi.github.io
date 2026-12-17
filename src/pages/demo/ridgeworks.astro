@@ -172,8 +172,37 @@ const faqs = [
           your email. Seconds after you hang up, the call summary, the captured details and a
           ballpark quote land in your inbox.
         </p>
+        <p class="call-band-tone">Voice and tone are configurable — warmer, calmer or more upbeat, in the accent your customers use.</p>
       </div>
       <a class="btn btn-solid call-band-btn" href={`tel:${tel}`}>Call {phone}</a>
+    </div>
+  </section>
+
+  <section class="section walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Watch · 2:57 · with captions</p>
+        <h2 id="walkthrough-title">The whole loop, recorded.</h2>
+        <p class="section-lede">
+          One real call with the AI receptionist, start to finish — then the call summary and
+          ballpark quote that land in the inbox seconds after hangup.
+        </p>
+      </div>
+      <figure class="demo-video">
+        <video
+          controls
+          preload="none"
+          playsinline
+          poster="/videos/ridgeworks-demo.jpg"
+          width="1280"
+          height="720"
+        >
+          <source src="/videos/ridgeworks-demo.mp4" type="video/mp4" />
+          <track kind="captions" src="/videos/ridgeworks-demo.vtt" srclang="en" label="English" />
+          Your browser cannot play this film. <a href="/videos/ridgeworks-demo.mp4">Download it</a>.
+        </video>
+        <figcaption>Ridgeworks demo recording · 2:57 · captions available</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -815,6 +844,31 @@ const faqs = [
   }
   .call-band .section-lede a { color: var(--d-accent); }
   .call-band-btn { justify-self: start; white-space: nowrap; }
+
+  .call-band-tone {
+    margin: 0.6rem 0 0;
+    color: var(--d-muted);
+    font-size: 0.84rem;
+    font-style: italic;
+  }
+
+  /* Walkthrough video */
+  .walkthrough { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  .demo-video {
+    margin: 0;
+    max-width: 940px;
+    border: 1px solid var(--d-line);
+    border-radius: var(--d-radius);
+    overflow: hidden;
+    background: #000;
+  }
+  .demo-video video { display: block; width: 100%; height: auto; background: #000; }
+  .demo-video figcaption {
+    padding: 0.75rem 1rem;
+    background: var(--d-surface);
+    color: var(--d-muted);
+    font-size: 0.82rem;
+  }
 
   /* Gallery */
   .gallery {
