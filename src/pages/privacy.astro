@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../data/projects';
+---
+
+<Base
+  title="Privacy — inodepi"
+  description="What inodepi collects on this site and in the live AI demo, why, where it goes, and how to have it removed."
+>
+  <section class="section privacy">
+    <div class="container">
+      <p class="privacy-kicker">Privacy</p>
+      <h1>What I collect and why.</h1>
+      <p class="privacy-lede">
+        Short version: this is a one-person practice. I collect only what you type or say into the
+        forms and demo call, use it to reply or send your demo summary, and delete it on request.
+      </p>
+
+      <div class="privacy-body">
+        <h2>What is collected</h2>
+        <ul>
+          <li><strong>Estimate form and intake form:</strong> name, phone, email, city or ZIP, roof details, and what you write in the message box.</li>
+          <li><strong>Live AI demo call:</strong> the audio recording, transcript, call summary and the details you give the assistant (name, email, phone, roof details).</li>
+          <li><strong>Analytics:</strong> privacy-friendly, cookieless page counts through Plausible (no individual profiles).</li>
+        </ul>
+
+        <h2>How it is used</h2>
+        <ul>
+          <li>To email you the call summary and ballpark quote you asked for.</li>
+          <li>To reply to form submissions and book a call if you ask.</li>
+          <li>To test and improve the demo workflows. The demo business (Ridgeline Roof Works) is fictional — no roofing crew receives or calls your details.</li>
+        </ul>
+
+        <h2>Who processes it</h2>
+        <ul>
+          <li><strong>Retell AI</strong> — voice agent, call recording, transcription and analysis (retained 30 days).</li>
+          <li><strong>n8n (Railway)</strong> — workflow automation that routes the data.</li>
+          <li><strong>Google Sheets and Gmail</strong> — demo log and outgoing summary email.</li>
+          <li><strong>Telegram</strong> — internal notification of a new form submission.</li>
+          <li><strong>Plausible</strong> — cookieless analytics.</li>
+        </ul>
+
+        <h2>Sharing &amp; retention</h2>
+        <p>
+          I do not sell your data or share it for advertising. Call recordings and transcripts are
+          set to expire after 30 days in Retell; form rows stay in the demo Sheet until deleted.
+        </p>
+
+        <h2>Your choices</h2>
+        <p>
+          Email <a href={`mailto:${siteConfig.email}?subject=Privacy%20request`}>{siteConfig.email}</a>
+          and I will delete your rows, transcript and recording, or tell you what I hold. Don't
+          share sensitive information (payment details, passwords, medical or ID data) in the demo
+          form or over the demo line.
+        </p>
+
+        <h2>Who runs this</h2>
+        <p>
+          {siteConfig.founderName} — inodepi, independent practice. Contact:
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
+        </p>
+        <p class="privacy-updated">Last updated: December 2026</p>
+      </div>
+    </div>
+  </section>
+  <Footer slot="footer" />
+</Base>
+
+<style>
+  .privacy { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  .privacy-kicker {
+    margin: 0 0 0.5rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .privacy h1 {
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 640;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+  .privacy-lede {
+    max-width: 42rem;
+    margin: 0 0 2rem;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+  .privacy-body {
+    max-width: 44rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .privacy-body h2 {
+    margin: 1.8rem 0 0.5rem;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 620;
+    letter-spacing: -0.01em;
+  }
+  .privacy-body ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .privacy-body p { margin: 0 0 0.75rem; }
+  .privacy-body a { color: var(--accent); }
+  .privacy-updated { color: var(--ink-dim); font-size: 0.8rem; }
+</style>

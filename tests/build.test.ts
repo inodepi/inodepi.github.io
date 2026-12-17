@@ -90,3 +90,10 @@ test('homepage showcases the four systems cards', () => {
   }
   assert.ok(html.indexOf('node/ai-lead-enrichment') < html.indexOf('node/lead-intake'));
 });
+
+test('privacy page exists and demo page has its own social card + canonical', () => {
+  assert.match(read('privacy/index.html'), /What I collect and why/);
+  const demo = read('demo/ridgeworks/index.html');
+  assert.match(demo, /rel="canonical" href="https:\/\/inodepi\.github\.io\/demo\/ridgeworks\/"/);
+  assert.match(demo, /property="og:image" content="https:\/\/inodepi\.github\.io\/demo\/ridgeworks\/og\.jpg"/);
+});

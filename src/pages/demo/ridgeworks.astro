@@ -87,6 +87,7 @@ const faqs = [
   description="A concept site for a fictional storm-season roofing company: interactive roof inspector, material estimator, quote-request form and the follow-up behind it."
   kind="roofing company"
   liveForm
+  ogImage="/demo/ridgeworks/og.jpg"
 >
   <header class="site-head">
     <div class="wrap head-inner">
@@ -178,7 +179,7 @@ const faqs = [
         </select>
         <button type="button" class="btn btn-solid webcall-btn" data-webcall-btn>Start test call</button>
         <p class="webcall-status" data-webcall-status role="status" aria-live="polite">Takes 1–2 minutes · mic required</p>
-        <p class="webcall-note">Live browser demo. No roofing crew will call you.</p>
+        <p class="webcall-note">Demo line: calls are recorded and transcribed to email your summary. Don't share sensitive info. AI assistant for a fictional roofing company.</p>
       </div>
     </div>
   </section>
@@ -460,7 +461,7 @@ const faqs = [
       <DemoForm
         id="ridgeworks"
         title="Request a free roof report"
-        intro="Live demo form — it really sends to inodepi's test workflow."
+        intro="Live demo form — sends to inodepi's test workflow. Don't share sensitive info."
         submit="Request my roof report"
         successTitle="Request received — in the demo, at least."
         successBody="That just wrote a real row to inodepi's test Google Sheet and pinged Telegram. On a client build, the crew gets a text and the homeowner a reply in under 30 seconds, then day 2 / 5 / 10 follows up."
@@ -544,12 +545,14 @@ const faqs = [
         return;
       }
       btn.disabled = true;
+      if (typeof window.plausible === 'function') window.plausible('Demo call start clicked');
       setStatus('Connecting…', '');
       try {
         if (!client) {
           const mod = await import('https://esm.sh/retell-client-js-sdk@3.0.3');
           client = new mod.RetellWebClient();
           client.on('call_started', () => {
+            if (typeof window.plausible === 'function') window.plausible('Demo call started');
             setStatus('Live — speak normally, the agent hears you.', 'live');
             btn.disabled = false;
             btn.classList.add('is-live');
@@ -559,6 +562,7 @@ const faqs = [
             client.startAudioPlayback().catch(() => setStatus('Tap the page to enable sound.', ''));
           });
           client.on('call_ended', () => {
+            if (typeof window.plausible === 'function') window.plausible('Demo call ended');
             callId = null;
             setStatus('Call ended — check your inbox for the summary + ballpark quote.', '');
             resetBtn();
@@ -574,8 +578,8 @@ const faqs = [
           headers: { 'Content-Type': 'application/json' },
           body: '{}',
         });
-        const data = await res.json();
-        if (!res.ok || !data.accessToken) throw new Error('could not start call');
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.accessToken) throw new Error(data.message || 'could not start call');
         callId = data.callId;
         const micId = micSel?.value || '';
         await client.startCall({
@@ -590,7 +594,8 @@ const faqs = [
         btn.textContent = 'End call';
       } catch (err) {
         callId = null;
-        setStatus('Could not start the call. Allow microphone access and try again.', 'err');
+        const msg = err && err.message ? err.message : '';
+        setStatus(/too many/i.test(msg) ? msg : 'Could not start the call. Allow microphone access and try again.', 'err');
         resetBtn();
       }
     });

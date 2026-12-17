@@ -75,7 +75,7 @@ const tiers = [
           <ul class="pr-items">
             {tier.items.map((item) => <li>{item}</li>)}
           </ul>
-          <a class:list={['pr-link', { 'pr-link--solid': tier.featured }]} href={tier.href}>
+          <a class:list={['pr-link', { 'pr-link--solid': tier.featured }]} href={tier.href} data-tier={tier.name}>
             {tier.cta} →
           </a>
         </li>
@@ -93,8 +93,8 @@ const tiers = [
         </p>
       </div>
       <div class="pr-more-cta">
-        <a class="btn btn-primary" href="#contact">Book a 15-min call</a>
-        <a class="btn btn-secondary" href="#work">See the systems</a>
+        <a class="btn btn-primary" href="#contact" data-tier="Custom build">Book a 15-min call</a>
+        <a class="btn btn-secondary" href="#work" data-tier="See systems">See the systems</a>
       </div>
     </div>
   </div>
@@ -208,3 +208,11 @@ const tiers = [
     gap: 0.6rem;
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('#pricing a[data-tier]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (typeof window.plausible === 'function') window.plausible('Pricing CTA', { props: { tier: link.dataset.tier || 'unknown' } });
+    });
+  });
+</script>

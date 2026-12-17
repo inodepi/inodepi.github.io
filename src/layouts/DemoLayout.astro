@@ -8,10 +8,14 @@ interface Props {
   kind: string;
   /** Set on the one demo whose form is wired to a live test workflow. */
   liveForm?: boolean;
+  /** Social card image path for this demo. */
+  ogImage?: string;
 }
 
-const { title, description, kind, liveForm = false } = Astro.props;
+const { title, description, kind, liveForm = false, ogImage } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(ogImage ?? '/og.png', Astro.site).href;
 ---
 
 <!doctype html>
@@ -22,6 +26,18 @@ const base = import.meta.env.BASE_URL;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   </head>
   <body>

@@ -144,6 +144,7 @@ const {
         });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || json.ok === false) throw new Error('request failed');
+        if (typeof window.plausible === 'function') window.plausible('Demo form submitted');
         showDone();
       } catch (error) {
         if (status) status.textContent = 'Could not send. Please try again in a moment.';
