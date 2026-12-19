@@ -67,12 +67,12 @@ const BUILD_PAGES = {
   '/voice-receptionist/': {
     priority: 0.8,
     video: {
-      title: 'AI Voice Receptionist — inodepi',
+      title: 'Speed-to-Lead: goodbye, then the inbox refreshes — inodepi',
       description:
-        'An AI voice receptionist for clinics: answers missed and after-hours calls, captures intake, books appointments and alerts staff.',
-      thumbnail_loc: '/videos/ai-voice-receptionist.jpg',
-      content_loc: '/videos/ai-voice-receptionist.mp4',
-      duration: 30,
+        'Eighteen-second real recording: the AI receptionist says goodbye, the agent summary appears, then a Gmail refresh shows the new email with the call summary and ballpark quote.',
+      thumbnail_loc: '/videos/speed-to-lead-live.jpg',
+      content_loc: '/videos/speed-to-lead-live.mp4',
+      duration: 18,
     },
   },
 };
