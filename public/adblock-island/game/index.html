@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#bde8f2">
-<meta name="description" content="AdBlock Island — a cozy wave RPG in beta (v0.11.1). Nine classes, one pure wave ladder, island finds and a south-shore dock. Clear the static and leave a kind note on the beach.">
+<meta name="description" content="AdBlock Island — a cozy wave RPG in beta (v0.11.2). Nine classes, one pure wave ladder, island finds and a south-shore dock. Clear the static and leave a kind note on the beach.">
 <meta name="author" content="inodepi">
 <meta name="application-name" content="AdBlock Island">
 <meta name="apple-mobile-web-app-title" content="AdBlock Island">
@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://inodepi.github.io/adblock-island/">
 <meta property="og:site_name" content="AdBlock Island">
 <meta property="og:title" content="AdBlock Island · a cozy wave RPG (beta)">
-<meta property="og:description" content="The ads took the beach. Pick one of nine classes, meet two companions, and clear the static. A single-file cozy wave RPG, in beta.">
+<meta property="og:description" content="The ads took the beach. Pick one of nine classes, meet two companions, clear the static and explore a new summer-village island. A cozy wave RPG, in beta.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://inodepi.github.io/adblock-island/">
 <meta property="og:locale" content="en_GB">
@@ -1504,7 +1504,7 @@ body.scanlines::after{
       <div class="logo-badges">
         <div class="logo-kicker">a cozy wave RPG</div>
         <div class="beta-pill" id="betaPill" title="This is a beta build. The patch notes list what is still pending.">
-          <span class="beta-dot"></span>beta · <b id="betaVersion">v0.11.1</b>
+          <span class="beta-dot"></span>beta · <b id="betaVersion">v0.11.2</b>
         </div>
         <div class="event-pill" id="eventPill" hidden>❄ winter event</div>
       </div>
@@ -1571,7 +1571,7 @@ body.scanlines::after{
 'use strict';
 /* ============================================================================
    ADBLOCK ISLAND
-   A single-file, dependency-free cozy wave RPG. Everything is drawn on canvas and
+   A cozy wave RPG. Hand-drawn Canvas characters and world, with CC0 scenery/FX/audio and
    every sound is synthesized with the Web Audio API. No external assets.
    ============================================================================ */
 
@@ -1680,7 +1680,7 @@ const ICONS = {
 };
 const svg = (name) => ICONS[name] || ICONS.spark;
 
-const VERSION = '0.11.1';
+const VERSION = '0.11.2';
 
 /* Wave curve tuning. Waves 1-10 keep their tuned stage recipes; from wave 11
    the pure ladder keeps climbing without a difficulty cap. */
@@ -1971,12 +1971,37 @@ function applyEventState() {
   if (typeof audio !== 'undefined' && audio.setChristmas) audio.setChristmas(on);
 }
 
+/* ------------------------------ CC0 assets ------------------------------- */
+const CC0_ROOT = 'assets/cc0/';
+const cc0ImgCache = {};
+function cc0Img(rel) {
+  let im = cc0ImgCache[rel];
+  if (!im) { im = new Image(); im.src = CC0_ROOT + rel; cc0ImgCache[rel] = im; }
+  return im;
+}
+function cc0Ready(im) { return !!(im && im.complete && im.naturalWidth > 0); }
+function cc0TileImage(num) {
+  const im = cc0Img('tiles/towerDefense_tile' + String(num).padStart(3, '0') + '.png');
+  return cc0Ready(im) ? im : null;
+}
+const SAMPLE_SFX = {
+  ui: 'ui/click_001.ogg', click: 'ui/click_002.ogg', select: 'ui/select_001.ogg', start: 'ui/confirmation_002.ogg',
+  error: 'ui/error_001.ogg', swing: 'sfx80/blade_01.ogg', bash: 'sfx80/blade_02.ogg', slam: 'rpg/chop.ogg',
+  beam: 'sfx80/spell_fire_01.ogg', hit: 'sfx80/creature_hurt_01.ogg', crit: 'sfx80/blade_03.ogg',
+  hurt: 'sfx80/creature_hurt_02.ogg', heal: 'sfx80/spell_02.ogg', cleanse: 'sfx80/spell_01.ogg',
+  pop: 'sfx80/creature_slime_01.ogg', popbad: 'sfx80/creature_slime_02.ogg', dash: 'rpg/cloth1.ogg',
+  levelup: 'sfx80/item_gem_01.ogg', note: 'rpg/bookFlip1.ogg', chat: 'ui/tick_001.ogg', coin: 'sfx80/item_coins_01.ogg',
+  boss: 'sfx80/creature_roar_01.ogg', death: 'sfx80/creature_die_01.ogg', mark: 'ui/glitch_001.ogg',
+  wave: 'ui/confirmation_001.ogg', victory: 'sfx80/spell_fire_02.ogg'
+};
+
 /* ------------------------------- audio ---------------------------------- */
 class AudioEngine {
   constructor() {
     this.ctx = null; this.master = null; this.musicBus = null; this.sfxBus = null;
     this.started = false; this.musicTimer = null; this.nextBar = 0; this.bar = 0; this.christmas = false;
     this.ambientStarted = false; this.intense = false; this.enabled = !settings.muted;
+    this.fileMusic = false; this.fileMusicEl = null; this.ambientEl = null; this.samplePools = {};
   }
   ensure() {
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return true; }
@@ -1996,6 +2021,7 @@ class AudioEngine {
       this.noiseBuf = this.makeNoise(2.5);
       this.startAmbient();
       this.startMusic();
+      this.startFileAudio();
       this.started = true;
       return true;
     } catch (e) { console.warn('Audio unavailable', e); return false; }
@@ -2034,6 +2060,47 @@ class AudioEngine {
     src2.connect(hp); hp.connect(g2); g2.connect(this.musicBus);
     src2.start();
   }
+  musicVolume() { return clamp(settings.music * (this.intense ? 0.34 : 0.72), 0, 1); }
+  ambVolume() { return clamp(settings.music * 0.26, 0, 1); }
+  applyFileVolumes() {
+    if (this.fileMusicEl) { this.fileMusicEl.volume = this.musicVolume(); this.fileMusicEl.muted = !!settings.muted; }
+    if (this.ambientEl) { this.ambientEl.volume = this.ambVolume(); this.ambientEl.muted = !!settings.muted; }
+  }
+  startFileAudio() {
+    if (this.fileMusicEl) { this.applyFileVolumes(); return; }
+    try {
+      const music = new Audio(CC0_ROOT + 'audio/music/island_loop.ogg');
+      music.loop = true; music.preload = 'auto';
+      music.addEventListener('error', () => { this.fileMusic = false; });
+      this.fileMusicEl = music; this.fileMusic = true;
+      music.play().catch(() => {});
+      const amb = new Audio(CC0_ROOT + 'audio/music/waves.ogg');
+      amb.loop = true; amb.preload = 'auto';
+      this.ambientEl = amb;
+      amb.play().catch(() => {});
+      this.applyFileVolumes();
+    } catch (e) { this.fileMusic = false; }
+  }
+  playSample(name) {
+    const file = SAMPLE_SFX[name];
+    if (!file || settings.muted) return false;
+    try {
+      let pool = this.samplePools[file];
+      if (!pool) { pool = []; this.samplePools[file] = pool; }
+      let el = pool.find((a) => a.paused || a.ended);
+      if (!el && pool.length < 4) {
+        el = new Audio(CC0_ROOT + 'audio/' + file);
+        el.preload = 'auto';
+        pool.push(el);
+      }
+      if (!el) { el = pool[0]; try { el.currentTime = 0; } catch (e) {} }
+      el.volume = clamp(settings.sfx * (name === 'ui' || name === 'select' || name === 'click' ? 0.48 : 0.72), 0, 1);
+      el.muted = false;
+      const p = el.play();
+      if (p && p.catch) p.catch(() => {});
+      return true;
+    } catch (e) { return false; }
+  }
   startMusic() {
     if (!this.ctx) return;
     this.nextBar = this.ctx.currentTime + 0.35;
@@ -2048,6 +2115,17 @@ class AudioEngine {
     schedule();
   }
   scheduleBar(t, index) {
+    if (this.christmas) {
+      const bells = [1174.66, 1567.98, 1396.91, 1760.0];
+      for (let i = 0; i < 8; i++) {
+        if (chance(0.55)) {
+          const bf = bells[i % bells.length] * (chance(0.25) ? 2 : 1);
+          this.tone(bf, t + i * 0.525 + 0.02, 0.45, 'triangle', this.intense ? 0.007 : 0.014, 0.004, this.musicBus, 7000);
+        }
+        if (chance(0.28)) this.noiseBurst(t + i * 0.525, 0.07, 0.005, 'highpass', 5600, this.musicBus);
+      }
+    }
+    if (this.fileMusic) return;
     const chords = [
       [146.83, 185.00, 220.00, 277.18], // Dmaj7
       [123.47, 146.83, 185.00, 220.00], // Bm7
@@ -2072,17 +2150,6 @@ class AudioEngine {
     } else {
       // low pulse during boss
       for (let i = 0; i < 8; i++) this.tone(chord[0] / 2, t + i * 0.525, 0.28, 'sine', 0.035, 0.02, this.musicBus, 240);
-    }
-    // winter event: soft sleigh bells over the lo-fi bar
-    if (this.christmas) {
-      const bells = [1174.66, 1567.98, 1396.91, 1760.0];
-      for (let i = 0; i < 8; i++) {
-        if (chance(0.55)) {
-          const bf = bells[i % bells.length] * (chance(0.25) ? 2 : 1);
-          this.tone(bf, t + i * 0.525 + 0.02, 0.45, 'triangle', this.intense ? 0.007 : 0.014, 0.004, this.musicBus, 7000);
-        }
-        if (chance(0.28)) this.noiseBurst(t + i * 0.525, 0.07, 0.005, 'highpass', 5600, this.musicBus);
-      }
     }
     // vinyl crackle
     for (let i = 0; i < 9; i++) {
@@ -2134,7 +2201,9 @@ class AudioEngine {
     osc.start(t); osc.stop(t + dur + 0.05);
   }
   sfx(name) {
-    if (!this.ctx || !this.enabled) return;
+    if (settings.muted || !this.enabled) return;
+    if (this.playSample(name)) return;
+    if (!this.ctx) return;
     const t = this.ctx.currentTime;
     switch (name) {
       case 'click': this.tone(660, t, 0.07, 'triangle', 0.06); this.tone(990, t + 0.03, 0.06, 'sine', 0.035); break;
@@ -2170,11 +2239,12 @@ class AudioEngine {
   }
   setMuted(m) {
     this.enabled = !m;
-    if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 1, this.ctx.currentTime, 0.05);
+    if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 1, this.ctx.currentTime, 0.05);
+    this.applyFileVolumes();
   }
-  setMusic(v) { if (this.musicBus) this.musicBus.gain.setTargetAtTime(v * 0.32, this.ctx.currentTime, 0.05); }
-  setSfx(v) { if (this.sfxBus) this.sfxBus.gain.setTargetAtTime(v * 0.55, this.ctx.currentTime, 0.05); }
-  setIntense(v) { this.intense = v; }
+  setMusic(v) { if (this.musicBus && this.ctx) this.musicBus.gain.setTargetAtTime(v * 0.32, this.ctx.currentTime, 0.05); this.applyFileVolumes(); }
+  setSfx(v) { if (this.sfxBus && this.ctx) this.sfxBus.gain.setTargetAtTime(v * 0.55, this.ctx.currentTime, 0.05); }
+  setIntense(v) { this.intense = v; this.applyFileVolumes(); }
   setChristmas(v) { this.christmas = !!v; }
   suspend() { if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => {}); }
   resume() { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); }
@@ -2279,20 +2349,22 @@ const WORLD_W = COLS * TILE, WORLD_H = ROWS * TILE;
 const CX = WORLD_W / 2, CY = WORLD_H / 2;
 const RX = 1280, RY = 880;
 const T_WATER = 0, T_SAND = 1, T_GRASS = 2, T_MEADOW = 3, T_PATH = 4, T_PLAZA = 5;
-const SPAWN = { x: 1600, y: 1915 };
-const BENCH = { x: 1600, y: 792, radius: 155 };
-const PLAZA = { x: 1600, y: 900, radius: 250 };
-/* Future-expansion landmarks: the south-shore dock and its shopkeeper. */
-const DOCK = { x: 1725, y: 2005, radius: 175 };
-const SHOPKEEPER = { x: 1468, y: 1968, radius: 150, name: 'Mira' };
+const T_STONE = 6;
+const SPAWN = { x: 1560, y: 1950 };
+const BENCH = { x: 1560, y: 960, radius: 155 };
+const PLAZA = { x: 1600, y: 1120, radius: 245 };
+/* South-east dock peninsula and Mira's counter. */
+const DOCK = { x: 2020, y: 1940, radius: 175 };
+const SHOPKEEPER = { x: 1760, y: 1935, radius: 150, name: 'Mira' };
 const MIRA_ROUTE = [
-  { x: 1468, y: 1968 }, { x: 1524, y: 1992 }, { x: 1596, y: 1994 },
-  { x: 1668, y: 2003 }, { x: 1720, y: 2012 }
+  { x: 1760, y: 1935 }, { x: 1815, y: 1948 }, { x: 1870, y: 1957 },
+  { x: 1935, y: 1962 }, { x: 1990, y: 1968 }
 ];
+const LOOKOUT = { x: 1900, y: 700 };
 const MIRA = {
   x: SHOPKEEPER.x, y: SHOPKEEPER.y, r: 16, facing: Math.PI / 2, bob: 0,
   moving: false, bubble: '', bubbleT: 0, hailCd: 4, greetCd: 6, waitT: 2.2,
-  wp: 1, dir: 1, waveT: 0, talked: false, wasNear: false, byeCd: 0
+  wp: 1, dir: 1, waveT: 0, talked: false, wasNear: false, byeCd: 0, greetedOnce: false
 };
 const BOSS_CLARITY = 0.64;
 const WIN_CLARITY = 0.70;
@@ -2312,9 +2384,14 @@ function bossSpeedMult() {
   return activeBosses().length >= 2 ? 1.25 : 1;
 }
 const PATH_POINTS = [
-  [1600, 1960], [1660, 1860], [1610, 1740], [1480, 1630], [1520, 1500],
-  [1600, 1390], [1560, 1260], [1600, 1140], [1570, 1010], [1600, 900]
+  [1560, 1950], [1590, 1830], [1510, 1700], [1540, 1540], [1450, 1370],
+  [1510, 1240], [1600, 1120],
+  [1600, 1120], [1580, 1030], [1560, 960],
+  [1600, 1120], [1700, 1010], [1840, 880], [1900, 700],
+  [1590, 1830], [1710, 1885], [1850, 1935], [1990, 1965]
 ];
+const TD_AUTO = {"B":{"111111000":1,"111111111":2,"000011011":3,"000110110":4,"111111110":5,"110110110":23,"011011011":25,"011011000":26,"110110000":27,"000111111":47,"000010000":118},"G":{"111111111":24,"000010000":49,"111111110":69,"111111000":70,"000011011":72,"000110110":73,"110110110":92,"011011011":94,"011011000":95,"110110000":96,"000111111":116},"S":{"111111111":29,"000010000":54,"111111110":138,"111111000":139,"000011011":141,"000110110":142,"110110110":161,"011011011":163,"011011000":164,"110110000":165,"000111111":185},"K":{"111111111":34,"000010000":59,"111111110":207,"111111000":208,"000011011":210,"000110110":211,"110110110":230,"011011011":232,"011011000":233,"110110000":234,"000111111":254}};
+const TD_BASE = { G: 24, B: 2, S: 29, K: 34 };
 
 function distToSegment(px, py, ax, ay, bx, by) {
   const dx = bx - ax, dy = by - ay;
@@ -2342,6 +2419,8 @@ const world = {
   bloom: new Float32Array(COLS * ROWS),
   decor: [],
   clusters: [],
+  blockers: [],
+  tileImg: new Uint16Array(COLS * ROWS),
   landCount: 0,
   clarityCache: 0.5,
   clarityDirty: true,
@@ -2352,68 +2431,168 @@ function generateWorld() {
   const rng = mulberry32(world.seed);
   world.decor = [];
   world.clusters = [];
+  world.blockers = [];
   world.landCount = 0;
+
+  const classOf = (t) => t === T_GRASS || t === T_MEADOW ? 'G' : t === T_SAND ? 'S' : t === T_PATH ? 'B' : (t === T_PLAZA || t === T_STONE) ? 'K' : null;
+  const addBlock = (x, y, r) => world.blockers.push({ x, y, r });
+  const nearMiraRoute = (x, y, pad) => {
+    for (let i = 0; i < MIRA_ROUTE.length - 1; i++) {
+      const p = MIRA_ROUTE[i], q = MIRA_ROUTE[i + 1];
+      if (distToSegment(x, y, p.x, p.y, q.x, q.y) < pad) return true;
+    }
+    return false;
+  };
+  const safeForProp = (x, y, rad) => {
+    if (dist(x, y, SPAWN.x, SPAWN.y) < 170) return false;
+    if (dist(x, y, PLAZA.x, PLAZA.y) < PLAZA.radius + 44) return false;
+    if (dist(x, y, BENCH.x, BENCH.y) < 235) return false;
+    if (dist(x, y, SHOPKEEPER.x, SHOPKEEPER.y) < 175) return false;
+    if (dist(x, y, DOCK.x, DOCK.y) < 190) return false;
+    if (dist(x, y, LOOKOUT.x, LOOKOUT.y) < 130) return false;
+    if (dist(x, y, 840, 800) < 170 || dist(x, y, 1180, 1020) < 180) return false;
+    if (distToPath(x, y) < 74) return false;
+    if (nearMiraRoute(x, y, 120)) return false;
+    for (const b of world.blockers) if (dist(x, y, b.x, b.y) < rad + b.r + 26) return false;
+    return true;
+  };
+
+  // ---- terrain: new island shape with a west cove, east dock peninsula and pond ----
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
+      const i = idx(c, r);
       const x = (c + 0.5) * TILE, y = (r + 0.5) * TILE;
       const nx = (x - CX) / RX, ny = (y - CY) / RY;
       const a = Math.atan2(ny, nx);
-      const wobble = Math.sin(a * 3 + 1.7) * 0.042 + Math.sin(a * 5 - 0.6) * 0.028 + (hash2(c, r) - 0.5) * 0.018;
+      const wobble = Math.sin(a * 3 + 1.4) * 0.045 + Math.sin(a * 5 - 0.2) * 0.03 + (hash2(c, r) - 0.5) * 0.02;
       const d = Math.hypot(nx, ny) + wobble;
+      const pen = dist(x, y, 2010, 1770);
+      const cove = dist(x, y, 1120, 1820);
+      const pond = dist(x, y, 2260, 1300);
       let type = T_WATER;
-      if (d < 0.845) type = T_GRASS;
-      else if (d < 0.97) type = T_SAND;
-      if (type === T_GRASS) {
-        const meadow = Math.sin(x * 0.0042 + 1.2) + Math.sin(y * 0.0051 - 0.7) + Math.sin((x + y) * 0.0024);
-        if (meadow > 1.05) type = T_MEADOW;
+      if (cove < 210 || pond < 148) type = T_WATER;
+      else if (d < 0.965 || pen < 400) {
+        const isPeninsula = pen < 400;
+        if (isPeninsula) type = pen > 315 ? T_SAND : T_GRASS;
+        else if (d < 0.82) type = T_GRASS;
+        else type = T_SAND;
+        if (type === T_GRASS) {
+          const meadow = Math.sin(x * 0.0042 + 1.2) + Math.sin(y * 0.0051 - 0.7) + Math.sin((x + y) * 0.0024);
+          if (meadow > 1.15) type = T_MEADOW;
+          if (pond < 182) type = T_SAND;
+        }
+        if (type === T_GRASS && pen < 330) type = T_GRASS;
       }
-      if (type !== T_WATER && distToPath(x, y) < 44) type = T_PATH;
-      if (type !== T_WATER && dist(x, y, PLAZA.x, PLAZA.y) < PLAZA.radius) type = T_PLAZA;
-      // a soft sand ring around the plaza
-      if (type === T_GRASS && dist(x, y, PLAZA.x, PLAZA.y) < PLAZA.radius + 56) type = T_SAND;
-      world.type[idx(c, r)] = type;
-      world.corrupt[idx(c, r)] = 0;
-      world.variant[idx(c, r)] = Math.floor(rng() * 255);
+      // clearings for playable landmarks, whatever the coast wobble did
+      if (dist(x, y, SPAWN.x, SPAWN.y) < 100 && type !== T_WATER) type = T_SAND;
+      if (dist(x, y, SPAWN.x, SPAWN.y) < 104 && type === T_WATER && d < 1.02) type = T_SAND;
+      if (dist(x, y, SHOPKEEPER.x, SHOPKEEPER.y) < 95 && type === T_WATER) type = T_SAND;
+      if (dist(x, y, DOCK.x, DOCK.y) < 105 && type === T_WATER) type = T_SAND;
+      if (type !== T_WATER) {
+        if (distToPath(x, y) < 62) type = T_PATH;
+        if (dist(x, y, PLAZA.x, PLAZA.y) < PLAZA.radius) type = T_PLAZA;
+        if (dist(x, y, LOOKOUT.x, LOOKOUT.y) < 118) type = T_STONE;
+        if (dist(x, y, SHOPKEEPER.x, SHOPKEEPER.y) < 78) type = T_PATH;
+      }
+      world.type[i] = type;
+      world.corrupt[i] = 0;
+      world.variant[i] = Math.floor(rng() * 255);
       if (type !== T_WATER) world.landCount++;
-      // ---- decorations ----
-      if (type !== T_WATER && rng() < 0.9) {
-        const roll = rng();
-        const nearPlaza = dist(x, y, PLAZA.x, PLAZA.y);
-        if (type === T_SAND && roll < 0.028) world.decor.push({ kind: 'shell', x: x + (rng() - .5) * 26, y: y + (rng() - .5) * 26, s: 0.7 + rng() * 0.7, seed: rng() });
-        else if (type === T_SAND && roll < 0.045) world.decor.push({ kind: 'pebble', x: x + (rng() - .5) * 30, y: y + (rng() - .5) * 30, s: 0.7 + rng() * 0.9, seed: rng() });
-        else if (type === T_SAND && roll < 0.062) world.decor.push({ kind: 'palm', x, y, s: 0.75 + rng() * 0.45, seed: rng(), tall: true });
-        else if ((type === T_GRASS || type === T_MEADOW) && roll < 0.032) world.decor.push({ kind: 'flower', x: x + (rng() - .5) * 38, y: y + (rng() - .5) * 38, s: 0.6 + rng() * 0.8, seed: rng(), color: rng() });
-        else if ((type === T_GRASS || type === T_MEADOW) && roll < 0.046) world.decor.push({ kind: 'tuft', x: x + (rng() - .5) * 34, y: y + (rng() - .5) * 34, s: 0.6 + rng() * 0.9, seed: rng() });
-        else if ((type === T_GRASS || type === T_MEADOW) && roll < 0.062 && nearPlaza > 150) world.decor.push({ kind: 'tree', x, y, s: 0.8 + rng() * 0.55, seed: rng(), tall: true });
-        else if ((type === T_GRASS || type === T_MEADOW) && roll < 0.075) world.decor.push({ kind: 'bush', x, y, s: 0.7 + rng() * 0.5, seed: rng(), tall: true });
-        else if ((type === T_GRASS || type === T_MEADOW) && roll < 0.081 && nearPlaza > 160) world.decor.push({ kind: 'rock', x, y, s: 0.7 + rng() * 0.6, seed: rng(), tall: true });
-        else if ((type === T_MEADOW) && roll < 0.092) world.decor.push({ kind: 'mushroom', x: x + (rng() - .5) * 34, y: y + (rng() - .5) * 34, s: 0.6 + rng() * 0.6, seed: rng() });
+    }
+  }
+
+  // ---- smooth isolated terrain cells (keeps coast safe) ----
+  for (let pass = 0; pass < 2; pass++) {
+    const src = world.type.slice();
+    for (let r = 1; r < ROWS - 1; r++) {
+      for (let c = 1; c < COLS - 1; c++) {
+        const i = idx(c, r);
+        const t = src[i];
+        if (t === T_WATER) continue;
+        const counts = {};
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue;
+          const nt = src[idx(c + dx, r + dy)];
+          if (nt === T_WATER) continue;
+          counts[nt] = (counts[nt] || 0) + 1;
+        }
+        let bestT = t, bestC = 0;
+        for (const k in counts) if (counts[k] > bestC) { bestC = counts[k]; bestT = Number(k); }
+        if (bestT !== t && bestC >= 6) world.type[i] = bestT;
       }
     }
   }
-  // hand-placed landmarks
-  world.decor.push({ kind: 'lighthouse', x: 762, y: 742, s: 1, tall: true });
-  world.decor.push({ kind: 'arcade', x: 1378, y: 1000, s: 1, tall: true });
-  world.decor.push({ kind: 'umbrella', x: 1430, y: 1960, s: 1, tall: true, color: 0 });
-  world.decor.push({ kind: 'umbrella', x: 1790, y: 1972, s: 1, tall: true, color: 1 });
-  world.decor.push({ kind: 'sign', x: 1490, y: 1878, s: 1, tall: true });
-  for (let i = 0; i < 7; i++) {
-    const a = (i / 7) * TAU + 0.3;
-    world.decor.push({ kind: 'lantern', x: PLAZA.x + Math.cos(a) * (PLAZA.radius - 18), y: PLAZA.y + Math.sin(a) * (PLAZA.radius - 18), s: 1, tall: true, seed: i });
+
+  // ---- hand-placed landmarks and solid towers ----
+  world.decor.push({ kind: 'lighthouse', x: 840, y: 800, s: 1, tall: true });
+  world.decor.push({ kind: 'arcade', x: 1180, y: 1020, s: 1, tall: true });
+  world.decor.push({ kind: 'umbrella', x: 1410, y: 1935, s: 1, tall: true, color: 0 });
+  world.decor.push({ kind: 'umbrella', x: 1665, y: 2000, s: 1, tall: true, color: 1 });
+  world.decor.push({ kind: 'sign', x: 1480, y: 1862, s: 1, tall: true });
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * TAU + 0.3;
+    world.decor.push({ kind: 'lantern', x: PLAZA.x + Math.cos(a) * (PLAZA.radius - 16), y: PLAZA.y + Math.sin(a) * (PLAZA.radius - 16), s: 1, tall: true, seed: i });
   }
-  // ---- ad clusters ----
-  const tries = 220;
-  const wanted = 11;
-  for (let i = 0; i < tries && world.clusters.length < wanted; i++) {
-    const a = rng() * TAU, rr = Math.sqrt(rng()) * 0.84;
-    const x = CX + Math.cos(a) * RX * rr;
-    const y = CY + Math.sin(a) * RY * rr;
-    const c = Math.floor(x / TILE), r = Math.floor(y / TILE);
-    if (c < 1 || r < 1 || c >= COLS - 1 || r >= ROWS - 1) continue;
-    if (world.type[idx(c, r)] === T_WATER) continue;
-    if (dist(x, y, BENCH.x, BENCH.y) < 330 || dist(x, y, SPAWN.x, SPAWN.y) < 310) continue;
-    if (world.clusters.some((cl) => dist(x, y, cl.x, cl.y) < 250)) continue;
-    world.clusters.push({ x, y, radius: 210 + rng() * 240, strength: 0.6 + rng() * 0.4 });
+  const towerSpots = [[2110, 1440, 1.25], [960, 1350, 1.15], [1450, 690, 1.1], [2010, 640, 1.35]];
+  for (const [tx, ty, sc] of towerSpots) {
+    world.decor.push({ kind: 'cc0', tile: 226, x: tx, y: ty, s: sc, tall: true, seed: rng() });
+    addBlock(tx, ty, 18 * sc);
+  }
+  const stoneSpots = [[1380, 1275, 180], [1830, 1300, 181], [1430, 945, 183], [1810, 1010, 182], [1745, 1225, 180]];
+  for (const [sx, sy, tile] of stoneSpots) world.decor.push({ kind: 'cc0', tile, x: sx, y: sy, s: 0.72, tall: false, flat: true });
+  world.decor.push({ kind: 'campfire', x: 1775, y: 1195, s: 1, tall: true });
+  world.decor.push({ kind: 'campfire', x: 1055, y: 1470, s: 1, tall: true });
+
+  // ---- scatter CC0 scenery props + small hand-drawn ground details ----
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const i = idx(c, r);
+      const type = world.type[i];
+      if (type === T_WATER) continue;
+      const x = (c + 0.5) * TILE + rand(18, -18), y = (r + 0.5) * TILE + rand(18, -18);
+      const roll = rng();
+      if (type === T_GRASS || type === T_MEADOW) {
+        if (roll < 0.26) {
+          const big = roll < 0.12;
+          const tile = pick(big ? [130, 130, 134] : [131, 132, 131, 135, 136, 137, 134]);
+          const sc = big ? rand(1.55, 1.15) : rand(1.05, 0.68);
+          const rad = (tile === 135 || tile === 136 || tile === 137) ? 9 * sc : 13 * sc;
+          if (safeForProp(x, y, rad)) {
+            const solid = big || tile === 135 || tile === 136 || tile === 137;
+            world.decor.push({ kind: 'cc0', tile, x, y, s: sc, tall: true, seed: rng(), solid });
+            if (solid) addBlock(x, y, rad);
+          }
+        } else if (roll < 0.34) {
+          world.decor.push({ kind: pick(['flower', 'tuft', 'mushroom']), x, y, s: rand(1.1, 0.7), color: rng(), seed: rng() });
+        }
+      } else if (type === T_SAND) {
+        if (roll < 0.075) {
+          if (safeForProp(x, y, 12)) {
+            const tile = pick([131, 132, 135, 137]);
+            const sc = rand(0.95, 0.62);
+            world.decor.push({ kind: 'cc0', tile, x, y, s: sc, tall: true, seed: rng() });
+            if (tile === 135 || tile === 137) addBlock(x, y, 7 * sc);
+          }
+        } else if (roll < 0.14) {
+          world.decor.push({ kind: pick(['shell', 'pebble', 'tuft']), x, y, s: rand(1.0, 0.6), color: rng(), seed: rng() });
+        }
+      } else if (type === T_PATH || type === T_PLAZA || type === T_STONE) {
+        if (roll < 0.018) world.decor.push({ kind: 'tuft', x, y, s: rand(0.8, 0.5), color: rng(), seed: rng() });
+      }
+    }
+  }
+
+  // ---- ad corruption clusters across walkable land ----
+  let guard = 0;
+  while (world.clusters.length < 14 && guard++ < 700) {
+    const c = Math.floor(rand(COLS - 3, 3)), r = Math.floor(rand(ROWS - 3, 3));
+    const i = idx(c, r);
+    if (world.type[i] === T_WATER) continue;
+    const p = tileCenter(c, r);
+    if (dist(p.x, p.y, SPAWN.x, SPAWN.y) < 360 || dist(p.x, p.y, BENCH.x, BENCH.y) < 330 || dist(p.x, p.y, PLAZA.x, PLAZA.y) < 300) continue;
+    if (dist(p.x, p.y, SHOPKEEPER.x, SHOPKEEPER.y) < 280 || dist(p.x, p.y, DOCK.x, DOCK.y) < 260) continue;
+    if (world.clusters.some((cl) => dist(p.x, p.y, cl.x, cl.y) < 260)) continue;
+    world.clusters.push({ x: p.x, y: p.y, radius: rand(430, 230), strength: rand(1.0, 0.62) });
   }
   for (const cl of world.clusters) {
     const rad = cl.radius;
@@ -2426,33 +2605,55 @@ function generateWorld() {
         if (d > rad) continue;
         const f = Math.pow(1 - d / rad, 1.25);
         const target = cl.strength * f * (0.82 + hash2(c * 3, r * 7) * 0.3);
-        if (dist(p.x, p.y, BENCH.x, BENCH.y) < 230) continue;
+        if (dist(p.x, p.y, BENCH.x, BENCH.y) < 240) continue;
+        if (dist(p.x, p.y, SPAWN.x, SPAWN.y) < 150 || dist(p.x, p.y, SHOPKEEPER.x, SHOPKEEPER.y) < 140) continue;
         if (target > world.corrupt[i]) world.corrupt[i] = Math.min(1, target);
       }
     }
   }
-  // light static speckle everywhere, but keep special places clean
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       const i = idx(c, r);
       if (world.type[i] === T_WATER) continue;
       const p = tileCenter(c, r);
-      if (dist(p.x, p.y, BENCH.x, BENCH.y) < 215) { world.corrupt[i] = 0; continue; }
+      if (dist(p.x, p.y, BENCH.x, BENCH.y) < 220 || dist(p.x, p.y, SPAWN.x, SPAWN.y) < 120) { world.corrupt[i] = 0; continue; }
       if (hash2(c * 13, r * 17) > 0.86) world.corrupt[i] = Math.max(world.corrupt[i], 0.12 + hash2(c, r) * 0.22);
     }
   }
-  // every visit starts with a welcoming-but-overrun island; run progress is
-  // intentionally not restored from localStorage.
   let sum = 0;
   for (let i = 0; i < world.corrupt.length; i++) if (world.type[i] !== T_WATER) sum += world.corrupt[i];
   const targetSum = world.landCount * 0.48;
   let scale = sum > 0 ? targetSum / sum : 1;
-  scale = clamp(scale, 0.35, 2.2);
+  scale = clamp(scale, 0.35, 20);
   for (let i = 0; i < world.corrupt.length; i++) {
     if (world.type[i] === T_WATER) world.corrupt[i] = 0;
     else {
       world.corrupt[i] = Math.min(1, world.corrupt[i] * scale);
       if (world.corrupt[i] < 0.045) world.corrupt[i] = 0;
+    }
+  }
+
+  // ---- precompute CC0 autotile per cell ----
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const i = idx(c, r);
+      const t = world.type[i];
+      const cc = classOf(t);
+      if (!cc) { world.tileImg[i] = 0; continue; }
+      let pat = '';
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          if (dx === 0 && dy === 0) { pat += '1'; continue; }
+          const nc = c + dx, nr = r + dy;
+          let nt = (nc < 0 || nr < 0 || nc >= COLS || nr >= ROWS) ? t : world.type[idx(nc, nr)];
+          if (nt === T_WATER) nt = t;
+          pat += classOf(nt) === cc ? '1' : '0';
+        }
+      }
+      const table = TD_AUTO[cc];
+      let num = table[pat];
+      if (!num) num = TD_BASE[cc];
+      world.tileImg[i] = num;
     }
   }
   world.clarityDirty = true;
@@ -2481,6 +2682,11 @@ world.canWalk = function (x, y, radius = 14) {
   const test = [[0, 0], [radius, 0], [-radius, 0], [0, radius], [0, -radius]];
   for (const t of test) {
     if (!world.isLand(x + t[0] * 0.8, y + t[1] * 0.8)) return false;
+  }
+  if (world.blockers) {
+    for (const b of world.blockers) {
+      if (Math.hypot(x - b.x, y - b.y) < b.r + radius * 0.55) return false;
+    }
   }
   return true;
 };
@@ -2524,6 +2730,7 @@ world.cleanse = function (x, y, radius, amount, source = 'player', power = 1) {
             world.decor.push({ kind: pick(['flower', 'tuft', 'mushroom']), x: p.x + rand(24, -24), y: p.y + rand(24, -24), s: rand(1.2, 0.7), seed: Math.random(), color: Math.random(), fresh: true });
           }
           if (chance(0.22)) burst(p.x, p.y, pick([PAL.pink, PAL.mint, PAL.sun, PAL.lav]), 5, { speed: 60, life: 0.8, size: 3 });
+          if (chance(0.16)) spawnFx('twirl', p.x, p.y, { size: 54, life: 0.36, grow: 0.9, alpha: 0.55, spin: 1.2 });
         }
       }
     }
@@ -2597,6 +2804,7 @@ const floaters = [];
 const rings = [];
 const beams = [];
 const pickups = [];
+const visualFx = [];
 const popups = [];       // clickable [X] overlays
 const adQueue = [];
 let pendingTimeouts = [];
@@ -2771,6 +2979,26 @@ function ringFx(x, y, r0, r1, color = PAL.mint, life = 0.5, width = 4, opts = {}
 function beamFx(x, y, angle, length, width, color, life = 0.16, opts = {}) {
   beams.push({ x, y, angle, length, width, color, life, maxLife: life, kind: opts.kind || 'beam' });
 }
+function spawnFx(kind, x, y, opts = {}) {
+  if ((!settings.particles && !opts.force) || visualFx.length >= 140) return;
+  let tex;
+  if (kind === 'slash') tex = pick(['slash_01', 'slash_02', 'slash_03', 'slash_04']);
+  else if (kind === 'magic') tex = pick(['magic_01', 'magic_02', 'magic_03', 'magic_04', 'magic_05']);
+  else if (kind === 'smoke') tex = pick(['smoke_01', 'smoke_02', 'smoke_03', 'smoke_04', 'smoke_05']);
+  else if (kind === 'spark') tex = pick(['spark_01', 'spark_02', 'spark_03', 'spark_04']);
+  else if (kind === 'star') tex = pick(['star_01', 'star_02', 'star_03']);
+  else if (kind === 'twirl') tex = pick(['twirl_01', 'twirl_02']);
+  else if (kind === 'fire') tex = pick(['flame_01', 'flame_02', 'fire_01']);
+  else tex = kind;
+  const life = opts.life ?? 0.32;
+  visualFx.push({
+    tex, x, y, rot: opts.rot ?? rand(TAU), spin: opts.spin ?? rand(2.4, -2.4),
+    size: opts.size ?? 46, grow: opts.grow ?? 0.9, life, maxLife: life,
+    alpha: opts.alpha ?? 0.85, additive: opts.additive ?? ['slash', 'magic', 'spark', 'star', 'twirl'].includes(kind),
+    vx: opts.vx ?? 0, vy: opts.vy ?? 0, gravity: opts.gravity ?? 0,
+    scaleStart: opts.scaleStart ?? 0.55
+  });
+}
 function screenShake(amount, duration = 0.25) {
   if (!settings.shake) return;
   cam.shake = Math.max(cam.shake, amount);
@@ -2784,6 +3012,7 @@ function cleanupEffects() {
   for (let i = rings.length - 1; i >= 0; i--) if (rings[i].life <= 0) rings.splice(i, 1);
   for (let i = beams.length - 1; i >= 0; i--) if (beams[i].life <= 0) beams.splice(i, 1);
   for (let i = pickups.length - 1; i >= 0; i--) if (pickups[i].life <= 0) pickups.splice(i, 1);
+  for (let i = visualFx.length - 1; i >= 0; i--) if (visualFx[i].life <= 0) visualFx.splice(i, 1);
   for (let i = projectiles.length - 1; i >= 0; i--) if (projectiles[i].life <= 0 || projectiles[i].dead) projectiles.splice(i, 1);
 }
 
@@ -4022,14 +4251,14 @@ function buildHelpPanel() {
       </div>
       <div class="help-block">
         <h4>This build</h4>
-        <p>AdBlock Island <b>v${VERSION}</b> is a <b>cozy wave RPG</b> beta — one HTML file, no build step, no accounts. Notes live in this browser only. The optional global scoreboard only sends your name, class and best wave to the game's Supabase project when you open the board or turn posting on in Settings.</p>
+        <p>AdBlock Island <b>v${VERSION}</b> is a <b>cozy wave RPG</b> beta — one HTML page plus a small CC0 assets folder, no build step, no accounts. Notes live in this browser only. The optional global scoreboard only sends your name, class and best wave to the game's Supabase project when you open the board or turn posting on in Settings.</p>
       </div>
     </div>
     <div class="help-credit">
       An original solo project by <b>inodepi</b><br>
       <a href="https://github.com/inodepi/adblock-island" target="_blank" rel="noopener">source, backstory &amp; patch notes</a><br>
       Hand-written HTML, canvas and Web Audio<br>
-      No third-party assets · a work of parody
+      Original characters &amp; code · CC0 scenery/FX/audio in CREDITS.md · a work of parody
     </div>
   `;
   panelFoot([{ label: 'Okay, back to it', action: 'close', kind: 'primary' }]);
@@ -4638,9 +4867,10 @@ function updateMira(dt) {
   const bossBusy = activeBosses().length > 0;
   if (near && !MIRA.wasNear) {
     MIRA.waveT = 0.9;
-    if (MIRA.greetCd <= 0) {
+    if (MIRA.greetCd <= 0 || !MIRA.greetedOnce) {
       miraSay(pick(christmasEventOn() ? MIRA_XMAS_GREET : ['Hi love!', 'Oh, hello! Come see the counter.', 'Mira, at your service.', 'You look like you could use a little joy.']), 3.4);
       MIRA.greetCd = 7;
+      MIRA.greetedOnce = true;
     }
   }
   if (!near && MIRA.wasNear && MIRA.byeCd <= 0) {
@@ -4923,6 +5153,11 @@ function doAttack() {
   player.atkDir = assistAim(currentAim(), reach, cone);
   player.facing = player.atkDir;
   player.moving = true;
+  const slashKind = (cls === 'reader' || cls === 'engineer' || cls === 'hacker' || cls === 'archivist' || cls === 'checker' || cls === 'medic' || cls === 'streamer') ? 'spark' : 'slash';
+  spawnFx(slashKind, player.x + Math.cos(player.atkDir) * 34, player.y + Math.sin(player.atkDir) * 34, {
+    rot: cls === 'reader' || cls === 'engineer' || cls === 'hacker' || cls === 'archivist' ? player.atkDir : player.atkDir - 0.6,
+    size: cls === 'blocker' ? 78 : 42, life: 0.22, grow: 0.55, spin: 0, alpha: 0.78
+  });
   if (cls === 'blocker') {
     const hits = monstersInArc(player.x, player.y, player.atkDir, 84, 1.02);
     for (const m of hits) damageMonster(m, playerDamage(21), { player: true, knock: 115 });
@@ -5052,6 +5287,7 @@ function doDash() {
   player.invuln = Math.max(player.invuln, 0.24);
   player.dashHit = new Set();
   audio.sfx('dash');
+  spawnFx('smoke', player.x, player.y, { size: 72, life: 0.34, grow: 1.2, alpha: 0.45, spin: 0.4 });
   burst(player.x, player.y, '#dff6ff', 9, { speed: 70, life: 0.45, size: 3.5, gravity: 0 });
   buzz(10);
 }
@@ -5075,6 +5311,9 @@ function useSkill(which) {
     skillTwo();
   }
   player.hypeEmpowered = false;
+  const sc = CLASSES[player.cls];
+  spawnFx('magic', player.x, player.y - 6, { size: 118, life: 0.46, grow: 1.15, alpha: 0.55, spin: 0.8 });
+  if (player.cls === 'medic' || player.cls === 'archivist' || player.cls === 'checker') spawnFx('star', player.x, player.y - 16, { size: 55, life: 0.5, grow: 0.8, alpha: 0.7, spin: 1.4 });
   updateActionCooldowns(true);
 }
 function skillOne() {
@@ -5500,6 +5739,7 @@ function damageMonster(m, amount, opts = {}) {
     m.knockY = (m.knockY || 0) + Math.sin(a) * opts.knock;
   }
   const crit = m.marked > 0 || (m.type === 'behemoth' && m.phase === 'skip');
+  if (crit || chance(0.45)) spawnFx(crit ? 'star' : 'spark', m.x + rand(12, -12), m.y - m.r * 0.35, { size: crit ? 46 : 30, life: crit ? 0.32 : 0.22, grow: 0.8, alpha: 0.8 });
   floatingText(m.x + rand(10, -10), m.y - m.r - 10, String(Math.round(dmg)), crit ? '#ffe14d' : '#fffdf4', crit ? 16 : 13, crit ? 1 : 0.8, { weight: 700 });
   if (settings.particles) burst(m.x, m.y, crit ? '#ffe14d' : (m.color || PAL.pink), crit ? 8 : 4, { speed: 90, life: 0.5, size: 2.6 });
   audio.sfx(crit ? 'crit' : 'hit');
@@ -5636,6 +5876,7 @@ function killMonster(m) {
     if (xp > 0) gainXp(xp);
     save.stats.kills = (save.stats.kills || 0) + 1;
     burst(m.x, m.y, [m.color, '#fff', PAL.sun], 18, { speed: 150, life: 0.9, size: 4 });
+    spawnFx('smoke', m.x, m.y - m.r * 0.2, { size: Math.max(56, m.r * 3.2), life: 0.44, grow: 1.1, alpha: 0.7, spin: rand(0.8, -0.8) });
     ringFx(m.x, m.y, m.r, m.r + 50, m.color, 0.4, 4);
     floatingText(m.x, m.y - m.r - 24, pick(['BONK', 'CLEAN', 'BINNED', 'POP!', 'SKIP']), m.dark || PAL.ink, 12, 1);
     audio.sfx('pop');
@@ -7594,13 +7835,19 @@ function drawTiles() {
         }
         continue;
       }
-      let fill = grass, ci = world.variant[i] % 4;
-      if (type === T_MEADOW) fill = meadow;
-      else if (type === T_SAND) fill = sand;
-      else if (type === T_PATH) fill = path;
-      else if (type === T_PLAZA) fill = plaza;
-      g.fillStyle = fill[ci];
-      g.fillRect(x, y, TILE + 1, TILE + 1);
+      const tileNum = world.tileImg ? world.tileImg[i] : 0;
+      const tileIm = tileNum ? cc0TileImage(tileNum) : null;
+      if (tileIm) {
+        g.drawImage(tileIm, x, y, TILE + 0.6, TILE + 0.6);
+      } else {
+        let fill = grass, ci = world.variant[i] % 4;
+        if (type === T_MEADOW) fill = meadow;
+        else if (type === T_SAND) fill = sand;
+        else if (type === T_PATH) fill = path;
+        else if (type === T_PLAZA || type === T_STONE) fill = plaza;
+        g.fillStyle = fill[ci];
+        g.fillRect(x, y, TILE + 1, TILE + 1);
+      }
       if (xmas) {
         const sh = hash2(c * 7 + 1, r * 5 + 2);
         if (sh > 0.3) {
@@ -7611,35 +7858,6 @@ function drawTiles() {
           g.fillStyle = 'rgba(255,255,255,0.48)';
           g.beginPath(); g.ellipse(x + TILE * 0.5, y + TILE * 0.24, TILE * 0.32, TILE * 0.1, 0, 0, TAU); g.fill();
         }
-      }
-      // tiny texture
-      if (type === T_GRASS || type === T_MEADOW) {
-        g.strokeStyle = 'rgba(84,150,96,0.30)';
-        g.lineWidth = 1.4;
-        for (let k = 0; k < 3; k++) {
-          const hx = hash2(c * 31 + k, r * 17 + 2), hy = hash2(c * 13, r * 29 + k);
-          const bx = x + 8 + hx * 48, by = y + 18 + hy * 38;
-          g.beginPath(); g.moveTo(bx, by + 5); g.lineTo(bx + (hx - 0.5) * 5, by); g.stroke();
-        }
-        if (hash2(c * 5, r * 7) > 0.93) {
-          g.fillStyle = ['#fff6d9', '#ffd6e2', '#e6dcff'][Math.floor(hash2(c, r) * 3)];
-          g.beginPath(); g.arc(x + 18 + hash2(c, r) * 28, y + 20 + hash2(r, c) * 24, 2.4, 0, TAU); g.fill();
-        }
-      } else if (type === T_SAND) {
-        g.fillStyle = 'rgba(196,150,92,0.22)';
-        for (let k = 0; k < 3; k++) {
-          const hx = hash2(c * 7 + k, r * 3), hy = hash2(c * 11, r * 19 + k);
-          g.fillRect(x + 6 + hx * 50, y + 8 + hy * 48, 1.5, 1.5);
-        }
-      } else if (type === T_PATH) {
-        g.strokeStyle = 'rgba(150,112,66,0.16)';
-        g.lineWidth = 1;
-        g.strokeRect(x + 7, y + 7, TILE - 14, TILE - 14);
-      } else if (type === T_PLAZA) {
-        g.strokeStyle = 'rgba(150,112,66,0.18)';
-        g.lineWidth = 1.4;
-        g.beginPath(); g.moveTo(x + TILE / 2, y + 5); g.lineTo(x + TILE / 2, y + TILE - 5); g.stroke();
-        if ((c + r) % 2 === 0) { g.fillStyle = 'rgba(255,255,255,0.13)'; g.fillRect(x + 2, y + 2, TILE - 4, TILE - 4); }
       }
       // shore foam on edges touching water
       if (type === T_SAND) {
@@ -7742,7 +7960,7 @@ function drawGroundDetails() {
     g.globalAlpha = 1;
     g.restore();
     // picnic blanket
-    const bx = 1770, by = 946;
+    const bx = 1375, by = 1165;
     g.save();
     g.translate(bx, by);
     g.rotate(-0.12);
@@ -7775,8 +7993,14 @@ function drawGroundDecor() {
   const t = game.worldTime;
   for (const d of world.decor) {
     if (!d || d.tall) continue;
-    if (!inView(d.x, d.y, 60)) continue;
+    if (!inView(d.x, d.y, 90)) continue;
     const s = d.s || 1;
+    if (d.kind === 'cc0') {
+      const im = cc0TileImage(d.tile);
+      const sz = 64 * s;
+      if (cc0Ready(im)) g.drawImage(im, d.x - sz / 2, d.y - sz / 2, sz, sz);
+      continue;
+    }
     g.save();
     g.translate(d.x, d.y);
     const sway = Math.sin(t * 1.2 + d.seed * 12) * 0.06;
@@ -7820,6 +8044,39 @@ function drawTallDecor(d) {
   const sway = Math.sin(t * 0.8 + (d.seed || 0) * 9) * 0.03;
   g.save();
   g.translate(d.x, d.y);
+  if (d.kind === 'cc0') {
+    const im = cc0TileImage(d.tile);
+    const sz = 64 * s;
+    g.fillStyle = 'rgba(40,60,40,0.22)';
+    g.beginPath(); g.ellipse(0, sz * 0.22, sz * 0.32, sz * 0.12, 0, 0, TAU); g.fill();
+    if (cc0Ready(im)) g.drawImage(im, -sz / 2, -sz / 2 - sz * 0.04, sz, sz);
+    else { g.fillStyle = (d.tile === 135 || d.tile === 136 || d.tile === 137) ? '#aab6c2' : '#56b57a'; g.beginPath(); g.ellipse(0, 0, sz * 0.32, sz * 0.34, 0, 0, TAU); g.fill(); }
+    g.restore();
+    return;
+  }
+  if (d.kind === 'campfire') {
+    g.fillStyle = 'rgba(40,60,40,0.22)';
+    g.beginPath(); g.ellipse(0, 10, 30 * s, 12 * s, 0, 0, TAU); g.fill();
+    // stone ring + logs
+    const stones = [[-18, 8], [-10, 13], [0, 15], [10, 13], [18, 8], [12, 2], [-12, 2]];
+    for (const [sx, sy] of stones) {
+      g.fillStyle = '#9aa8b4'; g.strokeStyle = '#3c3453'; g.lineWidth = 1.8;
+      g.beginPath(); g.ellipse(sx * s, sy * s, 6 * s, 4.4 * s, 0, 0, TAU); g.fill(); g.stroke();
+    }
+    g.strokeStyle = '#7a5230'; g.lineWidth = 5 * s; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-12 * s, 8 * s); g.lineTo(10 * s, -2 * s); g.stroke();
+    g.beginPath(); g.moveTo(12 * s, 8 * s); g.lineTo(-10 * s, -2 * s); g.stroke();
+    const fl = cc0Img('fx/' + ((Math.floor(t * 9) % 2) ? 'flame_01.png' : 'flame_02.png'));
+    if (cc0Ready(fl)) {
+      const fs = (46 + Math.sin(t * 12) * 4) * s;
+      g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.92;
+      g.drawImage(fl, -fs / 2, -fs * 0.72, fs, fs); g.restore();
+    } else {
+      g.fillStyle = '#ffb347'; g.beginPath(); g.ellipse(0, -10 * s, 8 * s, 15 * s, 0, 0, TAU); g.fill();
+    }
+    g.restore();
+    return;
+  }
   if (d.kind === 'tree') {
     g.scale(s, s);
     g.fillStyle = 'rgba(60,80,55,0.18)';
@@ -9722,6 +9979,25 @@ function drawHazards() {
     g.restore();
   }
 }
+function drawVisualFx() {
+  const g = ctx;
+  for (const f of visualFx) {
+    const im = cc0Img('fx/' + f.tex + '.png');
+    if (!cc0Ready(im)) continue;
+    const k = clamp(f.life / f.maxLife, 0, 1);
+    const grow = 1 - k;
+    const sc = f.scaleStart + f.grow * grow;
+    const sz = f.size * sc;
+    g.save();
+    g.globalAlpha = clamp(k * 1.25, 0, 1) * f.alpha;
+    if (f.additive) g.globalCompositeOperation = 'lighter';
+    g.translate(f.x, f.y);
+    g.rotate(f.rot);
+    g.drawImage(im, -sz / 2, -sz / 2, sz, sz);
+    g.restore();
+  }
+}
+
 function drawProjectiles() {
   const g = ctx;
   for (const p of projectiles) {
@@ -10427,7 +10703,7 @@ function buildMiniBase(W, H, sx, sy) {
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d');
-  const base = ['#6fc9dc', '#f2ddb3', '#a4d69a', '#bce5a5', '#eddaad', '#f8ead2'];
+  const base = ['#6fc9dc', '#ecdcb8', '#55cc82', '#7edb98', '#bb8044', '#8aa3a5', '#8aa3a5'];
   g.fillStyle = '#6fc9dc';
   g.fillRect(0, 0, W, H);
   for (let r = 0; r < ROWS; r++) {
@@ -10699,6 +10975,7 @@ function render() {
   drawRings();
   drawHazards();
   drawBeams();
+  drawVisualFx();
   drawProjectiles();
   drawTurrets();
   drawParticles();

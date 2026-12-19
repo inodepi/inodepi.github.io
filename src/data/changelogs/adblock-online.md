@@ -41,6 +41,34 @@ The optional Supabase scoreboard is a friendly board, not anti-cheat: best waves
 
 Until then, the honest description is: a single-player and local same-keyboard co-op cozy wave RPG, in beta.
 
+## v0.11.2 — Summer village, scenery & sound (2026-12-20)
+
+A scenery, map and audio pass. The hand-drawn characters, title layout, lore and gameplay stay, while the island is rebuilt with CC0 scenery, particle FX and recorded audio. The game now ships an `assets/` folder next to `index.html`, so it is no longer a single self-contained file.
+
+### New summer-village island map
+
+- **Fully redesigned island:** irregular coastline with a western cove, an eastern dock peninsula, a central village plaza around `(1600, 1120)`, a pond in the east forest, a lookout terrace in the north, and a new path network from the south beach spawn through the village to the bench, dock/Mira and lookout.
+- **New landmark coordinates:** spawn moves to the south beach, Mira's stall to the south-east shore path, the dock to the peninsula, the kindness bench to the plaza edge, and the lookout/tower north of the village. Everything that read the old coordinates (paths, seagull/NPC route, boss spawn, minimap, corruption clusters, decor) follows the new map.
+- **Smooth terrain cleanup pass:** isolated single-tile terrain cells are smoothed so path/plaza/grass edges read cleanly.
+- **Solid scenery collisions:** big trees, rocks and stone towers are real obstacles; world walkability, ad spawning and the minimap account for them, and all key landmarks/paths are validated as reachable from spawn.
+- **Kenney Tower Defense (top-down) terrain:** 64×64 CC0 ground tiles with a per-cell autotile pass for grass/meadow, sand, dirt path, plaza/stone and lookout tiles. Ocean, shoreline foam and snow/Christmas overlays stay Canvas-drawn.
+- **CC0 props:** 100+ trees, bushes, rocks, towers, stone platforms and campfires (animated flame sprites) scatter across the new island; the hand-drawn lighthouse, arcade, umbrellas, sign, lanterns, dock, stall, bench and kindness wall remain as landmarks in their new spots.
+
+### Scenery FX & audio (CC0)
+
+- **Visual FX sprites:** Kenney Particle Pack textures (slash, magic, smoke, sparks, stars, twirls, flames) drive new world-space FX for attacks, skills, dashes, crits, kills, cleanses and campfires, layered with the existing Canvas beams/rings/telegraphs. FX respect the particles/reduced-motion settings.
+- **Recorded music + ambience:** *Feel Good Island Loop* (CC0) replaces the synthesized chord bed on a loop; *Beach Ocean Waves* (CC0) adds a looped surf ambience; the Web Audio synth stays as fallback and for the Christmas bell layer.
+- **Recorded SFX:** Kenney Interface Sounds, Kenney RPG Audio and 80 CC0 RPG SFX supply clicks/select/confirm/error, blade swings, spell/beam/heal/cleanse sounds, coins, slimes, monster hurt/roar/death, footsteps/cloth/book sounds. Unmapped cues keep their synthesized fallbacks. Existing music/SFX sliders and mute control the recorded audio too.
+- **Licensing:** all bundled third-party files are CC0 1.0 (no attribution required, credited in `CREDITS.md`); only runtime PNG/OGG files ship, no source/vector files. Runtime assets total about 3.7 MB.
+- **Download/attribution note:** these are public-domain CC0 packs from Kenney.nl and OpenGameArt.org, chosen instead of paid/sign-in asset sites. The earlier "no third-party assets / single file" promise is replaced by "original code/characters + CC0 scenery/FX/audio in assets/".
+
+### Tests & docs
+
+- New `tests/assets.mjs`: validates v0.11.2, key asset URLs return 200, CC0 tile images load, the new map has walkable/reachable landmark tiles, solid props block movement, corruption stays on land, FX fire, recorded music/ambience elements exist and SFX sample pools play.
+- `tests/run.sh` now runs 9 suites; README, CREDITS, tests README and project page document the new map, assets folder and CC0 licences.
+
+---
+
 ## v0.11.1 — Controllers & Christmas (2026-12-20)
 
 A small seasonal release: gamepad support for the main hero and local co-op, plus a cozy Christmas event with snow, lights, festive ads and two unlockable event looks. Still one static `index.html`, no assets and no backend changes.

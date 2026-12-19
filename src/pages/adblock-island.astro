@@ -16,7 +16,7 @@ const classes = [
 ];
 
 const inside = [
-  'Nine redesigned classes with distinct kits — shields, beams, turrets, sabotage and support.',
+  'Hand-drawn characters and nine redesigned classes on a new summer-village island map built with CC0 terrain tiles, trees, rocks, towers and campfires.',
   'Pure wave ladder: Wave 1, Wave 2… every wave is strictly harder, with a victory banner after every clear.',
   'Island Finds: 10 collectible finds with rarity, drop-only cosmetics and a collection book.',
   'Mira, the wandering dock NPC, runs the cozy cosmetics counter on the south shore.',
@@ -94,9 +94,11 @@ const allNotes = parseChangelog('adblock-online.md');
     </p>
     <p>
       Pick one of nine redesigned classes and climb a pure wave ladder — every wave is harder
-      than the last. Collect island finds, visit Mira's cosmetics counter on the south-shore
-      dock, and optionally post your best cleared wave to the global scoreboard. Local
-      same-keyboard co-op stays built in; online multiplayer is parked for now.
+      than the last. Explore a rebuilt summer-village island with CC0 terrain and props,
+      particle FX, recorded island music and ambience. Collect island finds, visit Mira's
+      cosmetics counter on the south-shore dock, and optionally post your best cleared wave
+      to the global scoreboard. Local same-keyboard co-op stays built in; online multiplayer
+      is parked for now.
     </p>
   </section>
 
@@ -156,9 +158,10 @@ const allNotes = parseChangelog('adblock-online.md');
   <section class="proj-section">
     <h2>How it's built</h2>
     <p>
-      One self-contained HTML file — vanilla JavaScript on canvas, Web Audio synthesis and
-      localStorage saves, with no build step. The only optional network feature is the global
-      scoreboard on Supabase; the rest of the game plays offline.
+      One HTML page plus a small CC0 assets folder — vanilla JavaScript on canvas, Web Audio
+      synthesis with recorded audio fallback and localStorage saves, with no build step.
+      CC0 credits live in <a href="/adblock-island/game/CREDITS.md" target="_blank" rel="noopener noreferrer">CREDITS.md</a>.
+      The only optional network feature is the global scoreboard on Supabase; the rest plays offline.
     </p>
   </section>
 </ProjectShell>
