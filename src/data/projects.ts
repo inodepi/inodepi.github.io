@@ -176,8 +176,8 @@ export const sideProjects: SideProject[] = [
     id: 'adblock-island',
     title: 'AdBlock Island',
     summary:
-      'Pick one of nine classes, sweep the static and survive the Algorithm — room-code co-op on a token-guarded Vercel room desk.',
-    stack: ['Browser game', 'Co-op'],
+      'A cozy wave RPG in one HTML file: nine redesigned classes, a pure wave ladder, victory banners, island finds and Mira’s dock shop.',
+    stack: ['Browser game', 'Cozy wave RPG'],
     demoUrl: '/adblock-island/game/',
     repoUrl: 'https://github.com/inodepi/adblock-island',
     buildUrl: '/adblock-island/',

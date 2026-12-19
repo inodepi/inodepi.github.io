@@ -4,23 +4,23 @@ import { siteConfig } from '../data/projects';
 import { parseChangelog } from '../lib/changelog';
 
 const classes = [
-  { name: 'AdBlocker', role: 'shield & slam' },
-  { name: 'Fact-Checker', role: 'heal & mark' },
-  { name: 'Reader-Mode', role: 'ranged beams' },
-  { name: 'Engineer', role: 'turrets & overclock' },
-  { name: 'Medic', role: 'heal & support' },
-  { name: 'Hacker', role: 'debuff & exploit' },
-  { name: 'Streamer', role: 'AoE hype' },
-  { name: 'Archivist', role: 'support & mark' },
-  { name: 'Moderator', role: 'crowd control' },
+  { name: 'Firewall', role: 'shield & bubble tank' },
+  { name: 'Verifier', role: 'marked-target finisher' },
+  { name: 'Plaintext', role: 'line-beam sniper' },
+  { name: 'Tinkerer', role: 'turrets & overclock' },
+  { name: 'Patcher', role: 'healer & triage aura' },
+  { name: 'Glitch Gremlin', role: 'sabotage chains' },
+  { name: 'Showrunner', role: 'hype AoE' },
+  { name: 'Lorekeeper', role: 'marks & shields' },
+  { name: 'Arbiter', role: 'crowd control' },
 ];
 
 const inside = [
-  'Nine classes with distinct kits — shields, beams, turrets and support.',
-  'Room-code co-op with server-moderated chat and shared bench-wall notes.',
-  'The kindness wall: pin notes for whoever washes ashore next.',
-  'Waves, upgrades and The Algorithm holding the last beach.',
-  'Mania mode, medals and confetti — it gets competitive.',
+  'Nine redesigned classes with distinct kits — shields, beams, turrets, sabotage and support.',
+  'Pure wave ladder: Wave 1, Wave 2… every wave is strictly harder, with a victory banner after every clear.',
+  'Island Finds: 10 collectible finds with rarity, drop-only cosmetics and a collection book.',
+  'Mira, the wandering dock NPC, runs the cozy cosmetics counter on the south shore.',
+  'Optional global scoreboard on Supabase (off by default), local same-keyboard co-op and the kindness wall.',
 ];
 
 const jsonLd = {
@@ -28,7 +28,7 @@ const jsonLd = {
   '@type': 'VideoGame',
   name: 'AdBlock Island',
   description:
-    'A wholesome micro-MMO in a single file: pick a class, sweep the static and survive the Algorithm. Room-code co-op, kindness wall and medals.',
+    'A cozy wave RPG in a single file: pick one of nine classes, sweep the static, clear wave after wave and collect island finds.',
   url: 'https://inodepi.github.io/adblock-island/',
   playMode: 'SinglePlayer',
   applicationCategory: 'Game',
@@ -36,22 +36,21 @@ const jsonLd = {
   genre: ['Casual', 'Browser game'],
   gamePlatform: 'Web browser',
 };
-const onlineNotes = parseChangelog('adblock-online.md');
-const offlineNotes = parseChangelog('adblock-offline.md');
+const allNotes = parseChangelog('adblock-online.md');
 
 ---
 
 <ProjectShell
   title="AdBlock Island — inodepi"
-  description="A wholesome micro-MMO in a single file: pick a class, sweep the static and survive the Algorithm. Room-code co-op, kindness wall and medals."
+  description="A cozy wave RPG in a single file: pick one of nine classes, sweep the static, clear wave after wave and collect island finds."
   kicker="side project · game"
   name="AdBlock Island"
-  tagline="A wholesome micro-MMO about cleansing an ad-infested island."
-  badges={['Playable', 'Single file', 'Co-op']}
+  tagline="A cozy wave RPG about cleansing an ad-infested island, one wave at a time."
+  badges={['Playable', 'Single file', 'Local co-op']}
   canvasName="adblock-island"
-  canvasTag="beta v0.10.0"
-  canvasNote="Nine classes. One island. Zero ads."
-  stack={['Vanilla JS', 'Canvas', 'localStorage']}
+  canvasTag="beta v0.11.0"
+  canvasNote="Nine classes. One wave ladder. Zero ads."
+  stack={['Vanilla JS', 'Canvas', 'Web Audio', 'localStorage']}
   links={[
     { label: 'Play the beta', href: '/adblock-island/game/' },
     { label: 'Full history', href: 'https://github.com/inodepi/adblock-island/blob/main/CHANGELOG.md', external: true },
@@ -90,13 +89,14 @@ const offlineNotes = parseChangelog('adblock-offline.md');
   <section class="proj-section">
     <h2>Overview</h2>
     <p>
-      The ads took the beach. Mania took the schedule. Grab a broom, bonk some sponsored
-      content, and leave a kind note for whoever washes ashore next.
+      The ads took the beach. Grab a broom, bonk some sponsored content, and leave a kind
+      note for whoever washes ashore next.
     </p>
     <p>
-      Pick one of nine classes, sweep the static and survive the Algorithm — room-code co-op
-      runs on a token-guarded room desk with server-moderated chat, shared bench-wall notes,
-      spectators and host handover.
+      Pick one of nine redesigned classes and climb a pure wave ladder — every wave is harder
+      than the last. Collect island finds, visit Mira's cosmetics counter on the south-shore
+      dock, and optionally post your best cleared wave to the global scoreboard. Local
+      same-keyboard co-op stays built in; online multiplayer is parked for now.
     </p>
   </section>
 
@@ -123,31 +123,13 @@ const offlineNotes = parseChangelog('adblock-offline.md');
   <section class="proj-section" id="patch-notes">
     <h2>Patch notes</h2>
     <p>
-      Two builds, two histories — every release, newest first. Expand a version to read it.
+      Every release, newest first. Expand a version to read it.
     </p>
 
     <div class="patch-track">
-      <h3 class="patch-track-title">Online beta · Vercel <span>{onlineNotes.length} releases</span></h3>
+      <h3 class="patch-track-title">Release history <span>{allNotes.length} releases</span></h3>
       <div class="patch-list">
-        {onlineNotes.map((note, index) => (
-          <details class="patch-entry" open={index === 0}>
-            <summary>
-              <span class="patch-summary">
-                <span class="patch-version">{note.version}{note.title ? ` — ${note.title}` : ''}</span>
-                <span class="patch-date">{note.date}</span>
-              </span>
-              <span class="patch-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="patch-body" set:html={note.html} />
-          </details>
-        ))}
-      </div>
-    </div>
-
-    <div class="patch-track">
-      <h3 class="patch-track-title">Offline beta · GitHub Pages <span>{offlineNotes.length} releases</span></h3>
-      <div class="patch-list">
-        {offlineNotes.map((note, index) => (
+        {allNotes.map((note, index) => (
           <details class="patch-entry" open={index === 0}>
             <summary>
               <span class="patch-summary">
@@ -163,7 +145,7 @@ const offlineNotes = parseChangelog('adblock-offline.md');
     </div>
 
     <p class="patch-note">
-      The full text of both histories also lives in the <a
+      The full text of the history also lives in the <a
         href="https://github.com/inodepi/adblock-island/blob/main/CHANGELOG.md"
         target="_blank"
         rel="noopener noreferrer">repository</a
@@ -174,9 +156,9 @@ const offlineNotes = parseChangelog('adblock-offline.md');
   <section class="proj-section">
     <h2>How it's built</h2>
     <p>
-      One self-contained HTML file — vanilla JavaScript on canvas, no build and no backend for
-      solo play. Co-op rooms run on a token-guarded room desk, so the cozy parts stay cozy even
-      when strangers show up.
+      One self-contained HTML file — vanilla JavaScript on canvas, Web Audio synthesis and
+      localStorage saves, with no build step. The only optional network feature is the global
+      scoreboard on Supabase; the rest of the game plays offline.
     </p>
   </section>
 </ProjectShell>
