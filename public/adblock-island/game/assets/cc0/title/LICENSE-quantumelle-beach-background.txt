@@ -1,0 +1,6 @@
+Beach background ("Menu_4.png", converted to beach_menu.jpg)
+Author: quantumelle
+Source: https://opengameart.org/content/beach-background
+License: CC0 1.0 Universal (public domain dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+Cropped/resized: no cropping; converted from PNG to JPEG for runtime use.

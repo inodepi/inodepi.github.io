@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#bde8f2">
-<meta name="description" content="AdBlock Island — a cozy wave RPG in beta (v0.11.2). Nine classes, one pure wave ladder, island finds and a south-shore dock. Clear the static and leave a kind note on the beach.">
+<meta name="description" content="AdBlock Island — a cozy wave RPG in beta (v0.11.3). Nine classes, one pure wave ladder, island finds and a south-shore dock. Clear the static and leave a kind note on the beach.">
 <meta name="author" content="inodepi">
 <meta name="application-name" content="AdBlock Island">
 <meta name="apple-mobile-web-app-title" content="AdBlock Island">
@@ -1388,6 +1388,38 @@ body.scanlines::after{
 .seg-control button:last-child{border-right:0}
 .seg-control button.on{background:var(--mint);color:var(--ink)}
 .seg-control button:hover{background:#fff6d8}
+
+/* ======================= painted main-menu scenery ======================= */
+#titleScreen{
+  background:linear-gradient(180deg,#9fdcf0 0%,#f6efd9 55%,#f8dfc0 100%);
+}
+#titleScreen::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(255,250,239,.16) 0%, rgba(255,250,239,.05) 35%, rgba(255,250,239,.26) 100%),
+    url('assets/cc0/title/beach_menu.jpg') center 43% / cover no-repeat;
+}
+.title-scene{
+  height:auto;min-height:clamp(270px, 42vh, 430px);
+  border-bottom:0;
+  background:linear-gradient(180deg, rgba(255,250,239,.55) 0%, rgba(255,250,239,.12) 58%, rgba(255,250,239,0) 100%);
+}
+.title-hero .tagline{background:rgba(255,250,239,.94)}
+.welcome-grid{margin-top:-12px}
+.title-foot{
+  background:rgba(255,250,239,.9);
+  border:2px dashed rgba(60,52,83,.24);
+  border-radius:16px;
+  padding:10px 14px;
+  box-shadow:2px 3px 0 rgba(60,52,83,.14);
+  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);
+}
+@media (max-width: 840px){
+  #titleScreen::after{ background-position:64% 38%; }
+  .title-scene{ min-height:clamp(240px, 32vh, 310px); }
+  .welcome-grid{ margin-top:-26px; }
+}
 </style>
 </head>
 <body>
@@ -1504,7 +1536,7 @@ body.scanlines::after{
       <div class="logo-badges">
         <div class="logo-kicker">a cozy wave RPG</div>
         <div class="beta-pill" id="betaPill" title="This is a beta build. The patch notes list what is still pending.">
-          <span class="beta-dot"></span>beta · <b id="betaVersion">v0.11.2</b>
+          <span class="beta-dot"></span>beta · <b id="betaVersion">v0.11.3</b>
         </div>
         <div class="event-pill" id="eventPill" hidden>❄ winter event</div>
       </div>
@@ -1680,7 +1712,7 @@ const ICONS = {
 };
 const svg = (name) => ICONS[name] || ICONS.spark;
 
-const VERSION = '0.11.2';
+const VERSION = '0.11.3';
 
 /* Wave curve tuning. Waves 1-10 keep their tuned stage recipes; from wave 11
    the pure ladder keeps climbing without a difficulty cap. */
@@ -3210,155 +3242,35 @@ function initTitleScene() {
   };
   const draw = (time) => {
     const t = time || 0;
-    const xmas = christmasEventOn();
-    const sky = g.createLinearGradient(0, 0, 0, H * 0.8);
-    if (xmas) { sky.addColorStop(0, '#9ed7ee'); sky.addColorStop(0.52, '#e8edf6'); sky.addColorStop(1, '#ffd9c9'); }
-    else { sky.addColorStop(0, '#a9e2f1'); sky.addColorStop(0.52, '#ffe6bd'); sky.addColorStop(1, '#ffd0a8'); }
-    g.fillStyle = sky; g.fillRect(0, 0, W, H);
-    // sun with warm halo
-    const sx = W * 0.78, sy = H * 0.34, sr = Math.min(W, H) * 0.12;
-    const halo = g.createRadialGradient(sx, sy, sr * 0.4, sx, sy, sr * 3.4);
-    halo.addColorStop(0, 'rgba(255,243,196,0.85)'); halo.addColorStop(1, 'rgba(255,243,196,0)');
-    g.fillStyle = halo; g.beginPath(); g.arc(sx, sy, sr * 3.4, 0, TAU); g.fill();
-    g.fillStyle = '#fff2be'; g.strokeStyle = '#3c3453'; g.lineWidth = 3;
-    g.beginPath(); g.arc(sx, sy, sr, 0, TAU); g.fill(); g.stroke();
-    // drifting clouds
-    const cloud = (cx, cy, s, a) => {
-      g.save(); g.globalAlpha = a; g.fillStyle = '#fffdf6'; g.strokeStyle = 'rgba(60,52,83,0.35)'; g.lineWidth = 2.5;
-      g.beginPath(); g.ellipse(cx, cy, 48 * s, 17 * s, 0, 0, TAU);
-      g.ellipse(cx - 26 * s, cy + 4 * s, 26 * s, 14 * s, 0, 0, TAU);
-      g.ellipse(cx + 24 * s, cy + 3 * s, 30 * s, 15 * s, 0, 0, TAU);
-      g.fill(); g.stroke(); g.restore();
-    };
-    cloud(((t * 9) % (W + 220)) - 110, H * 0.2, 1.1, 0.9);
-    cloud(((t * 6 + W * 0.6) % (W + 260)) - 130, H * 0.32, 0.8, 0.75);
-    cloud(((t * 11 + W * 0.3) % (W + 300)) - 150, H * 0.12, 0.65, 0.65);
-    // sea horizon
-    const seaY = H * 0.6;
-    const sea = g.createLinearGradient(0, seaY, 0, H);
-    sea.addColorStop(0, '#7fd3e4'); sea.addColorStop(1, '#4aa8c7');
-    g.fillStyle = sea; g.fillRect(0, seaY, W, H - seaY);
-    g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 2;
-    for (let i = 0; i < 4; i++) {
-      const yy = seaY + (i + 1) * (H - seaY) / 5.2;
-      g.beginPath();
-      for (let x = -20; x <= W + 20; x += 16) {
-        const wy = yy + Math.sin(x * 0.018 + t * (0.8 + i * 0.2) + i) * (2 + i * 0.8);
-        if (x === -20) g.moveTo(x, wy); else g.lineTo(x, wy);
-      }
-      g.stroke();
+    const animate = !settings.reduceMotion;
+    g.clearRect(0, 0, W, H);
+    // gentle sun glints drifting across the painted sea and sand
+    for (let i = 0; i < 22; i++) {
+      const seed = i * 73.1 + 4.2;
+      const px = ((Math.sin(seed) * 0.5 + 0.5) * W + (animate ? Math.sin(t * 0.22 + i * 1.7) * 26 : 0)) % W;
+      const py = ((Math.sin(seed * 1.9) * 0.5 + 0.5) * H * 0.82 + (animate ? Math.sin(t * 0.35 + i) * 9 : 0));
+      const tw = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * 1.6 + i * 2.3));
+      g.globalAlpha = animate ? 0.18 + tw * 0.34 : 0.32;
+      g.fillStyle = i % 3 === 0 ? '#fff8d6' : '#ffffff';
+      g.beginPath(); g.arc(px, py, 1.4 + (i % 4) * 0.6, 0, TAU); g.fill();
     }
-    // island mound
-    const ix = W * 0.54, iy = seaY + 8;
-    g.fillStyle = '#f3dd9e'; g.strokeStyle = '#3c3453'; g.lineWidth = 3;
-    g.beginPath(); g.moveTo(ix - W * 0.34, iy + 22);
-    g.quadraticCurveTo(ix - W * 0.18, iy - 58, ix, iy - 72);
-    g.quadraticCurveTo(ix + W * 0.2, iy - 52, ix + W * 0.38, iy + 24);
-    g.closePath(); g.fill(); g.stroke();
-    const grass = g.createLinearGradient(0, iy - 70, 0, iy + 20);
-    grass.addColorStop(0, '#9fe3ad'); grass.addColorStop(1, '#6fc08b');
-    g.fillStyle = grass;
-    g.beginPath(); g.moveTo(ix - W * 0.23, iy + 6);
-    g.quadraticCurveTo(ix - W * 0.1, iy - 46, ix + W * 0.02, iy - 58);
-    g.quadraticCurveTo(ix + W * 0.14, iy - 40, ix + W * 0.25, iy + 8);
-    g.closePath(); g.fill(); g.stroke();
-    // palms
-    const palm = (px, py, s, sway) => {
-      g.save(); g.translate(px, py); g.scale(s, s);
-      g.strokeStyle = '#3c3453'; g.lineWidth = 4.5; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(8 + sway, -34, 2 + sway * 1.4, -66); g.stroke();
-      g.strokeStyle = '#8a6a3c'; g.lineWidth = 2.4;
-      g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(8 + sway, -34, 2 + sway * 1.4, -66); g.stroke();
-      g.fillStyle = '#6fc08b';
-      for (let k = 0; k < 5; k++) {
-        const a = -2.7 + k * 0.62 + sway * 0.02;
-        g.save(); g.translate(2 + sway * 1.4, -66); g.rotate(a);
-        g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(18, -10, 34, 4); g.quadraticCurveTo(15, 4, 0, 8); g.closePath(); g.fill(); g.stroke();
-        g.restore();
-      }
-      g.restore();
-    };
-    palm(ix - W * 0.13, iy - 22, 0.82, Math.sin(t * 1.4) * 4);
-    palm(ix + W * 0.14, iy - 16, 0.72, Math.sin(t * 1.1 + 1) * 4);
-    // tiny bench, kettle and brooms silhouettes on the hill
-    g.save(); g.translate(ix - 6, iy - 58);
-    g.fillStyle = '#c99a65'; g.strokeStyle = '#3c3453'; g.lineWidth = 2.2;
-    rr(g, -18, -9, 36, 8, 3); g.fill(); g.stroke();
-    rr(g, -15, -18, 30, 6, 2); g.fill(); g.stroke();
-    g.fillStyle = '#e8c98a'; rr(g, 16, -8, 11, 9, 3); g.fill(); g.stroke();
-    g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 1.8;
-    g.beginPath(); g.moveTo(21, -12); g.quadraticCurveTo(18 + Math.sin(t * 2) * 2, -20, 22, -26); g.stroke();
-    g.restore();
-    // floating ad cards tumbling toward a little bin
-    const cards = [[W * 0.38, H * 0.46, 0.9], [W * 0.48, H * 0.34, 0.7], [W * 0.62, H * 0.42, 0.8], [W * 0.24, H * 0.5, 0.75]];
-    cards.forEach(([cx, cy, cs], i) => {
-      const fx = cx + Math.sin(t * 0.9 + i * 1.7) * 9;
-      const fy = cy + Math.cos(t * 0.7 + i) * 7;
-      const rot = Math.sin(t * 1.2 + i) * 0.16;
-      g.save(); g.translate(fx, fy); g.rotate(rot); g.scale(cs, cs);
-      g.fillStyle = '#fffdf4'; g.strokeStyle = '#3c3453'; g.lineWidth = 2.4;
-      rr(g, -16, -12, 32, 24, 3); g.fill(); g.stroke();
-      g.fillStyle = '#ff9eb5'; rr(g, -11, -7, 22, 6, 2); g.fill();
-      g.fillStyle = '#8ad7e8'; rr(g, -11, 2, 16, 4, 1.5); g.fill();
-      g.fillStyle = '#3c3453'; g.beginPath(); g.arc(11, -8, 2.4, 0, TAU); g.fill();
-      g.restore();
-    });
-    if (xmas) {
-      // snow cap on the hill
-      g.fillStyle = 'rgba(255,255,255,0.92)'; g.strokeStyle = 'rgba(60,52,83,0.45)'; g.lineWidth = 2.5;
-      g.beginPath();
-      g.moveTo(ix - W * 0.16, iy - 20);
-      g.quadraticCurveTo(ix - W * 0.08, iy - 52, ix, iy - 68);
-      g.quadraticCurveTo(ix + W * 0.09, iy - 48, ix + W * 0.17, iy - 17);
-      g.quadraticCurveTo(ix + W * 0.07, iy - 28, ix, iy - 30);
-      g.quadraticCurveTo(ix - W * 0.08, iy - 26, ix - W * 0.16, iy - 20);
-      g.closePath(); g.fill(); g.stroke();
-      // festive tree on the hill
-      const tx = ix + Math.min(120, W * 0.1), ty = iy - 34;
-      g.save(); g.translate(tx, ty); g.scale(Math.min(1, W / 900 + 0.25), Math.min(1, W / 900 + 0.25));
-      g.fillStyle = '#8a6a3c'; g.strokeStyle = '#3c3453'; g.lineWidth = 2.4;
-      rr(g, -4, -10, 8, 18, 2); g.fill(); g.stroke();
-      [['#3f8f6b', 0, -52, 27], ['#4fa87d', 0, -38, 22], ['#62bd8e', 0, -25, 17]].forEach(([col, ox, oy, w]) => {
-        g.fillStyle = col; g.beginPath(); g.moveTo(ox, oy); g.lineTo(ox + w, oy + 24); g.lineTo(ox - w, oy + 24); g.closePath(); g.fill(); g.stroke();
-      });
-      g.fillStyle = '#ffe39a'; drawStar(g, 0, -55, 5, 9, 4); g.fill(); g.stroke();
-      g.fillStyle = '#d9364b'; g.beginPath(); g.arc(-8, -18, 3.4, 0, TAU); g.fill();
-      g.fillStyle = '#8ad7e8'; g.beginPath(); g.arc(8, -28, 3.4, 0, TAU); g.fill();
-      g.restore();
-      // string lights between the palms
-      const lx1 = ix - W * 0.13 + 2, ly1 = iy - 22 - 66 * 0.82, lx2 = ix + W * 0.14 + 2, ly2 = iy - 16 - 66 * 0.72;
-      g.strokeStyle = '#4e8b5c'; g.lineWidth = 2.2;
-      g.beginPath(); g.moveTo(lx1, ly1); g.quadraticCurveTo((lx1 + lx2) / 2, (ly1 + ly2) / 2 + 34, lx2, ly2); g.stroke();
-      const lightCols = ['#ff6b7f', '#ffe39a', '#9fe7c7', '#8ad7e8'];
-      for (let i = 1; i < 9; i++) {
-        const u = i / 9, v = 1 - u;
-        const px = v * v * lx1 + 2 * v * u * ((lx1 + lx2) / 2) + u * u * lx2;
-        const py = v * v * ly1 + 2 * v * u * ((ly1 + ly2) / 2 + 34) + u * u * ly2;
-        g.globalAlpha = 0.65 + Math.sin(t * 3 + i) * 0.3;
-        g.fillStyle = lightCols[i % 4]; g.beginPath(); g.arc(px, py + 3, 3.2, 0, TAU); g.fill();
-      }
-      g.globalAlpha = 1;
-      // falling snow
+    if (christmasEventOn()) {
+      const flakes = animate ? 58 : 34;
       g.fillStyle = '#ffffff';
-      const flakes = 46;
       for (let i = 0; i < flakes; i++) {
         const seed = i * 91.7;
-        const fx = ((Math.sin(seed) * 0.5 + 0.5) * W + t * (10 + (i % 6) * 4)) % (W + 16) - 8;
-        const fy = ((Math.sin(seed * 1.9) * 0.5 + 0.5) * H + t * (18 + (i % 4) * 11)) % (H + 16) - 8;
-        g.globalAlpha = 0.4 + (i % 3) * 0.18;
-        g.beginPath(); g.arc(fx + Math.sin(t * 1.3 + i) * 5, fy, 1.3 + (i % 3) * 0.7, 0, TAU); g.fill();
+        const fx = ((Math.sin(seed) * 0.5 + 0.5) * W + (animate ? t * (10 + (i % 6) * 4) : 0)) % (W + 16) - 8;
+        const fy = ((Math.sin(seed * 1.9) * 0.5 + 0.5) * H + (animate ? t * (18 + (i % 4) * 11) : 0)) % (H + 16) - 8;
+        g.globalAlpha = 0.42 + (i % 3) * 0.18;
+        g.beginPath(); g.arc(fx + (animate ? Math.sin(t * 1.3 + i) * 5 : 0), fy, 1.3 + (i % 3) * 0.7, 0, TAU); g.fill();
       }
-      g.globalAlpha = 1;
     }
-    // foreground sea sparkle foam
-    g.fillStyle = 'rgba(255,255,255,0.7)';
-    for (let i = 0; i < 16; i++) {
-      const fx = (i * 137 + t * 22) % W, fy = seaY + 16 + ((i * 53) % Math.max(20, H - seaY - 26));
-      g.beginPath(); g.ellipse(fx, fy, 8, 2, 0, 0, TAU); g.fill();
-    }
+    g.globalAlpha = 1;
   };
   fit();
   draw(0);
+  titleSceneResize = () => { fit(); draw(0); };
+  window.addEventListener('resize', titleSceneResize);
   if (settings.reduceMotion) return;
   const loop = (ts) => {
     if (game.state !== 'title') return;
@@ -3367,8 +3279,6 @@ function initTitleScene() {
     draw(ts / 1000);
   };
   titleSceneRAF = requestAnimationFrame(loop);
-  titleSceneResize = () => { fit(); draw(0); };
-  window.addEventListener('resize', titleSceneResize);
 }
 let titleSceneRAF = 0;
 let titleSceneResize = null;

@@ -1,10 +1,10 @@
 # Patch notes
 
-All notable changes to AdBlock Island. The game is a single `index.html`, and the version shown on the title card (bottom right) matches the latest entry here.
+All notable changes to AdBlock Island. The game is `index.html` plus a small `assets/cc0/` folder, and the version shown on the title card (bottom right) matches the latest entry here.
 
 Format: [Semantic Versioning](https://semver.org/). Dates are YYYY-MM-DD. Every release since the first build is listed below, newest first.
 
-> **v0.11.x branch note.** The game is one static `index.html` again. Online room-code co-op and the Vercel/Redis/Blob room service from v0.1.0–v0.10.0 were removed in v0.11.0 and parked for now; their entries stay below as history.
+> **v0.11.x branch note.** The game is one static `index.html` plus runtime CC0 files in `assets/cc0/`. Online room-code co-op and the Vercel/Redis/Blob room service from v0.1.0–v0.10.0 were removed in v0.11.0 and parked for now; their entries stay below as history.
 
 ## Still pending
 
@@ -40,6 +40,21 @@ All online co-op code, the room desk and the Vercel deployment were removed in v
 The optional Supabase scoreboard is a friendly board, not anti-cheat: best waves are reported by the browser and can be forged; server rules only keep entries validated, one per browser, and max-only.
 
 Until then, the honest description is: a single-player and local same-keyboard co-op cozy wave RPG, in beta.
+
+## v0.11.3 — Painted main-menu beach (2026-12-20)
+
+A small main-menu visual fix on top of v0.11.2. Everything from the summer-village map, CC0 scenery and recorded audio stays.
+
+### Main menu
+- **Painted beach backdrop:** the title screen now sits on *Beach background* by quantumelle (OpenGameArt, CC0 1.0) — a warm palm, sea and sand painting — instead of the hand-drawn Canvas scenery. It fills the screen behind the title, class carousel, start card and footer on desktop and phones, and stays fixed while the page scrolls on small screens.
+- **Lighter title canvas:** the title canvas is now only a transparent overlay for gentle sun glints and the Christmas-event snowflakes (or a still frame with reduced motion); it no longer draws its own island scene.
+- **Title layout:** the tagline clears the class/start cards at laptop and desktop heights and the translucent cards/footer stay readable over the painting.
+
+### Credits & tests
+- Added `assets/cc0/title/beach_menu.jpg` (~178 KB) and its licence note; `CREDITS.md` credits quantumelle. Runtime assets total about 3.9 MB.
+- `tests/assets.mjs` now also checks the menu backdrop file returns 200 and is applied as the title-screen background; version bumped to v0.11.3.
+
+---
 
 ## v0.11.2 — Summer village, scenery & sound (2026-12-20)
 
