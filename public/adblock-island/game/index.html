@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#bde8f2">
-<meta name="description" content="AdBlock Island — a cozy wave RPG in beta (v0.11.3). Nine classes, one pure wave ladder, island finds and a south-shore dock. Clear the static and leave a kind note on the beach.">
+<meta name="description" content="AdBlock Island — a cozy wave RPG in beta (v0.11.4). Nine classes, one pure wave ladder, island finds and a south-shore dock. Clear the static and leave a kind note on the beach.">
 <meta name="author" content="inodepi">
 <meta name="application-name" content="AdBlock Island">
 <meta name="apple-mobile-web-app-title" content="AdBlock Island">
@@ -1536,7 +1536,7 @@ body.scanlines::after{
       <div class="logo-badges">
         <div class="logo-kicker">a cozy wave RPG</div>
         <div class="beta-pill" id="betaPill" title="This is a beta build. The patch notes list what is still pending.">
-          <span class="beta-dot"></span>beta · <b id="betaVersion">v0.11.3</b>
+          <span class="beta-dot"></span>beta · <b id="betaVersion">v0.11.4</b>
         </div>
         <div class="event-pill" id="eventPill" hidden>❄ winter event</div>
       </div>
@@ -1712,7 +1712,7 @@ const ICONS = {
 };
 const svg = (name) => ICONS[name] || ICONS.spark;
 
-const VERSION = '0.11.3';
+const VERSION = '0.11.4';
 
 /* Wave curve tuning. Waves 1-10 keep their tuned stage recipes; from wave 11
    the pure ladder keeps climbing without a difficulty cap. */
@@ -2024,7 +2024,7 @@ const SAMPLE_SFX = {
   pop: 'sfx80/creature_slime_01.ogg', popbad: 'sfx80/creature_slime_02.ogg', dash: 'rpg/cloth1.ogg',
   levelup: 'sfx80/item_gem_01.ogg', note: 'rpg/bookFlip1.ogg', chat: 'ui/tick_001.ogg', coin: 'sfx80/item_coins_01.ogg',
   boss: 'sfx80/creature_roar_01.ogg', death: 'sfx80/creature_die_01.ogg', mark: 'ui/glitch_001.ogg',
-  wave: 'ui/confirmation_001.ogg', victory: 'sfx80/spell_fire_02.ogg'
+  wave: 'ui/confirmation_001.ogg'
 };
 
 /* ------------------------------- audio ---------------------------------- */
@@ -2257,7 +2257,19 @@ class AudioEngine {
       case 'chat': this.tone(700, t, 0.05, 'triangle', 0.02); this.tone(950, t + 0.04, 0.06, 'triangle', 0.018); break;
       case 'coin': this.tone(1047, t, 0.08, 'square', 0.03); this.tone(1568, t + 0.06, 0.14, 'square', 0.028); break;
       case 'boss': this.tone(55, t, 1.6, 'sawtooth', 0.09, 0.2, this.sfxBus, 220); this.noiseBurst(t, 1.4, 0.05, 'lowpass', 200); break;
-      case 'victory': [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => this.tone(f, t + i * 0.16, 0.9, 'triangle', 0.065, 0.02, this.sfxBus, 5000)); break;
+      case 'victory': {
+        const fanfare = [
+          [523.25, 0.00, 0.42], [659.25, 0.13, 0.42], [783.99, 0.26, 0.42],
+          [1046.5, 0.39, 0.75], [783.99, 0.60, 0.30], [1046.5, 0.74, 0.55], [1318.51, 0.90, 1.35]
+        ];
+        fanfare.forEach(([f, at, dur]) => {
+          this.tone(f, t + at, dur, 'triangle', 0.06, 0.015, this.sfxBus, 5200);
+          this.tone(f * 2, t + at, dur * 0.85, 'sine', 0.018, 0.015, this.sfxBus, 7000);
+        });
+        [523.25, 659.25, 783.99, 1046.5].forEach((f) => this.tone(f, t + 0.90, 1.5, 'triangle', 0.03, 0.03, this.sfxBus, 4200));
+        this.noiseBurst(t + 0.90, 0.55, 0.035, 'highpass', 5200, this.sfxBus);
+        break;
+      }
       case 'death': this.sweep(440, 55, 1.1, 0.09, 'triangle'); break;
       case 'bubble': this.tone(400, t, 0.25, 'sine', 0.04); this.sweep(300, 900, 0.4, 0.03); break;
       case 'slam': this.noiseBurst(t, 0.35, 0.12, 'lowpass', 260); this.tone(70, t, 0.4, 'square', 0.06, 0.005); break;
@@ -3881,7 +3893,7 @@ function openPanel(type) {
   setTimeout(() => { if (type === 'kindness') { const ta = $('#noteText'); if (ta && !input.touch) ta.focus(); } }, 120);
   if (type === 'victory') launchConfetti();
   if (type === 'scoreboard') loadScoreboard();
-  audio.sfx('select');
+  audio.sfx(type === 'wavevictory' ? 'victory' : 'select');
 }
 function victoryContinue() {
   if (game.state !== 'modal' || game.modalType !== 'wavevictory') return;

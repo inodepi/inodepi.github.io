@@ -41,6 +41,17 @@ The optional Supabase scoreboard is a friendly board, not anti-cheat: best waves
 
 Until then, the honest description is: a single-player and local same-keyboard co-op cozy wave RPG, in beta.
 
+## v0.11.4 — Victory fanfare (2026-12-20)
+
+A small sound pass for the victory screens.
+
+### Victory sound
+- **Wave victory fanfare:** the full-screen **Wave N cleared!** banner now opens with a proper ~2.4-second celebratory synth fanfare (rising C-major arpeggio into a held chord with a soft sparkle) instead of the generic modal click and a gem pickup chime.
+- **Built-in fanfare restored:** `victory` no longer plays the `sfx80/spell_fire_02.ogg` fire-spell sample; the existing Web Audio fanfare now plays for wave victories, the Algorithm boss kill and the island-restored screen, and still respects the SFX volume slider and mute. The wave-clear reward chime still plays as the wave ends.
+- **Tests:** `victory.mjs` now checks that the victory banner triggers the `victory` fanfare and that it uses the synth cue rather than a recorded sample.
+
+---
+
 ## v0.11.3 — Painted main-menu beach (2026-12-20)
 
 A small main-menu visual fix on top of v0.11.2. Everything from the summer-village map, CC0 scenery and recorded audio stays.
