@@ -4,7 +4,7 @@ All notable changes to AdBlock Island. The game is a single `index.html`, and th
 
 Format: [Semantic Versioning](https://semver.org/). Dates are YYYY-MM-DD. Every release since the first build is listed below, newest first.
 
-> **v0.11.0 branch note.** The game is one static `index.html` again. Online room-code co-op and the Vercel/Redis/Blob room service from v0.1.0–v0.10.0 were removed in v0.11.0 and parked for now; their entries stay below as history.
+> **v0.11.x branch note.** The game is one static `index.html` again. Online room-code co-op and the Vercel/Redis/Blob room service from v0.1.0–v0.10.0 were removed in v0.11.0 and parked for now; their entries stay below as history.
 
 ## Still pending
 
@@ -12,7 +12,7 @@ This is a **beta**. The list below is deliberately not in the build yet. It stay
 
 ### Achievements
 
-Medals cover waves 1/3/5/7/9/10, each class, local co-op, the Algorithm boss, spending, cleanup and the wave 11/15/20/25/30 milestones, with a gallery and unlock toasts in the pause screen. Still pending:
+Medals cover waves 1/3/5/7/9/10, each class, local co-op, the Algorithm boss, spending, cleanup, the wave 11/15/20/25/30 milestones and the two Christmas event medals (Winter Warmth, Cozy Christmas), with a gallery and unlock toasts in the pause screen. Still pending:
 
 - Dated unlock history, locked silhouettes, progress bars, and a "new" dot until you have looked at it.
 - Achievements for ten kindness notes, a full run without being knocked out, and other non-wave milestones.
@@ -40,6 +40,33 @@ All online co-op code, the room desk and the Vercel deployment were removed in v
 The optional Supabase scoreboard is a friendly board, not anti-cheat: best waves are reported by the browser and can be forged; server rules only keep entries validated, one per browser, and max-only.
 
 Until then, the honest description is: a single-player and local same-keyboard co-op cozy wave RPG, in beta.
+
+## v0.11.1 — Controllers & Christmas (2026-12-20)
+
+A small seasonal release: gamepad support for the main hero and local co-op, plus a cozy Christmas event with snow, lights, festive ads and two unlockable event looks. Still one static `index.html`, no assets and no backend changes.
+
+### Controller support (Gamepad API)
+
+- **Standard gamepad support.** Polls `navigator.getGamepads()` each frame with connect/disconnect listeners; works with Xbox, PlayStation and generic standard-mapping pads. Browsers expose a pad after its first button press.
+- **Controls:** left stick / D-pad moves, right stick aims (falls back to facing/move direction), **A** attacks and confirms, **X** = skill one, **Y** = skill two, **B** = dash / back, **LB** = interact with Mira or the bench, **RB** = dash (alt), **View** = Finds, **Start** = pause/menu. Title: ←/→ (D-pad, shoulders or left stick) switches class carousel; **A** or **Start** starts.
+- **Menus:** A activates the primary button (victory Continue, Next wave, Resume, Back), B closes, Start closes; X opens Upgrades from the wave card. D-pad still moves in game.
+- **Local co-op:** with **Play with a friend** on, a second connected controller drives Player 2's movement while Player 2 keeps auto-attack.
+- **Feedback:** the hint bar switches to controller labels once a pad is used; Help lists the full mapping; Settings shows the connected pad name; rumble follows the existing *Tiny vibrations* haptics setting (via `vibrationActuator` when available).
+- **Controller can't type the name field** — use the last saved/default island name or type with a keyboard first.
+
+### Christmas event
+
+- **Auto seasonal window.** Active **Dec 1 – Jan 6** local time by default; Settings → Seasonal event has **Auto / On / Off** plus a status line. Off removes all event visuals and rewards instantly; On previews it any time of year. Honours the device clock.
+- **Title scene & world:** falling snow, snow-capped island hill, decorated tree with star on the hill and in the world (near the beach and plaza), string lights across the plaza/bench/Mira's stall, snow-dusted tiles, gift boxes, Mira in a Santa hat with a lit stall, and mini Santa hats on ads.
+- **Holiday flavour:** pop-ups switch to holiday headlines and subs; Mira and the companions get seasonal chat lines; the lo-fi soundtrack gains a soft sleigh-bell layer over the same chord progression (respects mute/music and boss intensity).
+- **Event medals & looks:** **Winter Warmth** (clear wave 3 during the event) unlocks the **Santa Hat** cosmetic; **Cozy Christmas** (clear wave 10 during the event) unlocks the **Reindeer Antlers**. Both auto-equip when first earned and persist in the wardrobe; Mira's counter lists the event looks while the event is on (owned ones remain equippable after the season).
+- **No wave/gameplay changes:** same ladder, enemies, bosses and drops; the event is purely festive.
+- **Performance:** snowfall is capped, screen-space and skipped/frozen with particles off or reduced motion; all art is procedural Canvas, no images.
+
+### Tests & docs
+
+- New `tests/controller.mjs` (mock gamepads: carousel, start, movement, right-stick aim, attack/skills/dash, Start/B/View/LB, two-pad local co-op, menu Continue) and `tests/christmas.mjs` (date window boundaries, off/on toggle, world visuals, Mira grid, wave 3/10 unlocks only during event).
+- `tests/run.sh` now runs 8 suites; README/help/controls document controllers and the event; baseline `finds` test pins the event off for stable look counts.
 
 ---
 
