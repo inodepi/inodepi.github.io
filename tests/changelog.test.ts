@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseChangelog } from '../src/lib/changelog.ts';
+import { parseChangelog, renderMarkdown } from '../src/lib/changelog.ts';
 
 test('parseChangelog returns releases with html', () => {
   const entries = parseChangelog('tippy.md');
@@ -23,4 +23,11 @@ test('parseChangelog escapes raw html', () => {
   const entries = parseChangelog('tippy.md');
   const html = entries.map((e) => e.html).join('\n');
   assert.doesNotMatch(html, /<a>(?!href)/);
+});
+
+test('renderMarkdown escapes quotes in link URLs so an attribute cannot break out', () => {
+  const html = renderMarkdown('See [x](https://example.com/"onmouseover="alert(1)) and [bad](javascript:alert(1)).');
+  assert.doesNotMatch(html, /href="[^"]*"\s*onmouseover/);
+  assert.match(html, /&quot;/);
+  assert.doesNotMatch(html, /javascript:/i);
 });

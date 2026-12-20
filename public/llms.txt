@@ -21,7 +21,7 @@
 - [Lead Intake](https://inodepi.github.io/lead-intake/): a five-field intake that writes a row to a Google Sheet, posts a Discord alert and emails the lead a signed confirmation. Live on this site.
 - [Dead Lead Retrieval](https://inodepi.github.io/dead-lead-retrieval/): a daily n8n run that reopens dormant leads with context-aware check-ins, flips the row to Sent, pings Discord and marks replies as Replied.
 - [AR Invoice Reminder](https://inodepi.github.io/ar-invoice-reminder/): a daily n8n run that computes days overdue, sends a tone-matched reminder, logs the follow-up and pings Discord.
-- [Omnichannel AI Receptionist](https://inodepi.github.io/omnichannel-receptionist/): one n8n receptionist that answers voice, SMS and chat, books calendar slots and logs every thread.
+- [AI Voice Receptionist](https://inodepi.github.io/voice-receptionist/): Retell answers calls, qualifies the lead and spells the email back; n8n emails the call summary and ballpark quote seconds after hangup. Live demo at [Ridgeline Roof Works](https://inodepi.github.io/demo/ridgeworks/).
 
 ## Extras
 

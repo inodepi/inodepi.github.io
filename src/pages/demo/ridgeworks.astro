@@ -458,7 +458,7 @@ const faqs = [
         <ul class="fu-points">
           <li>Same thread. Signed from the owner, not a robot blast.</li>
           <li>Stops the moment the homeowner replies.</li>
-          <li>The exact workflow inodepi runs for roofers at $599.</li>
+          <li>Same follow-up loop as the $599 pilot.</li>
         </ul>
         <div class="fu-cta">
           <a class="btn btn-line" href="/#pricing">See pricing</a>
@@ -548,9 +548,6 @@ const faqs = [
     const statusEl = root.querySelector('[data-webcall-status]');
     const micSel = root.querySelector('[data-webcall-mic]');
     const bookEl = root.querySelector('[data-webcall-book]');
-    bookEl?.addEventListener('click', () => {
-      if (typeof window.plausible === 'function') window.plausible('Demo call CTA click');
-    });
     const tokenUrl = root.getAttribute('data-token-url');
     let client = null;
     let callId = null;
@@ -591,14 +588,12 @@ const faqs = [
       }
       btn.disabled = true;
       if (bookEl) bookEl.hidden = true;
-      if (typeof window.plausible === 'function') window.plausible('Demo call start clicked');
       setStatus('Connecting…', '');
       try {
         if (!client) {
           const mod = await import('https://esm.sh/retell-client-js-sdk@3.0.3');
           client = new mod.RetellWebClient();
           client.on('call_started', () => {
-            if (typeof window.plausible === 'function') window.plausible('Demo call started');
             setStatus('Live — speak normally, the agent hears you.', 'live');
             btn.disabled = false;
             btn.classList.add('is-live');
@@ -608,7 +603,6 @@ const faqs = [
             client.startAudioPlayback().catch(() => setStatus('Tap the page to enable sound.', ''));
           });
           client.on('call_ended', () => {
-            if (typeof window.plausible === 'function') window.plausible('Demo call ended');
             callId = null;
             setStatus('Call ended — check your inbox for the summary + ballpark quote.', '');
             if (bookEl) bookEl.hidden = false;

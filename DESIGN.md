@@ -1,7 +1,8 @@
 # DESIGN.md
 
-Design system for inodepi.github.io: the main practice site, the `/websites` doorway,
-and the four fictional demo builds under `/demo/`.
+Design system for inodepi.github.io: the main practice site, the `/extras/` workshop
+(websites, agent skills, side projects), and the five fictional demo builds under `/demo/`
+(the live Ridgeworks flagship plus four concept builds).
 
 ## Product truth
 
@@ -15,18 +16,21 @@ a loop $399 with pilot / $499 alone, website + intake from $1,200, full system $
 landing page was folded into the homepage pricing section. Founder: Christian John Vallejos.
 Say: "I · node · Pi".
 
-The homepage shows the four systems (AI Lead Enrichment, Lead Intake, Dead Lead Retrieval,
-AR Invoice Reminder). Extras (`/extras/`) holds skills, demos and side projects. The demo
-builds under `/demo/` remain vertical samples; `/demo/ridgeworks/` is the live flagship demo
-with the AI demo line, recording, and summary + quote email.
+The homepage features two proof cards (AI Voice Receptionist and Websites that catch the lead);
+the supporting system pages (AI Lead Enrichment, Lead Intake, Dead Lead Retrieval, AR Invoice
+Reminder) remain published build pages. Extras (`/extras/`) holds demos, skills and side
+projects. `/demo/ridgeworks/` is the live flagship demo with the AI demo line, recording, and
+summary + quote email. The omnichannel receptionist page is retired (`noindex`, out of the
+sitemap).
 
-Modes: main site and `/websites` are **Persuade**; demo pages are **Persuade** surfaces
+Modes: main site and `/extras/` are **Persuade**; demo pages are **Persuade** surfaces
 selling the visitor's own business back to them, with the systems layer as proof.
 
 ## Main site
 
 - Dark drafting-board surface, amber accent, node-graph vocabulary (chips, ports, `node/` ids).
   A light "paper" palette follows `prefers-color-scheme`; both live in `src/styles/global.css`.
+  The header carries an Auto / Light / Dark theme button; the choice is saved in `localStorage`.
 - Type: Bricolage Grotesque (display), Inter (body), system mono for identifiers and data.
 - Components: `.btn`, `.tag`, `.container`, `.section`; cards use hairline borders and a
   coloured node chip, never decorative gradients or glows.
@@ -41,6 +45,7 @@ Each demo is a separate visual world with its own tokens set per page:
 
 | Route | World | Ground | Accent | Display face |
 | --- | --- | --- | --- | --- |
+| `/demo/ridgeworks/` | Storm-season roofing, hi-vis field notes | deep green-black `#0d1a1c` | safety yellow `#ffd23f` | Barlow Condensed |
 | `/demo/furnaceworks/` | Work-order paperwork, dispatch board | cool paper `#eef1f4`, ink panels `#101a24` | furnace orange `#e4551f` (dark ink on it) | Archivo |
 | `/demo/redline-towing/` | Night highway, hi-vis signage | asphalt `#14181a` | safety yellow `#ffd400` | Barlow Condensed |
 | `/demo/fernhollow/` | Off-grid forest, hospitality | forest `#1b3527` + sage `#e9ecdf` | lantern `#e2a33c` | Gabarito |
@@ -53,8 +58,9 @@ Shared rules:
 - `LoopTeaser` closes every demo: an inverted band asking "The website's all good. But what
   about the leads?" with one button, "See what makes you get leads", that leaves the demo for
   `/#work`. Demos otherwise never explain the machinery.
-- `DemoForm` is a client-side demonstration only. Its success state is one plain sentence
-  plus the "nothing was sent" note; the step-by-step story lives in the `/websites` widget.
+- `DemoForm` is client-side on four demos; the Ridgeworks estimate form posts to the live
+  inodepi n8n workflow (validated, rate-limited, honeypot). Each form has a honeypot field.
+  Demos otherwise never explain the machinery.
 - Copy is authored per brand; prices, names, and queues are sample content and are labelled
   as such. No invented customer claims or review counts.
 - One authored entrance per page; no scroll-triggered effects, no hover lifts on cards.

@@ -84,6 +84,24 @@ const ogImage = new URL(ogImagePath ?? `${base}og.png`, Astro.site).href;
           <a href={`${base}extras/#websites`}>Websites</a>
           <a href={contactHref}>Contact</a>
         </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-label="Theme: auto"
+          title="Cycle theme: auto, light, dark"
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none">
+            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5" />
+            <path
+              d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.3 3.3l1.1 1.1M11.6 11.6l1.1 1.1M3.3 12.7l1.1-1.1M11.6 4.4l1.1-1.1"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span data-theme-label>Auto</span>
+        </button>
         <a class="btn btn-primary header-cta" href={contactHref}>
           <span class="cta-short">Book call</span>
           <span class="cta-long">Book a 15-min call</span>
@@ -98,6 +116,50 @@ const ogImage = new URL(ogImagePath ?? `${base}og.png`, Astro.site).href;
     <slot name="footer" />
 
     <IntakeFab />
+
+    <script is:inline>
+      (function () {
+        const button = document.querySelector('[data-theme-toggle]');
+        const label = document.querySelector('[data-theme-label]');
+        if (!button || !label) return;
+        const COLOURS = { dark: '#0c1727', light: '#f5f2ea' };
+
+        const paintMeta = (theme) => {
+          document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+            meta.setAttribute('content', COLOURS[theme]);
+          });
+        };
+
+        const sync = () => {
+          const attr = document.documentElement.getAttribute('data-theme');
+          const mode = attr === 'light' ? 'Light' : attr === 'dark' ? 'Dark' : 'Auto';
+          label.textContent = mode;
+          button.setAttribute('aria-label', 'Theme: ' + mode);
+        };
+
+        button.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme');
+          try {
+            if (!current) {
+              document.documentElement.setAttribute('data-theme', 'light');
+              localStorage.setItem('inodepi-theme', 'light');
+              paintMeta('light');
+            } else if (current === 'light') {
+              document.documentElement.setAttribute('data-theme', 'dark');
+              localStorage.setItem('inodepi-theme', 'dark');
+              paintMeta('dark');
+            } else {
+              document.documentElement.removeAttribute('data-theme');
+              localStorage.removeItem('inodepi-theme');
+              paintMeta(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            }
+          } catch (error) {}
+          sync();
+        });
+
+        sync();
+      })();
+    </script>
   </body>
 </html>
 
@@ -180,9 +242,31 @@ const ogImage = new URL(ogImagePath ?? `${base}og.png`, Astro.site).href;
     color: var(--ink);
   }
 
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.375rem;
+    padding: 0 0.55rem;
+    margin-left: auto;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
   .header-cta {
     display: inline-flex;
-    margin-left: auto;
+    margin-left: 0;
     min-height: 2.375rem;
     padding: 0.4rem 0.8rem;
     font-size: 0.8125rem;
@@ -200,6 +284,10 @@ const ogImage = new URL(ogImagePath ?? `${base}og.png`, Astro.site).href;
     .header-nav {
       display: flex;
       margin-left: auto;
+    }
+
+    .theme-toggle {
+      margin-left: 0;
     }
 
     .header-cta {

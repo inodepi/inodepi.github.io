@@ -373,8 +373,10 @@ const calTimeZone = siteConfig.calendarTimeZone;
 
     /* Booking + confirmation state -------------------------------------- */
 
-    // The site ships a single dark palette; the Cal embed matches it.
-    const theme = 'dark';
+    // Match the Cal embed to the visitor's current site theme.
+    const explicitTheme = document.documentElement.getAttribute('data-theme');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    const theme = explicitTheme === 'light' || (!explicitTheme && prefersLight) ? 'light' : 'dark';
     let calReady = false;
 
     const showDone = () => {

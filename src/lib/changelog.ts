@@ -2,7 +2,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const escapeHtml = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 
 const inline = (s: string) => {
   let out = escapeHtml(s);
@@ -16,7 +21,7 @@ const inline = (s: string) => {
 };
 
 /** Small, dependency-free renderer for the changelog markdown subset. */
-const renderMarkdown = (body: string) => {
+export const renderMarkdown = (body: string) => {
   const lines = body.split('\n');
   const out: string[] = [];
   let inList = false;

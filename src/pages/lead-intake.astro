@@ -7,7 +7,7 @@ const nodes = [
   { x: 16, y: 20, w: 180, h: 70, label: 'Intake form', sub: '5 fields · 2 windows', hue: '#46cfc0' },
   { x: 230, y: 20, w: 190, h: 70, label: 'n8n workflow', sub: 'normalize + fan out', hue: '#f5a623', core: true },
   { x: 452, y: 20, w: 172, h: 70, label: 'Intake sheet', sub: 'LEADS · new row', hue: '#46cfc0' },
-  { x: 452, y: 150, w: 172, h: 70, label: 'Discord', sub: '#new-leads embed', hue: '#9d8cff' },
+  { x: 452, y: 150, w: 172, h: 70, label: 'Telegram', sub: 'new-lead alert', hue: '#9d8cff' },
   { x: 230, y: 150, w: 190, h: 70, label: 'Confirmation email', sub: 'to the lead · seconds', hue: '#5b9bff' },
 ];
 
@@ -29,10 +29,10 @@ const jsonLd = [
     '@type': 'CreativeWork',
     name: 'Lead Intake',
     description:
-      'An n8n intake workflow that turns one form submit into a spreadsheet row, a Discord alert and a confirmation email to the lead, with contact windows shown in the visitor\u2019s timezone.',
+      'An n8n intake workflow that turns one form submit into a spreadsheet row, a Telegram alert and a confirmation email to the lead, with contact windows shown in the visitor\u2019s timezone.',
     url: 'https://inodepi.github.io/lead-intake/',
     author: { '@type': 'Person', name: 'Christian John Vallejos', url: 'https://inodepi.github.io/' },
-    keywords: 'n8n, intake form, Google Sheets, Discord, Gmail, lead capture',
+    keywords: 'n8n, intake form, Google Sheets, Telegram, Gmail, lead capture',
     isPartOf: { '@type': 'WebSite', name: 'inodepi', url: 'https://inodepi.github.io/' },
   },
   {
@@ -47,8 +47,8 @@ const jsonLd = [
 
 const guardrails = [
   'Five fields only: name, email, a contact window, what they need automated, and consent. Every extra field costs completions.',
-  'One run fans out: the sheet row, the Discord embed and the confirmation email all come from the same payload.',
-  'Discord and Gmail are set to continue on error, so a notification hiccup never blocks the visitor\u2019s success response.',
+  'One run fans out: the sheet row, the Telegram embed and the confirmation email all come from the same payload.',
+  'Telegram and Gmail are set to continue on error, so a notification hiccup never blocks the visitor\u2019s success response.',
   'Contact windows are generated in the visitor\u2019s own timezone, so nobody has to convert a time in their head.',
   'Consent is stored with the row, not assumed.',
 ];
@@ -56,15 +56,15 @@ const guardrails = [
 
 <ProjectShell
   title="Lead Intake — inodepi"
-  description="An n8n intake workflow that turns one form submit into a spreadsheet row, a Discord alert and a confirmation email to the lead."
+  description="An n8n intake workflow that turns one form submit into a spreadsheet row, a Telegram alert and a confirmation email to the lead."
   kicker="n8n automation"
   name="Lead Intake"
   tagline="The form is the easy part. What happens after submit is the build."
-  badges={['Intake', 'Discord alerts', 'Live']}
+  badges={['Intake', 'Telegram alerts', 'Live']}
   canvasName="lead-intake.workflow"
   canvasTag="n8n"
   canvasNote="One submit, three destinations."
-  stack={['n8n', 'Google Sheets', 'Discord', 'Gmail']}
+  stack={['n8n', 'Google Sheets', 'Telegram', 'Gmail']}
   links={[
     { label: 'Book a discovery call', href: '/#contact' },
   ]}
@@ -74,7 +74,7 @@ const guardrails = [
   jsonLd={jsonLd}
 >
   <section class="proj-section" slot="visual">
-    <svg viewBox="0 0 640 290" role="img" aria-label="Workflow: an intake form feeds an n8n workflow that writes a spreadsheet row, posts a Discord embed and emails the lead a confirmation.">
+    <svg viewBox="0 0 640 290" role="img" aria-label="Workflow: an intake form feeds an n8n workflow that writes a spreadsheet row, posts a Telegram embed and emails the lead a confirmation.">
       <g class="links">
         {links.map((d) => <path d={d} />)}
       </g>
@@ -111,7 +111,7 @@ const guardrails = [
       caption="Build overview · 0:30 · captions available"
       beats={[
         { time: '0:00', seek: 0, title: 'The quiet form', body: 'A visitor picks a time and presses send. Then nothing.' },
-        { time: '0:10', seek: 10, title: 'Three destinations', body: 'One payload writes a row, posts to Discord, replies to the lead.' },
+        { time: '0:10', seek: 10, title: 'Three destinations', body: 'One payload writes a row, posts to Telegram, replies to the lead.' },
         { time: '0:22', seek: 22, title: 'The confirmation', body: 'Their time, their words, a promise of one business day.' },
       ]}
     />
@@ -128,13 +128,13 @@ const guardrails = [
       fix="An n8n workflow takes the submit and does the boring part in one run: record it, alert you, confirm to the lead."
       fixPoints={[
         'The webhook normalizes five fields: name, email, the window they picked, their own words, consent.',
-        'It appends the row to an Intake tab, posts a formatted embed to Discord, and emails the lead a confirmation with their time and summary.',
+        'It appends the row to an Intake tab, posts a formatted embed to Telegram, and emails the lead a confirmation with their time and summary.',
         'Both side effects continue on error, so a failed notification never costs you the lead record.',
       ]}
       stats={[
-        { value: '1 run', label: 'Sheet, Discord, email', note: 'One workflow, three side effects.' },
+        { value: '1 run', label: 'Sheet, Telegram, email', note: 'One workflow, three side effects.' },
         { value: '< 3s', label: 'Confirmation to the lead', note: 'They hear back before they cool.' },
-        { value: '0', label: 'Extra apps to buy', note: 'Runs on n8n, Sheets, Discord and Gmail.' },
+        { value: '0', label: 'Extra apps to buy', note: 'Runs on n8n, Sheets, Telegram and Gmail.' },
       ]}
       savedTitle="Built-in limits"
       statsFootnote="Live on this site — the form on every page posts to this workflow."
@@ -164,7 +164,7 @@ const guardrails = [
   <section class="proj-section">
     <h2>Stack notes</h2>
     <p>
-      Built on n8n with Google Sheets, a Discord webhook and Gmail. The form is a plain Astro
+      Built on n8n with Google Sheets, a Telegram webhook and Gmail. The form is a plain Astro
       component with no framework, and the contact windows are generated in the browser from a
       single timezone constant.
     </p>

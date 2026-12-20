@@ -99,9 +99,9 @@ export const automationRepos: AutomationRepo[] = [
     id: 'lead-intake',
     title: 'Lead Intake',
     problem: 'A form that only collects goes cold — the visitor waits and books with whichever contractor replies first.',
-    stack: ['n8n', 'Google Sheets', 'Discord', 'Gmail'],
+    stack: ['n8n', 'Google Sheets', 'Telegram', 'Gmail'],
     summary:
-      'One submit writes the row, posts a Discord alert and emails the lead a confirmation, with contact windows in their own timezone. Live on this site.',
+      'One submit writes the row, posts a Telegram alert and emails the lead a confirmation, with contact windows in their own timezone. Live on this site.',
     repoUrl: '/lead-intake/',
     linkLabel: 'View the build',
     featured: false,

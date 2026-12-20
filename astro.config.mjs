@@ -53,17 +53,6 @@ const BUILD_PAGES = {
       duration: 30,
     },
   },
-  '/omnichannel-receptionist/': {
-    priority: 0.8,
-    video: {
-      title: 'Omnichannel AI Receptionist — inodepi',
-      description:
-        'One n8n receptionist answers voice, SMS and chat, books real calendar slots and logs every thread.',
-      thumbnail_loc: '/videos/omnichannel-receptionist.jpg',
-      content_loc: '/videos/omnichannel-receptionist.mp4',
-      duration: 30,
-    },
-  },
   '/voice-receptionist/': {
     priority: 0.8,
     video: {
@@ -84,8 +73,8 @@ export default defineConfig({
   output: 'static',
   integrations: [
     sitemap({
-      // Demo builds are noindex concept pages; keep them out of the sitemap.
-      filter: (page) => !page.includes('/demo/') && !page.includes('/dashboard/'),
+      // Demo builds and retired pages are noindex; keep them out of the sitemap.
+      filter: (page) => !page.includes('/demo/') && !page.includes('/omnichannel-receptionist/'),
       serialize(item) {
         const path = new URL(item.url).pathname;
 

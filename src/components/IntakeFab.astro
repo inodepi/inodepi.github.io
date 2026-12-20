@@ -34,6 +34,7 @@ const submitUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/intake
     class="intakefab__panel"
     id="intake-panel"
     role="dialog"
+    aria-modal="true"
     aria-labelledby="intake-panel-title"
     data-intake-panel
     hidden
@@ -43,24 +44,6 @@ const submitUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/intake
         <h2 id="intake-panel-title">Intake</h2>
         <p class="intakefab__kicker">inodepi · new project</p>
       </div>
-      <button
-        class="intakefab__theme"
-        type="button"
-        data-intake-theme
-        aria-label="Theme: auto"
-        title="Cycle theme: auto, light, dark"
-      >
-        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none">
-          <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5" />
-          <path
-            d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.3 3.3l1.1 1.1M11.6 11.6l1.1 1.1M3.3 12.7l1.1-1.1M11.6 4.4l1.1-1.1"
-            stroke="currentColor"
-            stroke-width="1.3"
-            stroke-linecap="round"
-          />
-        </svg>
-        <span data-intake-theme-label>Auto</span>
-      </button>
       <button class="intakefab__close" type="button" data-intake-close aria-label="Close intake form">
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none">
           <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
@@ -113,7 +96,7 @@ const submitUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/intake
       <p class="intakefab__status" data-intake-status role="status" aria-live="polite"></p>
     </form>
 
-    <p class="intakefab__done" data-intake-done hidden>
+    <p class="intakefab__done" data-intake-done tabindex="-1" hidden>
       Got it. I read every one of these and reply by email — usually within one business day.
     </p>
   </section>
@@ -133,8 +116,6 @@ const submitUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/intake
     const slotHint = root.querySelector('[data-intake-slot-hint]');
     const status = root.querySelector('[data-intake-status]');
     const submitBtn = root.querySelector('[data-intake-submit]');
-    const themeButton = root.querySelector('[data-intake-theme]');
-    const themeLabel = root.querySelector('[data-intake-theme-label]');
 
     const submitUrl = root.getAttribute('data-submit-url');
     const email = root.getAttribute('data-email') || '';
@@ -159,60 +140,6 @@ const submitUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/intake
     let slotsLoaded = false;
     let slotMode = 'select';
 
-    /* Theme override ------------------------------------------------- */
-    // Keep the key and colours in sync with the no-flash script in Base.astro.
-    const THEME_KEY = 'inodepi-theme';
-    const THEME_COLORS = { dark: '#0c1727', light: '#f5f2ea' };
-
-    const effectiveTheme = () => {
-      const attr = document.documentElement.getAttribute('data-theme');
-      if (attr === 'light' || attr === 'dark') return attr;
-      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    };
-
-    const setTheme = (theme) => {
-      document.documentElement.setAttribute('data-theme', theme);
-      try {
-        localStorage.setItem(THEME_KEY, theme);
-      } catch (error) {}
-      document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-        meta.setAttribute('content', THEME_COLORS[theme]);
-      });
-    };
-
-    const clearTheme = () => {
-      document.documentElement.removeAttribute('data-theme');
-      try {
-        localStorage.removeItem(THEME_KEY);
-      } catch (error) {}
-      const system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-        meta.setAttribute('content', THEME_COLORS[system]);
-      });
-    };
-
-    const syncThemeButton = () => {
-      if (!themeButton || !themeLabel) return;
-      const attr = document.documentElement.getAttribute('data-theme');
-      const mode = attr === 'light' ? 'Light' : attr === 'dark' ? 'Dark' : 'Auto';
-      themeLabel.textContent = mode;
-      themeButton.setAttribute('aria-label', 'Theme: ' + mode);
-    };
-
-    if (themeButton) {
-      if (!document.documentElement.classList.contains('site')) themeButton.hidden = true;
-      else {
-        themeButton.addEventListener('click', () => {
-          const current = document.documentElement.getAttribute('data-theme');
-          if (!current) setTheme('light');
-          else if (current === 'light') setTheme('dark');
-          else clearTheme();
-          syncThemeButton();
-        });
-        syncThemeButton();
-      }
-    }
-
     /* Open / close --------------------------------------------------- */
     const open = () => {
       lastFocus = document.activeElement;
@@ -235,7 +162,25 @@ const submitUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/intake
     closeBtn.addEventListener('click', close);
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !panel.hidden) close();
+      if (panel.hidden) return;
+      if (e.key === 'Escape') {
+        close();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const focusables = Array.from(
+        panel.querySelectorAll('button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => !el.disabled && el.tabIndex !== -1 && el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     });
 
     document.addEventListener('pointerdown', (e) => {
@@ -378,10 +323,15 @@ const submitUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/intake
       e.preventDefault();
       status.textContent = '';
 
-      const data = new FormData(form);
-      if ((data.get('website') || '').toString().trim()) {
+      const showDone = () => {
         form.hidden = true;
         done.hidden = false;
+        done.focus({ preventScroll: true });
+      };
+
+      const data = new FormData(form);
+      if ((data.get('website') || '').toString().trim()) {
+        showDone();
         return;
       }
       const slot = slotValue(data);
@@ -411,9 +361,7 @@ const submitUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/intake
         });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || json.ok === false) throw new Error(json.message || 'submit failed');
-        form.hidden = true;
-        done.hidden = false;
-        if (window.plausible) window.plausible('Intake submit');
+        showDone();
       } catch (error) {
         status.textContent = email
           ? 'Could not send. Email me instead: ' + email
@@ -517,29 +465,20 @@ const submitUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/intake
     text-transform: uppercase;
   }
 
-  .intakefab__theme,
   .intakefab__close {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    justify-content: center;
+    width: 2.25rem;
     min-height: 2.25rem;
-    padding: 0 0.55rem;
+    padding: 0;
     border: 1px solid var(--line);
     border-radius: 7px;
     background: transparent;
     color: var(--ink-soft);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
     cursor: pointer;
   }
 
-  .intakefab__close {
-    padding: 0;
-    width: 2.25rem;
-    justify-content: center;
-  }
-
-  .intakefab__theme:hover,
   .intakefab__close:hover {
     border-color: var(--accent);
     color: var(--accent);

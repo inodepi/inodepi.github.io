@@ -208,11 +208,3 @@ const tiers = [
     gap: 0.6rem;
   }
 </style>
-
-<script>
-  document.querySelectorAll<HTMLAnchorElement>('#pricing a[data-tier]').forEach((link) => {
-    link.addEventListener('click', () => {
-      if (typeof window.plausible === 'function') window.plausible('Pricing CTA', { props: { tier: link.dataset.tier || 'unknown' } });
-    });
-  });
-</script>
