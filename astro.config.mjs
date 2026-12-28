@@ -66,15 +66,13 @@ const BUILD_PAGES = {
   },
 };
 
-const SIDE_PROJECT_PAGES = ['/adblock-island/', '/happyfone-webui/', '/tippy-card-monte/'];
-
 export default defineConfig({
   site: SITE,
   output: 'static',
   integrations: [
     sitemap({
-      // Demo builds and retired pages are noindex; keep them out of the sitemap.
-      filter: (page) => !page.includes('/demo/') && !page.includes('/omnichannel-receptionist/'),
+      // Demo builds are noindex concept sites; keep them out of the sitemap.
+      filter: (page) => !page.includes('/demo/'),
       serialize(item) {
         const path = new URL(item.url).pathname;
 
@@ -110,8 +108,8 @@ export default defineConfig({
           };
         }
 
-        if (SIDE_PROJECT_PAGES.includes(path)) {
-          return { ...item, lastmod: BUILD_DATE, changefreq: 'monthly', priority: 0.7 };
+        if (path === '/websites/') {
+          return { ...item, lastmod: BUILD_DATE, changefreq: 'monthly', priority: 0.8 };
         }
 
         return { ...item, lastmod: BUILD_DATE, changefreq: 'monthly', priority: 0.6 };

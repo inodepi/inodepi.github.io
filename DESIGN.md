@@ -1,30 +1,27 @@
 # DESIGN.md
 
-Design system for inodepi.github.io: the main practice site, the `/extras/` workshop
-(websites, agent skills, side projects), and the five fictional demo builds under `/demo/`
-(the live Ridgeworks flagship plus four concept builds).
+Design system for inodepi.dev: the main portfolio site, its case-study pages, the `/websites/`
+page with five fictional demo builds under `/demo/`.
 
 ## Product truth
 
-inodepi is a one-person practice: **automation systems & websites for home services — and
-more**. One homepage identity at `inodepi.github.io` with two flagships: the Speed-to-Lead AI
-receptionist (answers, emails a summary + ballpark quote, books the inspection — live demo at
-`/demo/ridgeworks/`) and the old-quote follow-up pilot ($599, live in 5 days, second half
-waived if zero replies in 14 days). Pricing lives on the homepage `#pricing`: Pilot $599, add
-a loop $399 with pilot / $499 alone, website + intake from $1,200, full system $1,799, then
-"I do other systems too." for custom builds. There is no `/roofers/` route; the old roofers
-landing page was folded into the homepage pricing section. Founder: Christian John Vallejos.
+inodepi is the one-person practice of **Christian John Vallejos**: automation systems &
+websites. A solo practitioner's portfolio.
+
+The homepage runs Hero → Selected work (`#work`) → Speed-to-Lead proof recording → Process →
+About (`#about`) → Contact (`#contact`). There is no pricing, FAQ, lead form, extras page or
+agent-skill section: the portfolio shows selected work, explains how the builds are made, and
+points to email and the Zoho Calendar booking embed. Founder: Christian John Vallejos.
 Say: "I · node · Pi".
 
-The homepage features two proof cards (AI Voice Receptionist and Websites that catch the lead);
-the supporting system pages (AI Lead Enrichment, Lead Intake, Dead Lead Retrieval, AR Invoice
-Reminder) remain published build pages. Extras (`/extras/`) holds demos, skills and side
-projects. `/demo/ridgeworks/` is the live flagship demo with the AI demo line, recording, and
-summary + quote email. The omnichannel receptionist page is retired (`noindex`, out of the
-sitemap).
+The homepage features the case-study cards (the live AI receptionist, the roofing website demo
+and the four supporting systems: AI Lead Enrichment, Lead Intake, Dead Lead Retrieval, AR
+Invoice Reminder). `/websites/` lists the five concept website builds. `/demo/ridgeworks/` is
+the live flagship demo with the AI demo line, recording, and summary + quote email. The
+omnichannel receptionist page, extras pages, side projects and games are removed.
 
-Modes: main site and `/extras/` are **Persuade**; demo pages are **Persuade** surfaces
-selling the visitor's own business back to them, with the systems layer as proof.
+Modes: main portfolio pages and `/websites/` are **Persuade**; demo pages are **Persuade**
+surfaces selling the visitor's own business back to them, with the systems layer as proof.
 
 ## Main site
 

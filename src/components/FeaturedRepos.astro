@@ -6,10 +6,10 @@ import { featuredAutomationRepos } from '../data/projects';
 <section class="section" id="work">
   <div class="container">
     <div class="section-head">
-      <h2>Other builds you might want to take a look at.</h2>
+      <h2>Selected work.</h2>
       <p class="section-lede">
-        The live AI receptionist and the roofing website behind it — both you can try right now,
-        and both run in your own accounts.
+        Systems I've designed and built — from intake and follow-up to AI voice and the websites
+        that feed them. Open any card for the full case study.
       </p>
     </div>
 
@@ -56,10 +56,14 @@ import { featuredAutomationRepos } from '../data/projects';
       </ul>
     ) : (
       <p class="empty">
-        No repositories are featured yet. Set <code>featured: true</code> on an entry in
+        No case studies are featured yet. Set <code>featured: true</code> on an entry in
         <code>src/data/projects.ts</code>.
       </p>
     )}
+
+    <p class="repo-more">
+      <a href="/websites/">More website builds →</a>
+    </p>
   </div>
 </section>
 
@@ -222,5 +226,22 @@ import { featuredAutomationRepos } from '../data/projects';
     font-family: var(--font-mono);
     font-size: 0.85em;
     color: var(--accent);
+  }
+
+  .repo-more {
+    margin: 1.5rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+
+  .repo-more a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    padding-bottom: 0.1em;
+  }
+
+  .repo-more a:hover {
+    border-bottom-color: currentColor;
   }
 </style>

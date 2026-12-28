@@ -15,26 +15,10 @@ const walk = (dir: string): string[] =>
     return statSync(full).isDirectory() ? walk(full) : [full];
   });
 
-test('header carries the theme toggle and the intake panel does not duplicate it', () => {
+test('header carries the theme toggle', () => {
   const html = read(join(dist, 'index.html'));
   const header = html.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '';
   assert.match(header, /data-theme-toggle/);
-  assert.doesNotMatch(html, /data-intake-theme/);
-});
-
-test('intake dialog is modal and keeps keyboard focus inside', () => {
-  const html = read(join(dist, 'index.html'));
-  const panel = html.match(/<section[^>]*class="intakefab__panel"[\s\S]*?<\/section>/)?.[0] ?? '';
-  assert.match(panel, /role="dialog"/);
-  assert.match(panel, /aria-modal="true"/);
-  const source = read(join(src, 'components/IntakeFab.astro'));
-  assert.match(source, /if \(e\.key !== 'Tab'\) return;/);
-});
-
-test('fit-questions failure message gives the owner email, not the visitor email', () => {
-  const html = read(join(dist, 'fit-questions/index.html'));
-  assert.match(html, /Could not send\. Email me instead: ' \+ ownerEmail/);
-  assert.doesNotMatch(html, /Email me instead: ' \+ \(payload\.email/);
 });
 
 test('Ridgeworks demo form includes a server-checked honeypot field', () => {
@@ -54,13 +38,6 @@ test('orphaned vertical demo pages and their video are removed', () => {
   assert.ok(!existsSync(join(dist, 'videos/intake-real.mp4')), 'intake-real video should be removed');
 });
 
-test('legacy omnichannel page is noindex and out of the sitemap', () => {
-  const html = read(join(dist, 'omnichannel-receptionist/index.html'));
-  assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
-  const sitemap = read(join(dist, 'sitemap-0.xml'));
-  assert.doesNotMatch(sitemap, /\/omnichannel-receptionist\//);
-});
-
 test('unused hero videos are not shipped', () => {
   for (const video of ['lead-enrichment.mp4', 'websites.mp4']) {
     assert.ok(!existsSync(join(dist, 'videos', video)), `${video} should not be shipped`);
@@ -72,14 +49,17 @@ test('dead Plausible analytics calls are removed from source', () => {
   assert.deepEqual(offenders, []);
 });
 
-test('calendar embed follows the visitor light or dark theme', () => {
+test('contact uses Zoho Calendar booking instead of Cal.com', () => {
   const source = read(join(src, 'components/Contact.astro'));
-  assert.doesNotMatch(source, /const theme = 'dark'/);
+  assert.match(source, /bookingEmbedUrl/);
+  assert.match(source, /<iframe/);
+  assert.doesNotMatch(source, /cal\.com/i);
+  assert.doesNotMatch(read(join(src, 'data/projects.ts')), /cal\.com/i);
 });
 
-test('Ridgeworks follow-up copy no longer mislabels the receptionist as the $599 workflow', () => {
+test('Ridgeworks follow-up copy no longer mentions a $599 pilot', () => {
   const html = read(join(dist, 'demo/ridgeworks/index.html'));
-  assert.doesNotMatch(html, /exact workflow inodepi runs for roofers at \$599/);
+  assert.doesNotMatch(html, /\$599/);
 });
 
 test('README and DESIGN match the shipped site', () => {

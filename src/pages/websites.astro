@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import DemoBuilds from '../components/DemoBuilds.astro';
+import Footer from '../components/Footer.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Websites — inodepi',
+  url: 'https://inodepi.dev/websites/',
+  description:
+    'Concept website builds for local service businesses — roofing, heating and cooling, towing, cabin rental and dental — with the intake, booking or follow-up wired behind each.',
+};
+---
+
+<Base
+  title="Websites — inodepi"
+  description="Concept website builds for local service businesses — fast sites with the intake, booking or follow-up wired behind each."
+  jsonLd={jsonLd}
+>
+  <div class="websites-top"></div>
+  <DemoBuilds />
+
+  <section class="section websites-cta">
+    <div class="container">
+      <p>
+        Have a site that needs to catch the lead? <a href="/#contact">Let's talk →</a>
+      </p>
+    </div>
+  </section>
+  <Footer slot="footer" />
+</Base>
+
+<style>
+  .websites-top {
+    padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .websites-cta {
+    padding-top: 0;
+  }
+
+  .websites-cta p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .websites-cta a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    padding-bottom: 0.1em;
+  }
+
+  .websites-cta a:hover {
+    border-bottom-color: currentColor;
+  }
+</style>

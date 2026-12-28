@@ -10,7 +10,8 @@ const PAGES = [
   ['lead-enrichment/index.html', 'AI Lead Enrichment'],
   ['dead-lead-retrieval/index.html', 'Dead Lead Retrieval'],
   ['ar-invoice-reminder/index.html', 'AR Invoice Reminder'],
-  ['extras/index.html', 'Extras'],
+  ['voice-receptionist/index.html', 'AI Voice Receptionist'],
+  ['websites/index.html', 'Websites'],
 ] as const;
 
 for (const [file, needle] of PAGES) {
@@ -28,9 +29,9 @@ test('build pages embed a video and a caption track', () => {
   }
 });
 
-test('sitemap lists the five builds and excludes demo pages', () => {
+test('sitemap lists the case studies and websites, and excludes demo pages', () => {
   const xml = read('sitemap-0.xml');
-  for (const path of ['/lead-intake/', '/lead-enrichment/', '/dead-lead-retrieval/', '/ar-invoice-reminder/', '/extras/']) {
+  for (const path of ['/lead-intake/', '/lead-enrichment/', '/dead-lead-retrieval/', '/ar-invoice-reminder/', '/voice-receptionist/', '/websites/']) {
     assert.ok(xml.includes(`https://inodepi.dev${path}`), `sitemap includes ${path}`);
   }
   assert.doesNotMatch(xml, /\/demo\//, 'demo pages are excluded');
@@ -47,19 +48,19 @@ test('llms.txt exists and names the builds', () => {
   const file = new URL('../dist/llms.txt', import.meta.url);
   assert.ok(existsSync(file), 'llms.txt is published');
   const txt = readFileSync(file, 'utf8');
-  for (const name of ['Lead Intake', 'AI Lead Enrichment', 'Dead Lead Retrieval', 'AR Invoice Reminder']) {
+  for (const name of ['Lead Intake', 'AI Lead Enrichment', 'Dead Lead Retrieval', 'AR Invoice Reminder', 'Websites']) {
     assert.ok(txt.includes(name), `llms.txt names ${name}`);
   }
 });
 
-test('homepage carries Organization schema with the founder name and no invisible FAQ', () => {
+test('homepage carries ProfessionalService schema with the founder name and no invisible FAQ', () => {
   const html = read('index.html');
   assert.match(html, /"@type":"ProfessionalService"/);
   assert.match(html, /"name":"Christian John Vallejos"/);
   assert.doesNotMatch(html, /"@type":"FAQPage"/);
 });
 
-test('Ridgeline roofing demo builds, is noindex, and is linked from homepage and extras', () => {
+test('Ridgeline roofing demo builds, is noindex, and is linked from homepage and websites', () => {
   const demo = read('demo/ridgeworks/index.html');
   assert.match(demo, /Ridgeline/);
   assert.match(demo, /name="robots" content="noindex, nofollow"/);
@@ -68,30 +69,33 @@ test('Ridgeline roofing demo builds, is noindex, and is linked from homepage and
   const home = read('index.html');
   assert.match(home, /\/demo\/ridgeworks\//);
   assert.match(demo, /github\.com\/inodepi\/ridgeworks-ai-receptionist/);
-  const extras = read('extras/index.html');
-  assert.match(extras, /\/demo\/ridgeworks\//);
+  const websites = read('websites/index.html');
+  assert.match(websites, /\/demo\/ridgeworks\//);
   assert.ok(existsSync(new URL('../dist/websites/ridgeworks.jpg', import.meta.url)), 'preview card exists');
 });
 
-test('homepage carries the umbrella identity, pricing ladder, and other-systems note', () => {
+test('homepage is a portfolio with no sales funnel or extras', () => {
   const html = read('index.html');
-  assert.match(html, /automation systems &amp; websites for home services/i);
-  for (const needle of ['id="pricing"', '$599', '$399', 'from $1,200', '$1,799', 'I do other systems too', 'Founding-client price', '#work']) {
+  for (const needle of ['id="work"', 'id="about"', 'id="contact"', 'zcal.info/ApicTNfU3q7JZiNPLAa8']) {
     assert.ok(html.includes(needle), `homepage includes ${needle}`);
   }
-  assert.ok(!html.includes('/roofers/'), 'no roofers links remain');
-  assert.ok(!existsSync(new URL('../dist/roofers/index.html', import.meta.url)), 'roofers page is gone');
+  assert.match(html, /calendar\.zoho\.com\/zc\/view\/slot-booking\//, 'Zoho booking embed is present');
+  for (const gone of ['id="pricing"', '$599', '$399', '$1,799', 'fit-questions', 'extras/', 'cal.com', 'Cal.com']) {
+    assert.ok(!html.includes(gone), `homepage excludes ${gone}`);
+  }
 });
 
-test('homepage showcases only the two live proof cards', () => {
+test('homepage showcases the selected case studies', () => {
   const html = read('index.html');
-  for (const id of ['voice-receptionist', 'websites-that-catch-the-lead']) {
+  for (const id of ['voice-receptionist', 'websites-that-catch-the-lead', 'ai-lead-enrichment', 'lead-intake', 'dead-lead-retrieval', 'ar-invoice-reminder-agent']) {
     assert.ok(html.includes(`node/${id}`), `card ${id} present`);
   }
-  for (const id of ['ai-lead-enrichment', 'lead-intake', 'dead-lead-retrieval', 'ar-invoice-reminder-agent']) {
-    assert.ok(!html.includes(`node/${id}`), `old card ${id} removed`);
+});
+
+test('removed extras and sales pages are not built', () => {
+  for (const page of ['extras', 'fit-questions', 'omnichannel-receptionist', 'adblock-island', 'tippy-card-monte', 'happyfone-webui', 'roofers']) {
+    assert.ok(!existsSync(new URL(`../dist/${page}/index.html`, import.meta.url)), `${page} page is gone`);
   }
-  assert.ok(html.indexOf('node/voice-receptionist') < html.indexOf('node/websites-that-catch-the-lead'));
 });
 
 test('privacy page exists and demo page has its own social card + canonical', () => {

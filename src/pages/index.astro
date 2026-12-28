@@ -3,8 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import SpeedToLead from '../components/SpeedToLead.astro';
 import FeaturedRepos from '../components/FeaturedRepos.astro';
-import Pricing from '../components/Pricing.astro';
-import HomeFaq from '../components/HomeFaq.astro';
+import About from '../components/About.astro';
 import Process from '../components/Process.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
@@ -16,29 +15,28 @@ const jsonLd = [
     '@type': 'ProfessionalService',
     '@id': 'https://inodepi.dev/#organization',
     name: 'inodepi',
-    alternateName: 'inodepi — automation systems & websites for home services — and more',
+    alternateName: 'inodepi — automation systems & websites',
     url: 'https://inodepi.dev/',
     logo: 'https://inodepi.dev/favicon.svg',
     image: 'https://inodepi.dev/og.png',
     description:
-      'Automation systems and websites for home services — and more: quote follow-up, an AI receptionist that emails a summary and ballpark quote, lead intake, dormant-lead revival and invoice reminders.',
+      'Portfolio of Christian John Vallejos — automation systems and websites: AI receptionists, lead intake, follow-up and invoice workflows, and fast sites that feed them.',
     email: siteConfig.email,
     founder: {
       '@type': 'Person',
       name: siteConfig.founderName,
-      jobTitle: 'automation systems & websites for home services',
+      jobTitle: 'automation systems & websites',
     },
     areaServed: 'Worldwide',
     knowsAbout: [
-      'home service automation',
-      'old quote follow-up',
-      'AI receptionists',
-      'missed call text-back',
-      'lead intake',
-      'invoice reminders',
-      'n8n',
       'workflow automation',
-      'websites for home services',
+      'n8n',
+      'AI receptionists',
+      'lead intake',
+      'lead enrichment',
+      'invoice reminders',
+      'web development',
+      'Astro',
     ],
     sameAs: [siteConfig.githubUrl],
   },
@@ -46,17 +44,15 @@ const jsonLd = [
 ---
 
 <Base
-  title="inodepi — automation systems & websites for home services"
-  description="Automation systems and websites for home services — and more. Quote follow-up, an AI receptionist that emails a summary + quote, lead intake and reminders."
+  title="inodepi — automation systems & websites"
+  description="Portfolio of Christian John Vallejos — automation systems and websites: AI receptionists, lead intake, follow-up and invoice workflows."
   jsonLd={jsonLd}
 >
   <Hero />
-  <SpeedToLead />
-
-  <Pricing />
-  <HomeFaq />
   <FeaturedRepos />
+  <SpeedToLead />
   <Process />
+  <About />
   <Contact />
 
   <Footer slot="footer" />

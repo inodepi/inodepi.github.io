@@ -3,7 +3,6 @@ import '../styles/global.css';
 import { siteConfig } from '../data/projects';
 import BrandMark from '../components/BrandMark.astro';
 import PiGlyph from '../components/PiGlyph.astro';
-import IntakeFab from '../components/IntakeFab.astro';
 
 interface Props {
   title: string;
@@ -17,7 +16,7 @@ interface Props {
 
 const { title, description, jsonLd, noindex = false, ogImage: ogImagePath } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const hasContact = ['/', '/extras/'].includes(Astro.url.pathname);
+const hasContact = Astro.url.pathname === '/';
 const contactHref = hasContact ? '#contact' : `${base}#contact`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(ogImagePath ?? `${base}og.png`, Astro.site).href;
@@ -54,7 +53,7 @@ const ogImage = new URL(ogImagePath ?? `${base}og.png`, Astro.site).href;
     <meta name="theme-color" content="#0c1727" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)" />
     <script is:inline>
-      // Keep the key and colours in sync with IntakeFab.astro's theme block.
+      // Keep the key and colours in sync with the theme toggle.
       (function () {
         try {
           var theme = localStorage.getItem('inodepi-theme');
@@ -80,8 +79,9 @@ const ogImage = new URL(ogImagePath ?? `${base}og.png`, Astro.site).href;
         </a>
         <nav class="header-nav" aria-label="Primary">
           <a href={`${base}#work`}>Work</a>
+          <a href={`${base}websites/`}>Websites</a>
           <a href={`${base}#process`}>Process</a>
-          <a href={`${base}extras/#websites`}>Websites</a>
+          <a href={`${base}#about`}>About</a>
           <a href={contactHref}>Contact</a>
         </nav>
         <button
@@ -114,8 +114,6 @@ const ogImage = new URL(ogImagePath ?? `${base}og.png`, Astro.site).href;
     </main>
 
     <slot name="footer" />
-
-    <IntakeFab />
 
     <script is:inline>
       (function () {
