@@ -61,7 +61,7 @@ export const siteConfig: SiteConfig = {
   name: 'inodepi',
   role: 'Automation systems & websites for home services — and more',
   founderName: 'Christian John Vallejos',
-  email: 'kristiandyanbusiness@gmail.com',
+  email: 'christian@inodepi.com',
   whatsappUrl: 'https://wa.me/639386042425',
   calendarUrl: 'https://cal.com/christian-john-vallejos-adws8d/discovery',
   calendarEventTypeId: 7623308,
