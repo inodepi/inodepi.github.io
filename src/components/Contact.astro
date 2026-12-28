@@ -268,11 +268,23 @@ import { siteConfig } from '../data/projects';
     };
 
     const errorMessage = (payload, fallback) => {
-      if (!payload) return fallback;
-      if (typeof payload.error === 'string') return payload.error;
-      if (payload.error && typeof payload.error.message === 'string') return payload.error.message;
-      if (typeof payload.message === 'string') return payload.message;
-      return fallback;
+      const code = payload && payload.error && typeof payload.error === 'object' ? payload.error.code : null;
+      let raw = '';
+      if (payload) {
+        if (typeof payload.error === 'string') raw = payload.error;
+        else if (payload.error && typeof payload.error.message === 'string') raw = payload.error.message;
+        else if (typeof payload.message === 'string') raw = payload.message;
+      }
+      if (raw === 'ORGANIZER_CANNOT_BOOK' || code === 118) {
+        return "This email is the organizer's own Zoho account — use a different email to book.";
+      }
+      if (/OTP/i.test(raw) && !/SENT/i.test(raw)) {
+        return 'That verification code is incorrect or expired. Request a new code and try again.';
+      }
+      if (raw && /^[A-Z0-9_]+$/.test(raw)) {
+        return 'Booking failed (' + raw.replace(/_/g, ' ').toLowerCase() + '). Try again or use the booking page link below.';
+      }
+      return raw || fallback;
     };
 
     const fetchRange = async () => {
