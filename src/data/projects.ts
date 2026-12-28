@@ -41,7 +41,7 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: 'inodepi',
-  role: 'Automation systems & websites — workflows, voice and follow-up',
+  role: 'AI receptionist, websites & follow-up for home-service businesses',
   founderName: 'Christian John Vallejos',
   email: 'christian@inodepi.dev',
   bookingUrl: 'https://zcal.info/ApicTNfU3q7JZiNPLAa8',

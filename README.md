@@ -1,7 +1,8 @@
 # inodepi
 
-Portfolio site for Christian John Vallejos — automation systems & websites. Built with Astro,
-Tailwind CSS, and GitHub Pages (static output).
+Portfolio site for Christian John Vallejos — AI receptionist, websites and follow-up systems for
+home-service businesses (roofing, HVAC, remodeling). Built with Astro, Tailwind CSS, and GitHub
+Pages (static output).
 
 Live site: https://inodepi.dev
 

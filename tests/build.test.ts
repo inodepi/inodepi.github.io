@@ -81,6 +81,7 @@ test('homepage is a portfolio with no sales funnel or extras', () => {
   }
   assert.match(html, /data-booking-id/, 'themed Zoho booking widget is present');
   assert.match(html, /n8n-production-a6b8e1f9\.up\.railway\.app\/webhook\/inodepi-zoho-booking/, 'booking proxy URL is present');
+  assert.match(html, /AI receptionist \+ follow-up systems for home-service businesses/, 'niche hero is present');
   for (const gone of ['id="pricing"', '$599', '$399', '$1,799', 'fit-questions', 'extras/', 'cal.com', 'Cal.com']) {
     assert.ok(!html.includes(gone), `homepage excludes ${gone}`);
   }
