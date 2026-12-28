@@ -3,7 +3,7 @@
 Portfolio and client-acquisition site for inodepi — automation systems & websites for home
 services (and more). Built with Astro, Tailwind CSS, and GitHub Pages (static output).
 
-Live site: https://inodepi.github.io
+Live site: https://inodepi.dev
 
 ![inodepi homepage preview](./public/og.png)
 
@@ -29,7 +29,7 @@ npm test
 
 ## Deploy
 
-1. **Pages URL** — `site` is set to `https://inodepi.github.io` and the site is served
+1. **Pages URL** — `site` is set to `https://inodepi.dev` and the site is served
    from the domain root (no `base` path).
 2. **Pages source** — repository Settings → Pages → Source: **GitHub Actions**.
 3. The workflow in `.github/workflows/deploy.yml` builds and deploys on every push to `main`.
@@ -102,7 +102,7 @@ carries an Auto / Light / Dark theme button; the choice is saved in `localStorag
 - `public/robots.txt` points crawlers at the sitemap.
 - Every page has a canonical URL, OG/Twitter meta, a 1200×630 social card (`public/og.png`)
   and JSON-LD (`ProfessionalService` on home, `CreativeWork` + breadcrumbs on the build pages).
-- After deploying, submit `https://inodepi.github.io/sitemap-index.xml` in Google Search
+- After deploying, submit `https://inodepi.dev/sitemap-index.xml` in Google Search
   Console (URL-prefix property; verify with the HTML file or meta tag Google provides).
 
 ## Brand

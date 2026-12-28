@@ -31,17 +31,17 @@ const jsonLd = [
     name: 'AR Invoice Reminder',
     description:
       'A daily n8n workflow that reads a client and invoice tracker, computes days past due, writes and sends a tone-matched payment reminder with OpenAI, logs the follow-up and pings Discord.',
-    url: 'https://inodepi.github.io/ar-invoice-reminder/',
-    author: { '@type': 'Person', name: 'Christian John Vallejos', url: 'https://inodepi.github.io/' },
+    url: 'https://inodepi.dev/ar-invoice-reminder/',
+    author: { '@type': 'Person', name: 'Christian John Vallejos', url: 'https://inodepi.dev/' },
     keywords: 'n8n, OpenAI, Google Sheets, Gmail, Discord, accounts receivable',
-    isPartOf: { '@type': 'WebSite', name: 'inodepi', url: 'https://inodepi.github.io/' },
+    isPartOf: { '@type': 'WebSite', name: 'inodepi', url: 'https://inodepi.dev/' },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://inodepi.github.io/' },
-      { '@type': 'ListItem', position: 2, name: 'AR Invoice Reminder', item: 'https://inodepi.github.io/ar-invoice-reminder/' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://inodepi.dev/' },
+      { '@type': 'ListItem', position: 2, name: 'AR Invoice Reminder', item: 'https://inodepi.dev/ar-invoice-reminder/' },
     ],
   },
 ];
@@ -68,7 +68,7 @@ const guardrails = [
   stack={['n8n', 'OpenAI', 'Google Sheets', 'Gmail', 'Discord']}
   links={[
     { label: 'Repository', href: 'https://github.com/inodepi/ar-invoice-reminder-agent', external: true },
-    { label: 'Interactive demo', href: 'https://inodepi.github.io/ar-invoice-reminder-agent/', external: true },
+    { label: 'Interactive demo', href: 'https://inodepi.dev/ar-invoice-reminder-agent/', external: true },
   ]}
   category="Automations · finance ops"
   ctaTitle="Stop chasing invoices."

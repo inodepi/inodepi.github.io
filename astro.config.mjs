@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // User Pages site, served from the domain root.
-const SITE = process.env.SITE_URL ?? 'https://inodepi.github.io';
+const SITE = process.env.SITE_URL ?? 'https://inodepi.dev';
 const BUILD_DATE = new Date().toISOString();
 
 /** Build pages get their own priority and, where they have a film, a video entry. */

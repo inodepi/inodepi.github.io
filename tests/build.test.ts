@@ -31,7 +31,7 @@ test('build pages embed a video and a caption track', () => {
 test('sitemap lists the five builds and excludes demo pages', () => {
   const xml = read('sitemap-0.xml');
   for (const path of ['/lead-intake/', '/lead-enrichment/', '/dead-lead-retrieval/', '/ar-invoice-reminder/', '/extras/']) {
-    assert.ok(xml.includes(`https://inodepi.github.io${path}`), `sitemap includes ${path}`);
+    assert.ok(xml.includes(`https://inodepi.dev${path}`), `sitemap includes ${path}`);
   }
   assert.doesNotMatch(xml, /\/demo\//, 'demo pages are excluded');
 });
@@ -97,6 +97,6 @@ test('homepage showcases only the two live proof cards', () => {
 test('privacy page exists and demo page has its own social card + canonical', () => {
   assert.match(read('privacy/index.html'), /What I collect and why/);
   const demo = read('demo/ridgeworks/index.html');
-  assert.match(demo, /rel="canonical" href="https:\/\/inodepi\.github\.io\/demo\/ridgeworks\/"/);
-  assert.match(demo, /property="og:image" content="https:\/\/inodepi\.github\.io\/demo\/ridgeworks\/og\.jpg"/);
+  assert.match(demo, /rel="canonical" href="https:\/\/inodepi\.dev\/demo\/ridgeworks\/"/);
+  assert.match(demo, /property="og:image" content="https:\/\/inodepi\.dev\/demo\/ridgeworks\/og\.jpg"/);
 });

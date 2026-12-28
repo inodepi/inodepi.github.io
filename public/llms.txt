@@ -4,7 +4,7 @@
 
 ## Flagships
 
-- **Speed-to-Lead AI receptionist** — answers inbound calls, qualifies the roof issue, captures an email, emails a summary + ballpark quote seconds after hangup, and books the inspection. Live demo: [Ridgeline Roof Works](https://inodepi.github.io/demo/ridgeworks/) — interactive site, an in-browser AI test call, a 2:57 walkthrough recording, and a summary + ballpark quote emailed after the call. Stack on GitHub: https://github.com/inodepi/ridgeworks-ai-receptionist
+- **Speed-to-Lead AI receptionist** — answers inbound calls, qualifies the roof issue, captures an email, emails a summary + ballpark quote seconds after hangup, and books the inspection. Live demo: [Ridgeline Roof Works](https://inodepi.dev/demo/ridgeworks/) — interactive site, an in-browser AI test call, a 2:57 walkthrough recording, and a summary + ballpark quote emailed after the call. Stack on GitHub: https://github.com/inodepi/ridgeworks-ai-receptionist
 - **Old-quote follow-up pilot** — up to 100 old quotes chased from the inbox you already use on day 2, 5 and 10, until they book or say no. $599 total: $299.50 upfront via PayPal, $299.50 after replies; second half waived if zero replies in 14 days. Live in 5 days.
 
 ## Pricing (homepage #pricing)
@@ -17,15 +17,15 @@
 
 ## Systems
 
-- [AI Lead Enrichment](https://inodepi.github.io/lead-enrichment/): three n8n workflows that enrich each lead from its own website, send 25 researched emails a day at 09:30 in the prospect's timezone, and follow up four times until someone replies.
-- [Lead Intake](https://inodepi.github.io/lead-intake/): a five-field intake that writes a row to a Google Sheet, posts a Discord alert and emails the lead a signed confirmation. Live on this site.
-- [Dead Lead Retrieval](https://inodepi.github.io/dead-lead-retrieval/): a daily n8n run that reopens dormant leads with context-aware check-ins, flips the row to Sent, pings Discord and marks replies as Replied.
-- [AR Invoice Reminder](https://inodepi.github.io/ar-invoice-reminder/): a daily n8n run that computes days overdue, sends a tone-matched reminder, logs the follow-up and pings Discord.
-- [AI Voice Receptionist](https://inodepi.github.io/voice-receptionist/): Retell answers calls, qualifies the lead and spells the email back; n8n emails the call summary and ballpark quote seconds after hangup. Live demo at [Ridgeline Roof Works](https://inodepi.github.io/demo/ridgeworks/).
+- [AI Lead Enrichment](https://inodepi.dev/lead-enrichment/): three n8n workflows that enrich each lead from its own website, send 25 researched emails a day at 09:30 in the prospect's timezone, and follow up four times until someone replies.
+- [Lead Intake](https://inodepi.dev/lead-intake/): a five-field intake that writes a row to a Google Sheet, posts a Discord alert and emails the lead a signed confirmation. Live on this site.
+- [Dead Lead Retrieval](https://inodepi.dev/dead-lead-retrieval/): a daily n8n run that reopens dormant leads with context-aware check-ins, flips the row to Sent, pings Discord and marks replies as Replied.
+- [AR Invoice Reminder](https://inodepi.dev/ar-invoice-reminder/): a daily n8n run that computes days overdue, sends a tone-matched reminder, logs the follow-up and pings Discord.
+- [AI Voice Receptionist](https://inodepi.dev/voice-receptionist/): Retell answers calls, qualifies the lead and spells the email back; n8n emails the call summary and ballpark quote seconds after hangup. Live demo at [Ridgeline Roof Works](https://inodepi.dev/demo/ridgeworks/).
 
 ## Extras
 
-- [Extras](https://inodepi.github.io/extras/): agent skills for Claude Code, Cursor and Codex, demo websites, and side projects.
+- [Extras](https://inodepi.dev/extras/): agent skills for Claude Code, Cursor and Codex, demo websites, and side projects.
 
 ## How it works
 
@@ -43,6 +43,6 @@
 ## Notes
 
 - Stack: n8n, Retell, Google Sheets, Gmail, Discord, OpenAI-compatible models, Astro.
-- The site is https://inodepi.github.io. Sitemap: https://inodepi.github.io/sitemap-index.xml.
+- The site is https://inodepi.dev. Sitemap: https://inodepi.dev/sitemap-index.xml.
 - Demo pages under /demo/ are fictional concept builds and are marked noindex.
 - `/roofers/` was removed; the old-quote offer now lives on the homepage `#pricing`.

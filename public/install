@@ -1,7 +1,7 @@
 #!/bin/sh
 # inodepi dotfiles bootstrap.
 #
-#   curl -fsSL https://inodepi.github.io/install | sh
+#   curl -fsSL https://inodepi.dev/install | sh
 #
 # Clones (or updates) the dotfiles repo, then hands off to install.sh.
 # Env overrides:
