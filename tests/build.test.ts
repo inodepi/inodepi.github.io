@@ -79,7 +79,8 @@ test('homepage is a portfolio with no sales funnel or extras', () => {
   for (const needle of ['id="work"', 'id="about"', 'id="contact"', 'zcal.info/ApicTNfU3q7JZiNPLAa8']) {
     assert.ok(html.includes(needle), `homepage includes ${needle}`);
   }
-  assert.match(html, /calendar\.zoho\.com\/zc\/view\/slot-booking\//, 'Zoho booking embed is present');
+  assert.match(html, /data-booking-id/, 'themed Zoho booking widget is present');
+  assert.match(html, /n8n-production-a6b8e1f9\.up\.railway\.app\/webhook\/inodepi-zoho-booking/, 'booking proxy URL is present');
   for (const gone of ['id="pricing"', '$599', '$399', '$1,799', 'fit-questions', 'extras/', 'cal.com', 'Cal.com']) {
     assert.ok(!html.includes(gone), `homepage excludes ${gone}`);
   }

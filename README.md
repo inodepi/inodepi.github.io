@@ -52,15 +52,20 @@ cleanup. Old links to them return 404.
 
 ## Booking and contact
 
-The contact section embeds the Zoho Calendar appointment booking page in an iframe. Both URLs
-live in `src/data/projects.ts`:
+The contact section renders the availability calendar and booking flow in the site's own
+dark/light theme, backed by Zoho Calendar's public appointment-booking API. Three values in
+`src/data/projects.ts` drive it:
 
 - `siteConfig.bookingUrl` — public Zoho booking link (`https://zcal.info/...`) used for buttons
-  and the new-tab fallback.
-- `siteConfig.bookingEmbedUrl` — the calendar.zoho.com booking view loaded in the iframe (the
-  short link redirects with `X-Frame-Options: SAMEORIGIN`, so the final URL is embedded directly).
+  and the fallback link.
+- `siteConfig.bookingId` — the public booking-page token from the Zoho booking link.
+- `siteConfig.bookingProxyUrl` — n8n webhook (`inodepi-zoho-booking`) that proxies `details`,
+  `slots`, `otp` and `book` calls to `calendar.zoho.com/zcal/public/slotBooking` with CORS
+  headers (Zoho's API does not send `Access-Control-Allow-Origin`). Workflow: **inodepi — Zoho
+  Booking Proxy** in the Railway n8n instance.
 
-Cal.com is no longer used anywhere on the site.
+The booking page itself stays in Zoho Calendar; details such as duration, availability, title
+and OTP email are edited there. Cal.com is no longer used anywhere on the site.
 
 ## Live n8n workflows
 

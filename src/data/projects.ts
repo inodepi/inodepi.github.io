@@ -33,7 +33,8 @@ export interface SiteConfig {
   founderName: string;
   email: string;
   bookingUrl: string;
-  bookingEmbedUrl: string;
+  bookingId: string;
+  bookingProxyUrl: string;
   githubUrl: string;
   responseTime: string;
 }
@@ -44,8 +45,8 @@ export const siteConfig: SiteConfig = {
   founderName: 'Christian John Vallejos',
   email: 'christian@inodepi.dev',
   bookingUrl: 'https://zcal.info/ApicTNfU3q7JZiNPLAa8',
-  bookingEmbedUrl:
-    'https://calendar.zoho.com/zc/view/slot-booking/0801123c3450bef25bb3e49560f127280000dbb4ffa6eeedec0fc377f45f7a088bbaf31d3c33dc6a7447d1b9661b3bd4001eaaa17268e22aaaf6472bbc181792',
+  bookingId: '0801123c3450bef25bb3e49560f127280000dbb4ffa6eeedec0fc377f45f7a088bbaf31d3c33dc6a7447d1b9661b3bd4001eaaa17268e22aaaf6472bbc181792',
+  bookingProxyUrl: 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/inodepi-zoho-booking',
   githubUrl: 'https://github.com/inodepi',
   responseTime: 'Replies within one business day',
 };

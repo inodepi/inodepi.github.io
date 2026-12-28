@@ -49,12 +49,16 @@ test('dead Plausible analytics calls are removed from source', () => {
   assert.deepEqual(offenders, []);
 });
 
-test('contact uses Zoho Calendar booking instead of Cal.com', () => {
+test('contact uses the themed Zoho Calendar booking widget instead of Cal.com', () => {
   const source = read(join(src, 'components/Contact.astro'));
-  assert.match(source, /bookingEmbedUrl/);
-  assert.match(source, /<iframe/);
+  assert.match(source, /bookingId/);
+  assert.match(source, /data-booking/);
+  assert.match(source, /data-proxy-url/);
+  assert.doesNotMatch(source, /<iframe/);
   assert.doesNotMatch(source, /cal\.com/i);
-  assert.doesNotMatch(read(join(src, 'data/projects.ts')), /cal\.com/i);
+  const config = read(join(src, 'data/projects.ts'));
+  assert.match(config, /bookingProxyUrl/);
+  assert.doesNotMatch(config, /cal\.com/i);
 });
 
 test('Ridgeworks follow-up copy no longer mentions a $599 pilot', () => {

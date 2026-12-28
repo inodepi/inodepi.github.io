@@ -39,27 +39,604 @@ import { siteConfig } from '../data/projects';
       </dl>
     </div>
 
-    <div class="booking-panel">
-      <div class="booking-head">
-        <strong>Book a 15-minute call</strong>
-        <span>Times shown in your time zone · handled by Zoho Calendar</span>
+    <div class="booking-col">
+      <div
+        class="booking"
+        data-booking
+        data-booking-id={siteConfig.bookingId}
+        data-proxy-url={siteConfig.bookingProxyUrl}
+        data-booking-url={siteConfig.bookingUrl}
+      >
+        <div class="booking-head">
+          <div>
+            <strong data-booking-title>15-minute call</strong>
+            <span>Times shown in your time zone</span>
+          </div>
+          <div class="booking-nav" data-booking-nav>
+            <button type="button" data-booking-prev aria-label="Previous week">←</button>
+            <span class="booking-range" data-booking-range>—</span>
+            <button type="button" data-booking-next aria-label="Next week">→</button>
+          </div>
+        </div>
+
+        <div data-booking-calendar>
+          <div class="booking-grid">
+            <div class="booking-weekdays" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="booking-days" data-booking-grid role="group" aria-label="Pick a call date"></div>
+          </div>
+
+          <div class="booking-times" data-booking-times aria-live="polite">
+            <p class="booking-empty">Loading availability…</p>
+          </div>
+        </div>
+
+        <form class="booking-form" data-booking-form hidden>
+          <div class="booking-form-head">
+            <strong data-booking-slot-label>Selected slot</strong>
+            <button type="button" class="booking-change" data-booking-change>Change</button>
+          </div>
+          <label class="booking-field">
+            <span>Name*</span>
+            <input type="text" name="name" required maxlength="255" autocomplete="name" data-booking-name />
+          </label>
+          <label class="booking-field">
+            <span>Email*</span>
+            <input type="email" name="email" required maxlength="255" autocomplete="email" data-booking-email />
+          </label>
+          <button type="submit" class="booking-submit" data-booking-send>Send verification code</button>
+          <p class="booking-feedback" data-booking-feedback role="status" aria-live="polite"></p>
+        </form>
+
+        <form class="booking-form" data-booking-otp-form hidden>
+          <div class="booking-form-head">
+            <strong>Check your email</strong>
+            <button type="button" class="booking-change" data-booking-change>Change</button>
+          </div>
+          <p class="booking-hint">
+            Enter the code Zoho Calendar emailed to <span data-booking-email-echo></span>.
+          </p>
+          <label class="booking-field">
+            <span>Verification code*</span>
+            <input
+              type="text"
+              name="otp"
+              required
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="8"
+              data-booking-otp
+            />
+          </label>
+          <button type="submit" class="booking-submit" data-booking-confirm>Confirm booking</button>
+          <button type="button" class="booking-linkbtn" data-booking-resend>Send a new code</button>
+          <p class="booking-feedback" data-booking-otp-feedback role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="booking-done" data-booking-done hidden>
+          <strong>You're booked.</strong>
+          <p class="booking-done-body" data-booking-done-body>
+            Your 15-minute call is confirmed. Check your email for the calendar invite.
+          </p>
+          <a
+            class="booking-done-link"
+            href={siteConfig.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Book another time
+          </a>
+        </div>
+
+        <p class="booking-note">
+          Bookings are handled by Zoho Calendar. Or
+          <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer">open the full booking page</a>.
+        </p>
+
+        <noscript>
+          <p class="booking-note">
+            <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer">Open the booking calendar</a>
+            to pick a time.
+          </p>
+        </noscript>
       </div>
-      <iframe
-        class="booking-frame"
-        src={siteConfig.bookingEmbedUrl}
-        title="Book a 15-minute call with Christian John Vallejos"
-        loading="lazy"
-        allow="fullscreen"
-      ></iframe>
-      <p class="booking-note">
-        Prefer a new tab?
-        <a href={siteConfig.bookingUrl} target="_blank" rel="noopener noreferrer"
-          >Open the booking page</a
-        >.
-      </p>
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    const root = document.querySelector('[data-booking]');
+    if (!root) return;
+
+    const bookingId = root.getAttribute('data-booking-id') || '';
+    const proxyUrl = root.getAttribute('data-proxy-url') || '';
+    const bookingUrl = root.getAttribute('data-booking-url') || '';
+
+    const grid = root.querySelector('[data-booking-grid]');
+    const rangeEl = root.querySelector('[data-booking-range]');
+    const timesEl = root.querySelector('[data-booking-times]');
+    const prevBtn = root.querySelector('[data-booking-prev]');
+    const nextBtn = root.querySelector('[data-booking-next]');
+    const nav = root.querySelector('[data-booking-nav]');
+    const calendarEl = root.querySelector('[data-booking-calendar]');
+    const formEl = root.querySelector('[data-booking-form]');
+    const otpFormEl = root.querySelector('[data-booking-otp-form]');
+    const doneEl = root.querySelector('[data-booking-done]');
+    const doneBody = root.querySelector('[data-booking-done-body]');
+    const titleEl = root.querySelector('[data-booking-title]');
+    const slotLabel = root.querySelector('[data-booking-slot-label]');
+    const nameInput = root.querySelector('[data-booking-name]');
+    const emailInput = root.querySelector('[data-booking-email]');
+    const otpInput = root.querySelector('[data-booking-otp]');
+    const emailEcho = root.querySelector('[data-booking-email-echo]');
+    const feedback = root.querySelector('[data-booking-feedback]');
+    const otpFeedback = root.querySelector('[data-booking-otp-feedback]');
+    const sendBtn = root.querySelector('[data-booking-send]');
+    const confirmBtn = root.querySelector('[data-booking-confirm]');
+    const resendBtn = root.querySelector('[data-booking-resend]');
+
+    if (!grid || !rangeEl || !timesEl || !bookingId || !proxyUrl) return;
+
+    const dayFmt = new Intl.DateTimeFormat(undefined, {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    });
+    const rangeFmt = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
+    const timeFmt = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+    const pad = (n) => String(n).padStart(2, '0');
+    const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    const stamp = (d) => iso(d).replace(/-/g, '') + 'T000000';
+    const stampEnd = (d) => iso(d).replace(/-/g, '') + 'T235959';
+
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Manila';
+    let duration = 15;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const weekStart = new Date(today);
+    weekStart.setDate(today.getDate() - today.getDay());
+
+    let pageStart = new Date(weekStart);
+    let selectedDay = null;
+    let selectedSlot = null;
+    let loading = false;
+    let failed = false;
+    let appointmentData = null;
+    let otpEmail = '';
+
+    /** date key -> sorted "HH:mm" strings, already in the visitor's timezone. */
+    const slotsByDay = new Map();
+    const fetchedRanges = new Set();
+
+    const addDays = (d, n) => {
+      const next = new Date(d);
+      next.setDate(next.getDate() + n);
+      return next;
+    };
+
+    const wallStamp = (dateKey, time, addMinutes) => {
+      const y = Number(dateKey.slice(0, 4));
+      const m = Number(dateKey.slice(5, 7));
+      const d = Number(dateKey.slice(8, 10));
+      const hh = Number(time.slice(0, 2));
+      const mm = Number(time.slice(3, 5));
+      const dt = new Date(Date.UTC(y, m - 1, d, hh, mm + (addMinutes || 0)));
+      return (
+        String(dt.getUTCFullYear()) +
+        pad(dt.getUTCMonth() + 1) +
+        pad(dt.getUTCDate()) +
+        'T' +
+        pad(dt.getUTCHours()) +
+        pad(dt.getUTCMinutes()) +
+        '00'
+      );
+    };
+
+    const api = async (action, fields) => {
+      const body = new URLSearchParams(Object.assign({ action, id: bookingId }, fields || {}));
+      const res = await fetch(proxyUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body,
+      });
+      const text = await res.text();
+      let payload;
+      try {
+        payload = JSON.parse(text);
+      } catch (error) {
+        throw new Error('Unexpected response from booking service.');
+      }
+      if (typeof payload === 'string') {
+        try {
+          payload = JSON.parse(payload);
+        } catch (error) {}
+      }
+      if (payload && typeof payload.data === 'string') {
+        try {
+          payload = JSON.parse(payload.data);
+        } catch (error) {}
+      }
+      if (!res.ok) {
+        throw new Error(
+          (payload && (payload.message || payload.error)) || 'Booking request failed.'
+        );
+      }
+      return payload;
+    };
+
+    const errorMessage = (payload, fallback) => {
+      if (!payload) return fallback;
+      if (typeof payload.error === 'string') return payload.error;
+      if (payload.error && typeof payload.error.message === 'string') return payload.error.message;
+      if (typeof payload.message === 'string') return payload.message;
+      return fallback;
+    };
+
+    const fetchRange = async () => {
+      const key = iso(pageStart);
+      if (fetchedRanges.has(key)) return;
+      const res = await api('slots', {
+        startDate: stamp(pageStart),
+        endDate: stampEnd(addDays(pageStart, 13)),
+        timezone: timezone,
+      });
+      if (!res || !res.slots) throw new Error('Slots missing');
+      const endKey = iso(addDays(pageStart, 13));
+      const now = new Date();
+      const todayKey = iso(now);
+      Object.keys(res.slots).forEach((day) => {
+        if (day < todayKey || day > endKey) return;
+        const list = res.slots[day];
+        if (!Array.isArray(list)) return;
+        const upcoming = list.filter((time) => {
+          if (day > todayKey) return true;
+          const when = new Date(day + 'T' + time + ':00');
+          return !Number.isNaN(when.getTime()) && when.getTime() > now.getTime();
+        });
+        if (upcoming.length) slotsByDay.set(day, upcoming.slice().sort());
+      });
+      fetchedRanges.add(key);
+    };
+
+    const setFeedback = (el, message) => {
+      if (el) el.textContent = message || '';
+    };
+
+    const showCalendar = () => {
+      selectedSlot = null;
+      if (calendarEl) calendarEl.hidden = false;
+      if (nav) nav.hidden = false;
+      if (formEl) formEl.hidden = true;
+      if (otpFormEl) otpFormEl.hidden = true;
+      if (doneEl) doneEl.hidden = true;
+      setFeedback(feedback, '');
+      setFeedback(otpFeedback, '');
+      render();
+    };
+
+    const showForm = (dateKey, time) => {
+      selectedSlot = { date: dateKey, time: time };
+      const when = new Date(dateKey + 'T' + time + ':00');
+      slotLabel.textContent = dayFmt.format(when) + ' · ' + timeFmt.format(when);
+      if (calendarEl) calendarEl.hidden = true;
+      if (nav) nav.hidden = true;
+      if (formEl) formEl.hidden = false;
+      if (otpFormEl) otpFormEl.hidden = true;
+      if (doneEl) doneEl.hidden = true;
+      setFeedback(feedback, '');
+      setFeedback(otpFeedback, '');
+      if (nameInput) nameInput.focus({ preventScroll: true });
+    };
+
+    const showOtp = (email) => {
+      otpEmail = email;
+      if (emailEcho) emailEcho.textContent = email;
+      if (formEl) formEl.hidden = true;
+      if (otpFormEl) otpFormEl.hidden = false;
+      setFeedback(otpFeedback, '');
+      if (otpInput) {
+        otpInput.value = '';
+        otpInput.focus({ preventScroll: true });
+      }
+    };
+
+    const showDone = () => {
+      if (calendarEl) calendarEl.hidden = true;
+      if (nav) nav.hidden = true;
+      if (formEl) formEl.hidden = true;
+      if (otpFormEl) otpFormEl.hidden = true;
+      if (doneEl) doneEl.hidden = false;
+      if (doneBody && selectedSlot) {
+        const when = new Date(selectedSlot.date + 'T' + selectedSlot.time + ':00');
+        doneBody.textContent =
+          'Your call is confirmed for ' +
+          dayFmt.format(when) +
+          ' at ' +
+          timeFmt.format(when) +
+          '. Check your email for confirmation.';
+      }
+    };
+
+    const renderTimes = () => {
+      timesEl.innerHTML = '';
+      if (loading) {
+        const p = document.createElement('p');
+        p.className = 'booking-empty';
+        p.textContent = 'Loading availability…';
+        timesEl.append(p);
+        return;
+      }
+      if (failed) {
+        const p = document.createElement('p');
+        p.className = 'booking-empty';
+        p.append('Live availability is unavailable right now. ');
+        const link = document.createElement('a');
+        link.href = bookingUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Open the booking page';
+        p.append(link, '.');
+        timesEl.append(p);
+        return;
+      }
+      if (!selectedDay) {
+        const p = document.createElement('p');
+        p.className = 'booking-empty';
+        p.textContent = 'No open days in this range. Try the next week.';
+        timesEl.append(p);
+        return;
+      }
+
+      const slots = slotsByDay.get(selectedDay) || [];
+      if (!slots.length) {
+        const p = document.createElement('p');
+        p.className = 'booking-empty';
+        p.textContent = 'No open slots that day. Try another date.';
+        timesEl.append(p);
+        return;
+      }
+
+      const label = document.createElement('p');
+      label.className = 'booking-times-label';
+      label.textContent =
+        dayFmt.format(new Date(selectedDay + 'T00:00:00')) + ' · pick a time';
+      timesEl.append(label);
+
+      const list = document.createElement('div');
+      list.className = 'booking-slots';
+      slots.forEach((slotTime) => {
+        const when = new Date(selectedDay + 'T' + slotTime + ':00');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'booking-slot';
+        button.textContent = timeFmt.format(when);
+        button.addEventListener('click', () => showForm(selectedDay, slotTime));
+        list.append(button);
+      });
+      timesEl.append(list);
+    };
+
+    const render = () => {
+      if (loading || failed) {
+        if (rangeEl) {
+          const start = pageStart;
+          const end = addDays(start, 13);
+          rangeEl.textContent = rangeFmt.format(start) + ' – ' + rangeFmt.format(end);
+        }
+      } else {
+        const start = pageStart;
+        const end = addDays(start, 13);
+        rangeEl.textContent = rangeFmt.format(start) + ' – ' + rangeFmt.format(end);
+      }
+      if (prevBtn) prevBtn.disabled = pageStart.getTime() <= weekStart.getTime();
+      if (grid) {
+        grid.innerHTML = '';
+        if (selectedDay && !slotsByDay.has(selectedDay)) selectedDay = null;
+
+        if (!selectedDay && !loading && !failed) {
+          const todayKey = iso(today);
+          for (let i = 0; i < 14; i += 1) {
+            const key = iso(addDays(pageStart, i));
+            if (key >= todayKey && (slotsByDay.get(key) || []).length > 0) {
+              selectedDay = key;
+              break;
+            }
+          }
+        }
+
+        for (let i = 0; i < 14; i += 1) {
+          const date = addDays(pageStart, i);
+          const key = iso(date);
+          const hasSlots = (slotsByDay.get(key) || []).length > 0;
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'booking-day';
+          button.textContent = String(date.getDate());
+          button.dataset.date = key;
+          button.setAttribute('aria-label', dayFmt.format(date));
+          button.setAttribute('aria-pressed', key === selectedDay ? 'true' : 'false');
+          if (date < today || (!hasSlots && !loading)) button.disabled = true;
+          if (loading) button.classList.add('is-loading');
+          if (date.getTime() === today.getTime()) button.classList.add('is-today');
+          if (hasSlots) button.classList.add('has-slots');
+          if (key === selectedDay) button.classList.add('is-selected');
+          button.addEventListener('click', () => {
+            selectedDay = key;
+            render();
+          });
+          grid.append(button);
+        }
+      }
+      renderTimes();
+    };
+
+    const load = async () => {
+      loading = true;
+      failed = false;
+      selectedDay = null;
+      render();
+      try {
+        await fetchRange();
+      } catch (error) {
+        failed = true;
+      } finally {
+        loading = false;
+        render();
+      }
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (pageStart.getTime() <= weekStart.getTime()) return;
+        pageStart = addDays(pageStart, -7);
+        selectedDay = null;
+        load();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        pageStart = addDays(pageStart, 7);
+        selectedDay = null;
+        load();
+      });
+    }
+
+    root.querySelectorAll('[data-booking-change]').forEach((btn) => {
+      btn.addEventListener('click', showCalendar);
+    });
+
+    const resetBusy = () => {
+      if (sendBtn) sendBtn.disabled = false;
+      if (confirmBtn) confirmBtn.disabled = false;
+      if (resendBtn) resendBtn.disabled = false;
+    };
+
+    if (formEl) {
+      formEl.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const name = (nameInput && nameInput.value || '').trim();
+        const email = (emailInput && emailInput.value || '').trim();
+        if (!name) {
+          setFeedback(feedback, 'Please enter your name.');
+          if (nameInput) nameInput.focus();
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setFeedback(feedback, 'Please enter a valid email address.');
+          if (emailInput) emailInput.focus();
+          return;
+        }
+        if (!selectedSlot) return;
+        appointmentData = {
+          title: name,
+          dateandtime: {
+            timezone: timezone,
+            start: wallStamp(selectedSlot.date, selectedSlot.time, 0),
+            end: wallStamp(selectedSlot.date, selectedSlot.time, duration),
+          },
+          email: email,
+        };
+        setFeedback(feedback, 'Sending code…');
+        if (sendBtn) sendBtn.disabled = true;
+        try {
+          const res = await api('otp', { appointmentData: JSON.stringify(appointmentData) });
+          if (res && res.otpSent === true) {
+            showOtp(email);
+          } else if (res && (res.status === 'ERROR' || res.error)) {
+            setFeedback(feedback, errorMessage(res, 'Could not send the code. Please try again.'));
+          } else if (res && res.status === 'SUCCESS') {
+            showOtp(email);
+          } else {
+            setFeedback(feedback, 'Could not send the code. Please try again.');
+          }
+        } catch (error) {
+          setFeedback(
+            feedback,
+            (error && error.message) ||
+              'Could not send the code. Use the booking page link below.'
+          );
+        } finally {
+          resetBusy();
+        }
+      });
+    }
+
+    if (otpFormEl) {
+      otpFormEl.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const otp = (otpInput && otpInput.value || '').trim();
+        if (!otp) {
+          setFeedback(otpFeedback, 'Enter the code from your email.');
+          if (otpInput) otpInput.focus();
+          return;
+        }
+        if (!appointmentData) return;
+        setFeedback(otpFeedback, 'Confirming…');
+        if (confirmBtn) confirmBtn.disabled = true;
+        try {
+          const res = await api('book', {
+            appointmentData: JSON.stringify(appointmentData),
+            otp: otp,
+          });
+          if (res && (res.status === 'ERROR' || res.error)) {
+            setFeedback(
+              otpFeedback,
+              errorMessage(res, 'That code did not work. Check it and try again.')
+            );
+          } else {
+            showDone();
+          }
+        } catch (error) {
+          setFeedback(
+            otpFeedback,
+            (error && error.message) || 'Could not confirm the booking. Try again.'
+          );
+        } finally {
+          resetBusy();
+        }
+      });
+    }
+
+    if (resendBtn) {
+      resendBtn.addEventListener('click', async () => {
+        if (!appointmentData) return;
+        setFeedback(otpFeedback, 'Sending a new code…');
+        resendBtn.disabled = true;
+        try {
+          const res = await api('otp', { appointmentData: JSON.stringify(appointmentData) });
+          if (res && res.otpSent === true) {
+            setFeedback(otpFeedback, 'New code sent. Check your email.');
+          } else if (res && (res.status === 'ERROR' || res.error)) {
+            setFeedback(otpFeedback, errorMessage(res, 'Could not resend the code.'));
+          } else if (res && res.status === 'SUCCESS') {
+            setFeedback(otpFeedback, 'New code sent. Check your email.');
+          } else {
+            setFeedback(otpFeedback, 'Could not resend the code.');
+          }
+        } catch (error) {
+          setFeedback(otpFeedback, (error && error.message) || 'Could not resend the code.');
+        } finally {
+          resetBusy();
+        }
+      });
+    }
+
+    // Fetch details for the real slot duration; never block availability on it.
+    api('details', {})
+      .then((details) => {
+        if (details && Number(details.slotDuration) > 0) {
+          duration = Number(details.slotDuration);
+          if (titleEl) titleEl.textContent = duration + '-minute call';
+        }
+      })
+      .catch(() => {});
+
+    load();
+  })();
+</script>
 
 <style>
   .contact-grid {
@@ -133,48 +710,391 @@ import { siteConfig } from '../data/projects';
     border-bottom-color: currentColor;
   }
 
-  .booking-panel {
+  .booking-col {
     display: grid;
-    gap: 0.75rem;
-    padding: 1rem;
+    gap: 1.75rem;
+    align-items: start;
+  }
+</style>
+
+<style is:global>
+  /* Themed two-week availability calendar and booking flow. */
+  .booking {
+    background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 8px;
-    background: #ffffff;
-    color: #1b2230;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .booking [hidden] {
+    display: none !important;
   }
 
   .booking-head {
-    display: grid;
-    gap: 0.15rem;
-    padding: 0.25rem 0.25rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding: 0.9rem 1.15rem;
+    background: var(--panel-raised);
+    border-bottom: 1px solid var(--line);
   }
 
   .booking-head strong {
-    font-size: 1rem;
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 620;
+    letter-spacing: -0.015em;
   }
 
   .booking-head span {
-    color: #5a6475;
-    font-size: 0.8rem;
+    display: block;
+    margin-top: 0.1rem;
+    color: var(--ink-dim);
+    font-size: 0.75rem;
   }
 
-  .booking-frame {
-    display: block;
-    width: 100%;
-    height: 680px;
+  .booking-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .booking-nav button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .booking-nav button:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .booking-nav button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .booking-range {
+    min-width: 8.75rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .booking-grid {
+    padding: 0.9rem 1.15rem 0.6rem;
+  }
+
+  .booking-weekdays,
+  .booking-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.3rem;
+  }
+
+  .booking-weekdays {
+    margin-bottom: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-dim);
+    text-align: center;
+  }
+
+  .booking-day {
+    display: grid;
+    place-items: center;
+    height: 2.55rem;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .booking-day:hover:not(:disabled) {
+    border-color: var(--line-strong);
+    background: var(--panel-raised);
+  }
+
+  .booking-day:disabled {
+    color: var(--ink-dim);
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .booking-day.has-slots {
+    border-color: var(--line);
+    background: var(--panel-raised);
+  }
+
+  .booking-day.is-loading {
+    opacity: 0.45;
+  }
+
+  .booking-day.is-today {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    color: var(--accent);
+  }
+
+  .booking-day.is-selected {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .booking-times {
+    border-top: 1px solid var(--line);
+    padding: 0.75rem 1.15rem 0.85rem;
+  }
+
+  .booking-empty {
+    margin: 0;
+    color: var(--ink-dim);
+    font-size: 0.8125rem;
+  }
+
+  .booking-empty a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .booking-times-label {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
+    color: var(--ink-soft);
+  }
+
+  .booking-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    max-height: 7.5rem;
+    overflow-y: auto;
+  }
+
+  .booking-slot {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel-raised);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      border-color 140ms ease,
+      color 140ms ease,
+      background-color 140ms ease;
+  }
+
+  .booking-slot:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .booking-form {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1rem 1.15rem 1.15rem;
+  }
+
+  .booking-form-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .booking-form-head strong {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 620;
+    letter-spacing: -0.01em;
+  }
+
+  .booking-change,
+  .booking-linkbtn {
     border: 0;
-    border-radius: 4px;
-    background: #ffffff;
+    background: none;
+    padding: 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .booking-field {
+    display: grid;
+    gap: 0.3rem;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+
+  .booking-field input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel-raised);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9rem;
+  }
+
+  .booking-field input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+
+  .booking-submit {
+    justify-self: start;
+    min-height: 2.85rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .booking-submit:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .booking-hint,
+  .booking-feedback {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .booking-feedback:empty {
+    display: none;
+  }
+
+  .booking-done {
+    display: grid;
+    gap: 0.55rem;
+    justify-items: start;
+    padding: 1.35rem 1.15rem 1.5rem;
+    border-top: 1px solid var(--line);
+    background: var(--panel-raised);
+  }
+
+  .booking-done strong {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 620;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    max-width: 26ch;
+  }
+
+  .booking-done-body {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    max-width: 44ch;
+  }
+
+  .booking-done-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    margin-top: 0.25rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-decoration: none;
+    transition:
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .booking-done-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
   .booking-note {
     margin: 0;
-    padding: 0 0.25rem;
-    color: #5a6475;
-    font-size: 0.8rem;
+    padding: 0.55rem 1.15rem 0.75rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-dim);
+    font-size: 0.75rem;
   }
 
   .booking-note a {
-    color: #1b2230;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .booking-note a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .booking-weekdays,
+    .booking-days {
+      gap: 0.25rem;
+    }
+
+    .booking-day {
+      height: 2.75rem;
+      font-size: 0.8125rem;
+    }
+
+    .booking-range {
+      min-width: 7.75rem;
+      font-size: 0.75rem;
+    }
   }
 </style>
