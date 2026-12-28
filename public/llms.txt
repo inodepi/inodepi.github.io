@@ -36,7 +36,7 @@
 ## Contact
 
 - Founder: Christian John Vallejos
-- Email: christian@inodepi.com
+- Email: christian@inodepi.dev
 - Discovery call: https://cal.com/christian-john-vallejos-adws8d/discovery
 - GitHub: https://github.com/inodepi
 
