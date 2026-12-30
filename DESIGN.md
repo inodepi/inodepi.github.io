@@ -5,9 +5,9 @@ page with five fictional demo builds under `/demo/`.
 
 ## Product truth
 
-inodepi is the one-person practice of **Christian John Vallejos**: AI receptionist, websites
-and follow-up systems for home-service businesses — roofing, HVAC, plumbing and remodeling.
-A solo practitioner's portfolio.
+inodepi is the one-person practice of **Christian John Vallejos**: AI receptionist and
+follow-up systems for local service businesses, on whatever website and tools they already
+use. A solo practitioner's portfolio.
 
 The homepage runs Hero → Selected work (`#work`) → Speed-to-Lead proof recording → Process →
 About (`#about`) → Contact (`#contact`). There is no pricing, FAQ, lead form, extras page or

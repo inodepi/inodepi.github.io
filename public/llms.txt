@@ -1,10 +1,10 @@
 # inodepi
 
-> Portfolio of Christian John Vallejos — AI receptionist, websites and follow-up systems for home-service businesses. Roofing, HVAC, plumbing and remodeling companies: missed calls answered, quotes chased, leads captured. Solo builder; nine years in high-volume operations.
+> Portfolio of Christian John Vallejos — AI receptionist and follow-up systems for local service businesses. Missed calls answered, quotes chased, dormant leads revived — on whatever website and tools you already use. Solo builder; nine years in high-volume operations.
 
 ## About
 
-Christian John Vallejos is the solo builder behind inodepi. He builds the website, AI receptionist and n8n follow-up workflows that close operational loops for home-service businesses — answering missed calls, capturing and enriching leads, chasing dormant leads and overdue invoices. Everything runs in your accounts and you own the build.
+Christian John Vallejos is the solo builder behind inodepi. He builds the AI receptionist and n8n follow-up workflows that close operational loops for local service businesses — answering missed calls, capturing and enriching leads, chasing dormant leads and overdue invoices. Everything runs in your accounts and you own the build.
 
 Typical stack: n8n, Retell, Google Sheets, Gmail, Discord, OpenAI-compatible models, Astro.
 

@@ -41,7 +41,7 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: 'inodepi',
-  role: 'AI receptionist, websites & follow-up for home-service businesses',
+  role: 'AI receptionist & follow-up systems for local service businesses',
   founderName: 'Christian John Vallejos',
   email: 'christian@inodepi.dev',
   bookingUrl: 'https://zcal.info/ApicTNfU3q7JZiNPLAa8',
@@ -52,6 +52,30 @@ export const siteConfig: SiteConfig = {
 };
 
 export const automationRepos: AutomationRepo[] = [
+  {
+    id: 'voice-receptionist',
+    title: 'AI Voice Receptionist',
+    problem: 'Missed calls and after-hours voicemails go to the next contractor.',
+    stack: ['Retell', 'n8n', 'Gmail', 'Google Sheets'],
+    summary:
+      'Retell answers, qualifies one question at a time and spells the caller’s email back letter by letter. n8n emails the call summary and ballpark quote seconds after hangup. Talk to it in your browser on the Ridgeworks demo.',
+    repoUrl: '/voice-receptionist/',
+    linkLabel: 'View the case study',
+    featured: true,
+    hue: 'teal',
+  },
+  {
+    id: 'websites-that-catch-the-lead',
+    title: 'Websites that catch the lead',
+    problem: 'A quote request that lands in a slow inbox goes to whoever replies first.',
+    stack: ['Astro', 'Quote form', 'Retell', 'n8n'],
+    summary:
+      'A fast roofing site with a quote-request form, roof inspector, ballpark estimator and a live AI receptionist — built to catch the lead and hand it straight to the workflow.',
+    repoUrl: '/demo/ridgeworks/',
+    linkLabel: 'See the live demo',
+    featured: true,
+    hue: 'amber',
+  },
   {
     id: 'ai-lead-enrichment',
     title: 'AI Lead Enrichment',
@@ -97,30 +121,6 @@ export const automationRepos: AutomationRepo[] = [
       'A daily n8n run computes days overdue, sends a tone-matched reminder signed from your inbox, writes the follow-up back to the row and pings Discord with the client, invoice and amount.',
     repoUrl: '/ar-invoice-reminder/',
     linkLabel: 'View the case study',
-    featured: true,
-    hue: 'amber',
-  },
-  {
-    id: 'voice-receptionist',
-    title: 'AI Voice Receptionist',
-    problem: 'Missed calls and after-hours voicemails go to the next contractor.',
-    stack: ['Retell', 'n8n', 'Gmail', 'Google Sheets'],
-    summary:
-      'Retell answers, qualifies one question at a time and spells the caller’s email back letter by letter. n8n emails the call summary and ballpark quote seconds after hangup. Talk to it in your browser on the Ridgeworks demo.',
-    repoUrl: '/voice-receptionist/',
-    linkLabel: 'View the case study',
-    featured: true,
-    hue: 'teal',
-  },
-  {
-    id: 'websites-that-catch-the-lead',
-    title: 'Websites that catch the lead',
-    problem: 'A quote request that lands in a slow inbox goes to whoever replies first.',
-    stack: ['Astro', 'Quote form', 'Retell', 'n8n'],
-    summary:
-      'A fast roofing site with a quote-request form, roof inspector, ballpark estimator and a live AI receptionist — built to catch the lead and hand it straight to the workflow.',
-    repoUrl: '/demo/ridgeworks/',
-    linkLabel: 'See the live demo',
     featured: true,
     hue: 'amber',
   },
