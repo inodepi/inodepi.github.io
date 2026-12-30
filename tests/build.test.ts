@@ -17,6 +17,7 @@ const PAGES = [
   ['quote-follow-up/index.html', 'Quote follow-up'],
   ['guides/missed-calls-cost/index.html', 'What missed calls cost'],
   ['guides/quote-follow-up-sequence/index.html', 'quote follow-up sequence'],
+  ['fit-questions/index.html', 'Fit questions'],
 ] as const;
 
 for (const [file, needle] of PAGES) {
@@ -65,6 +66,13 @@ test('SEO solution and guide pages carry schema and appear in the sitemap', () =
   }
 });
 
+test('fit questions page embeds the Google Form', () => {
+  const html = read('fit-questions/index.html');
+  assert.match(html, /docs\.google\.com\/forms\/d\/e\/1FAIpQLSepXaH62h_0Wv-Y3aOTNb9Ma2vVJIGqd9Voc9zROz0pBMe3Bg\/viewform\?embedded=true/);
+  assert.match(html, /<iframe/);
+  assert.match(read('sitemap-0.xml'), /https:\/\/inodepi\.dev\/fit-questions\//);
+});
+
 test('llms.txt exists and names the builds', () => {
   const file = new URL('../dist/llms.txt', import.meta.url);
   assert.ok(existsSync(file), 'llms.txt is published');
@@ -100,12 +108,13 @@ test('homepage is a portfolio with no sales funnel or extras', () => {
   for (const needle of ['id="work"', 'id="about"', 'id="contact"', 'zcal.info/ApicTNfU3q7JZiNPLAa8']) {
     assert.ok(html.includes(needle), `homepage includes ${needle}`);
   }
+  assert.match(html, /href="\/fit-questions\/"/, 'homepage links to fit questions');
   assert.match(html, /data-booking-id/, 'themed Zoho booking widget is present');
   assert.match(html, /n8n-production-a6b8e1f9\.up\.railway\.app\/webhook\/inodepi-zoho-booking/, 'booking proxy URL is present');
   assert.match(html, /AI receptionist \+ follow-up systems for local service businesses/, 'positioning hero is present');
   assert.match(html, /href="\/demo\/ridgeworks\/#call"[^>]*>Talk to the AI receptionist/, 'hero links straight to the live AI receptionist');
   assert.ok(html.indexOf('node/voice-receptionist') < html.indexOf('node/ai-lead-enrichment'), 'voice receptionist card sits first');
-  for (const gone of ['id="pricing"', '$599', '$399', '$1,799', 'fit-questions', 'extras/', 'cal.com', 'Cal.com']) {
+  for (const gone of ['id="pricing"', '$599', '$399', '$1,799', 'extras/', 'cal.com', 'Cal.com']) {
     assert.ok(!html.includes(gone), `homepage excludes ${gone}`);
   }
 });
@@ -118,7 +127,7 @@ test('homepage showcases the selected case studies', () => {
 });
 
 test('removed extras and sales pages are not built', () => {
-  for (const page of ['extras', 'fit-questions', 'omnichannel-receptionist', 'adblock-island', 'tippy-card-monte', 'happyfone-webui', 'roofers']) {
+  for (const page of ['extras', 'omnichannel-receptionist', 'adblock-island', 'tippy-card-monte', 'happyfone-webui', 'roofers']) {
     assert.ok(!existsSync(new URL(`../dist/${page}/index.html`, import.meta.url)), `${page} page is gone`);
   }
 });

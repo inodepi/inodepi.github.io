@@ -46,12 +46,13 @@ npm test
 - **Guides** — `/guides/missed-calls-cost/`, `/guides/quote-follow-up-sequence/`.
 - **Websites** — `/websites/` lists the five concept website builds; each demo lives under
   `/demo/<slug>/` and is `noindex`.
+- **Fit questions** — `/fit-questions/` embeds a Google Form for project qualification.
 - **Privacy** — `/privacy/` covers the demo form, live AI call and Zoho Calendar booking.
 - **404** — custom not-found page.
 
-The old `/extras/` page (agent skills, side projects, games), pricing, FAQ, fit-questions,
-floating intake form and retired omnichannel receptionist page were removed in the portfolio
-cleanup. Old links to them return 404.
+The old `/extras/` page (agent skills, side projects, games), pricing, FAQ, floating intake
+form and retired omnichannel receptionist page were removed in the portfolio cleanup. Old
+links to them return 404; fit questions now live as a Google Form on `/fit-questions/`.
 
 ## Booking and contact
 

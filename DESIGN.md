@@ -12,7 +12,7 @@ use. A solo practitioner's portfolio.
 The homepage runs Hero → Selected work (`#work`) → Speed-to-Lead proof recording → Process →
 About (`#about`) → Contact (`#contact`). There is no pricing, FAQ, lead form, extras page or
 agent-skill section: the portfolio shows selected work, explains how the builds are made, and
-points to email and the Zoho Calendar booking widget. Founder: Christian John Vallejos.
+points to email, the Zoho Calendar booking widget and a Google Form for fit questions. Founder: Christian John Vallejos.
 Say: "I · node · Pi".
 
 The homepage features the case-study cards (the live AI receptionist, the roofing website demo
