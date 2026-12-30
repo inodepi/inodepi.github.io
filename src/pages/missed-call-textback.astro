@@ -1,0 +1,82 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Missed-call text-back for contractors',
+  serviceType: 'Missed-call text-back',
+  description:
+    'Automatic text-back when a call goes unanswered: reply in seconds, collect the job details and alert your team, built with n8n and your existing phone number.',
+  url: 'https://inodepi.dev/missed-call-textback/',
+  provider: {
+    '@type': 'ProfessionalService',
+    name: 'inodepi',
+    url: 'https://inodepi.dev/',
+    founder: { '@type': 'Person', name: 'Christian John Vallejos' },
+  },
+  areaServed: 'Worldwide',
+};
+---
+
+<ContentPage
+  title="Missed-Call Text-Back for Contractors | inodepi"
+  description="When a call goes unanswered, text the caller back in seconds, collect the job details and alert your team. Built with n8n and your existing phone number."
+  kicker="Missed-call text-back"
+  heading="Missed-call text-back for contractors"
+  lede="When a call rings out, the caller gets a text back in seconds — not a voicemail they'll ignore. Collect the job details, alert your team and keep the lead before they call the next contractor."
+  jsonLd={jsonLd}
+>
+  <a slot="actions" class="btn btn-primary" href="/#contact">Book a 15-min call</a>
+  <a slot="actions" class="btn btn-secondary" href="/ai-receptionist/">Or let AI answer the call</a>
+
+  <h2>What happens when a call is missed</h2>
+  <ol>
+    <li><strong>Instant text back.</strong> The caller receives a short SMS from your business: who you are, that you missed them, and one question about the job.</li>
+    <li><strong>Details captured.</strong> Their reply lands in a structured row — name, number, address, job type, photos if useful — in your Google Sheet or CRM.</li>
+    <li><strong>Team alerted.</strong> You get a notification with everything they said, so someone can call back with context instead of starting cold.</li>
+  </ol>
+
+  <h2>Why it works</h2>
+  <p>
+    Most people who call a local business and hit voicemail don't leave a message — they call
+    the next company. A text back keeps the conversation open while you are on a job, and gives
+    you a record of the lead even when you can't pick up.
+  </p>
+
+  <h2>How it's built</h2>
+  <ul>
+    <li>An n8n workflow listens for your missed-call events from your phone provider (Twilio or your VoIP line).</li>
+    <li>It sends the text-back, listens for the reply, and parses the details into your sheet.</li>
+    <li>You can add an AI receptionist on top: answer the call live, or text back when it rings out.</li>
+  </ul>
+
+  <h2>Prefer a voice answer?</h2>
+  <p>
+    If you'd rather the call be answered than texted back, see
+    <a href="/ai-receptionist/">AI receptionist for local service businesses</a> — and
+    <a href="/demo/ridgeworks/#call">try the live receptionist in your browser</a>.
+  </p>
+
+  <h2>Related systems</h2>
+  <ul>
+    <li><a href="/lead-intake/">Lead Intake</a> — turn form submissions into a sheet row, team alert and confirmation email.</li>
+    <li><a href="/quote-follow-up/">Quote Follow-Up</a> — keep chasing the quotes that go quiet.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <div class="cp-faq">
+    <div>
+      <h3>Do I need a new phone number?</h3>
+      <p>Not always. If your provider (Twilio, a VoIP line or a compatible phone system) exposes missed-call events or call forwarding, we can wire the text-back to it.</p>
+    </div>
+    <div>
+      <h3>What if the caller replies with a photo or voice note?</h3>
+      <p>Text replies are captured; links or photos can be forwarded to your team channel or saved with the lead row depending on the setup.</p>
+    </div>
+    <div>
+      <h3>Can it text back after hours only?</h3>
+      <p>Yes — the workflow can run all day, or only outside your opening hours, or only when a call rings out without an answer.</p>
+    </div>
+  </div>
+</ContentPage>

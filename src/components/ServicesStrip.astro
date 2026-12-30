@@ -1,0 +1,128 @@
+---
+const services = [
+  {
+    href: '/ai-receptionist/',
+    title: 'AI receptionist',
+    line: 'Answers missed and after-hours calls, qualifies the caller and emails a summary + quote.',
+  },
+  {
+    href: '/missed-call-textback/',
+    title: 'Missed-call text-back',
+    line: 'Texts back in seconds when a call rings out and captures the job details.',
+  },
+  {
+    href: '/quote-follow-up/',
+    title: 'Quote follow-up',
+    line: 'Chases open quotes on day 2, 5 and 10 from your own inbox, and stops on reply.',
+  },
+];
+---
+
+<section class="section services-strip" id="services">
+  <div class="container">
+    <div class="section-head">
+      <p class="ss-kicker">Services</p>
+      <h2>Fix the leak after the form.</h2>
+      <p class="section-lede">
+        Three focused builds for local service businesses — each running in your own accounts.
+      </p>
+    </div>
+
+    <ul class="ss-grid">
+      {services.map((service) => (
+        <li class="ss-card">
+          <a href={service.href}>
+            <h3>{service.title}</h3>
+            <p>{service.line}</p>
+            <span class="ss-more">Learn more →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="ss-guides">
+      Guides: <a href="/guides/missed-calls-cost/">what missed calls cost</a> ·
+      <a href="/guides/quote-follow-up-sequence/">a 3-message quote follow-up sequence</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .ss-kicker {
+    width: fit-content;
+    margin: 0 0 0.75rem;
+    padding: 0.32rem 0.7rem 0.32rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .ss-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ss-card a {
+    display: grid;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      border-color 160ms ease,
+      transform 180ms ease;
+  }
+
+  .ss-card a:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .ss-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 620;
+    letter-spacing: -0.01em;
+  }
+
+  .ss-card p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .ss-more {
+    margin-top: auto;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .ss-guides {
+    margin: 1.25rem 0 0;
+    color: var(--ink-dim);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .ss-guides a {
+    color: var(--ink-soft);
+    text-underline-offset: 3px;
+  }
+
+  .ss-guides a:hover {
+    color: var(--accent);
+  }
+</style>

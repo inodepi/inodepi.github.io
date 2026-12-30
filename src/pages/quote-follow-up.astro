@@ -1,0 +1,94 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Quote follow-up automation',
+  serviceType: 'Quote follow-up automation',
+  description:
+    'A follow-up sequence that chases open quotes from your own inbox on day 2, 5 and 10 and stops the moment the customer replies. Built with n8n and Gmail.',
+  url: 'https://inodepi.dev/quote-follow-up/',
+  provider: {
+    '@type': 'ProfessionalService',
+    name: 'inodepi',
+    url: 'https://inodepi.dev/',
+    founder: { '@type': 'Person', name: 'Christian John Vallejos' },
+  },
+  areaServed: 'Worldwide',
+};
+---
+
+<ContentPage
+  title="Quote Follow-Up Automation for Contractors | inodepi"
+  description="Chase open quotes automatically from your own inbox on day 2, 5 and 10 — stopping the moment the customer replies. Built with n8n and Gmail."
+  kicker="Quote follow-up"
+  heading="Quote follow-up automation that stops quotes going cold"
+  lede="Most quotes don't lose to price — they lose to silence. A follow-up sequence from your own inbox chases every open quote on day 2, 5 and 10, and stops the moment someone replies."
+  jsonLd={jsonLd}
+>
+  <a slot="actions" class="btn btn-primary" href="/demo/ridgeworks/#followup">See the follow-up flow</a>
+  <a slot="actions" class="btn btn-secondary" href="/#contact">Book a 15-min call</a>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Reads your quote or lead list from a Google Sheet or CSV.</li>
+    <li>Sends the first follow-up on day 2 from your own Gmail inbox, so it stays in the same thread.</li>
+    <li>Follows up again on day 5 and day 10 with shorter, softer notes.</li>
+    <li>Stops the sequence the moment the customer replies — no awkward double messages.</li>
+    <li>Alerts your team in Discord or Telegram when someone replies or books.</li>
+  </ul>
+
+  <h2>What the customer sees</h2>
+  <p>
+    Three short emails in the same thread, signed by you — not a marketing blast. Each one asks
+    one easy question and gives the customer a simple way to say no. The
+    <a href="/demo/ridgeworks/#followup">Ridgeworks follow-up section</a> shows a sample thread.
+  </p>
+
+  <h2>Why it works</h2>
+  <p>
+    A quote that goes quiet usually isn't a no — it's a "not yet" buried under other work. A
+    consistent three-touch follow-up keeps you in the conversation without needing to remember
+    who to chase. For leads that went fully dormant, see
+    <a href="/dead-lead-retrieval/">Dead Lead Retrieval</a>.
+  </p>
+
+  <div class="cp-box">
+    <p>
+      Want the exact copy? Read
+      <a href="/guides/quote-follow-up-sequence/">the 3-message quote follow-up sequence</a>.
+    </p>
+  </div>
+
+  <h2>How it's built</h2>
+  <ol>
+    <li>n8n runs on a schedule and checks which quotes are due.</li>
+    <li>Gmail sends the follow-up in the original thread.</li>
+    <li>Gmail's reply detection stops the sequence and updates your sheet.</li>
+    <li>Everything runs in your Google account and n8n instance; you own the workflow and data.</li>
+  </ol>
+
+  <h2>Related systems</h2>
+  <ul>
+    <li><a href="/ai-receptionist/">AI receptionist</a> — answer the calls that start the quote in the first place.</li>
+    <li><a href="/dead-lead-retrieval/">Dead Lead Retrieval</a> — revive leads that went cold months ago.</li>
+    <li><a href="/lead-intake/">Lead Intake</a> — capture the request and confirm it before the quote goes out.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <div class="cp-faq">
+    <div>
+      <h3>Will it send from my email address?</h3>
+      <p>Yes — the sequence runs from your own Gmail account, so replies land in the same inbox you already use.</p>
+    </div>
+    <div>
+      <h3>What if the customer already replied?</h3>
+      <p>The workflow checks the thread before sending; a reply stops the remaining follow-ups and marks the row Replied.</p>
+    </div>
+    <div>
+      <h3>Can I edit the messages?</h3>
+      <p>Yes. The sequence copy lives in one place in the workflow and can be changed to match your tone and trade.</p>
+    </div>
+  </div>
+</ContentPage>

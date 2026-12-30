@@ -1,0 +1,95 @@
+---
+import ContentPage from '../../components/ContentPage.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'What missed calls cost a local service business',
+  description:
+    'A simple framework for working out what unanswered calls cost a local service business, using your own missed-call count, close rate and average job value.',
+  datePublished: '2026-12-30',
+  dateModified: '2026-12-30',
+  author: { '@type': 'Person', name: 'Christian John Vallejos', url: 'https://inodepi.dev/' },
+  publisher: { '@type': 'Organization', name: 'inodepi', url: 'https://inodepi.dev/' },
+  mainEntityOfPage: 'https://inodepi.dev/guides/missed-calls-cost/',
+};
+---
+
+<ContentPage
+  title="What Missed Calls Cost a Local Service Business | inodepi"
+  description="Work out what unanswered calls cost your local service business with your own missed-call count, close rate and average job value."
+  kicker="Guide"
+  heading="What missed calls cost a local service business"
+  lede="No one can tell you your exact number, but the math is simple enough to do yourself — with your counts and your assumptions."
+  jsonLd={jsonLd}
+>
+  <p>
+    Missed calls don't show up on an invoice, which is why they're easy to ignore. But every
+    unanswered call is a quote you never got to send. Here's a simple way to size the leak
+    with your own numbers.
+  </p>
+
+  <h2>The formula</h2>
+  <p>Use your own figures in this calculation:</p>
+  <table class="cp-table">
+    <thead>
+      <tr><th>Input</th><th>Where to get it</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Missed calls per week</td><td>Your phone or VoIP call log</td></tr>
+      <tr><td>Would-book rate</td><td>Of the missed callers, how many would have booked if someone answered? Estimate conservatively.</td></tr>
+      <tr><td>Average job value</td><td>Your average invoice or booked job</td></tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Missed calls/week × would-book rate × average job value = revenue at risk per
+    week.</strong> Multiply by the number of working weeks you want to look at.
+  </p>
+
+  <h2>An illustrative example</h2>
+  <p>
+    These numbers are sample assumptions for a small service business — swap in your own:
+  </p>
+  <div class="cp-box">
+    <p>
+      5 missed calls a week × 30% would have booked = 1.5 jobs a week.<br />
+      1.5 jobs × $1,200 average job = <strong>$1,800 a week at risk</strong>.<br />
+      Over 48 working weeks: about <strong>$86,400 a year</strong>.
+    </p>
+  </div>
+  <p>
+    Even if only one in ten missed callers would have booked, the same inputs still leave
+    roughly $28,800 a year on the table. The point isn't the exact figure — it's whether your
+    own inputs make the leak worth fixing.
+  </p>
+
+  <h2>Where missed calls come from</h2>
+  <ul>
+    <li><strong>On a job:</strong> your hands are busy and the phone rings out.</li>
+    <li><strong>After hours:</strong> evening and weekend callers rarely leave a voicemail.</li>
+    <li><strong>Overflow:</strong> two calls at once means one goes to voicemail.</li>
+  </ul>
+
+  <h2>Two ways to stop the leak</h2>
+  <ul>
+    <li>
+      <a href="/ai-receptionist/">AI receptionist</a> — answers the call, qualifies the caller,
+      offers slots and emails a summary plus ballpark quote.
+    </li>
+    <li>
+      <a href="/missed-call-textback/">Missed-call text-back</a> — if the call rings out, text
+      the caller back immediately and capture the job details.
+    </li>
+  </ul>
+  <p>
+    You can also <a href="/demo/ridgeworks/#call">try the AI receptionist in your browser</a> and
+    see what a caller experiences.
+  </p>
+
+  <h2>What this guide does not claim</h2>
+  <p>
+    This is arithmetic, not a guarantee. It doesn't assume every missed call is a lost job —
+    the would-book rate exists to account for that. Use your own call log and a conservative
+    estimate; if the result still matters to you, the leak is worth fixing.
+  </p>
+</ContentPage>

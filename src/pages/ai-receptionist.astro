@@ -1,0 +1,101 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI receptionist for local service businesses',
+  serviceType: 'AI receptionist',
+  description:
+    'An AI voice receptionist that answers missed and after-hours calls, qualifies the caller, offers appointment slots and emails a call summary and ballpark quote seconds after hangup.',
+  url: 'https://inodepi.dev/ai-receptionist/',
+  provider: {
+    '@type': 'ProfessionalService',
+    name: 'inodepi',
+    url: 'https://inodepi.dev/',
+    founder: { '@type': 'Person', name: 'Christian John Vallejos' },
+  },
+  areaServed: 'Worldwide',
+};
+---
+
+<ContentPage
+  title="AI Receptionist for Local Service Businesses | inodepi"
+  description="An AI receptionist that answers missed and after-hours calls, qualifies the caller and emails a summary + ballpark quote seconds after hangup."
+  kicker="AI receptionist"
+  heading="An AI receptionist for local service businesses"
+  lede="Answer missed and after-hours calls, qualify the caller and send a summary plus ballpark quote seconds after hangup — built with Retell and n8n in your accounts."
+  jsonLd={jsonLd}
+>
+  <a slot="actions" class="btn btn-primary" href="/demo/ridgeworks/#call">Talk to the AI receptionist</a>
+  <a slot="actions" class="btn btn-secondary" href="/voice-receptionist/">Read the case study</a>
+
+  <h2>What it does</h2>
+  <p>
+    When a call isn't answered — after hours, on a job, or while the front desk is busy — the
+    call goes to voicemail and the customer calls the next name on the list. An AI receptionist
+    answers instead, in your business's name, and handles the first conversation:
+  </p>
+  <ul>
+    <li>Answers calls 24/7 in a natural voice, one question at a time.</li>
+    <li>Qualifies the caller: name, number, email, location and what they need.</li>
+    <li>Reads the email address back letter by letter so it's right the first time.</li>
+    <li>Offers appointment windows that fit your calendar.</li>
+    <li>Emails the caller a summary and ballpark quote seconds after hangup.</li>
+    <li>Logs the structured details to your Google Sheet or CRM and alerts the team.</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Retell voice agent</strong> takes the call and runs your qualification script.</li>
+    <li><strong>n8n</strong> receives the call summary, formats it, emails the caller and owner, and writes the row to your sheet.</li>
+    <li>Everything runs in your own accounts — Retell, n8n, Gmail, Google Sheets — so you own the build and the data.</li>
+  </ol>
+  <p>
+    The demo on this site — Ridgeworks — is configured for a fictional roofing company, Ridgeline Roof Works.
+    A real build swaps in your trade, services, service area, questions and pricing rules.
+  </p>
+
+  <h2>When it pays off</h2>
+  <p>
+    The businesses that see the fastest return are the ones missing calls they never see: after
+    hours, during jobs, or on lunch breaks. See
+    <a href="/guides/missed-calls-cost/">what missed calls cost a local service business</a> to
+    run the math with your own numbers.
+  </p>
+
+  <div class="cp-box">
+    <p>
+      <strong>Try it first.</strong> The live demo runs right in your browser — no phone number
+      needed. Tap <a href="/demo/ridgeworks/#call">Talk to the AI receptionist</a>, allow the
+      microphone, and tell it about your roof.
+    </p>
+  </div>
+
+  <h2>Related systems</h2>
+  <ul>
+    <li><a href="/missed-call-textback/">Missed-call text-back</a> — if you'd rather text back than answer.</li>
+    <li><a href="/quote-follow-up/">Quote follow-up automation</a> — chase the quotes that go quiet.</li>
+    <li><a href="/lead-intake/">Lead intake</a> — turn a form submit into a sheet row, team alert and confirmation email.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <div class="cp-faq">
+    <div>
+      <h3>Does it replace my phone line?</h3>
+      <p>No. It can answer missed and after-hours calls alongside your existing line, or be wired to answer all calls depending on your setup.</p>
+    </div>
+    <div>
+      <h3>Does it work for my trade?</h3>
+      <p>The demo runs a roofing script, but the same build fits HVAC, plumbing, remodeling, clinics and other local service businesses — we configure the questions and quote rules for your work.</p>
+    </div>
+    <div>
+      <h3>Where does the call data go?</h3>
+      <p>Into your accounts: Retell for the voice call, n8n for routing, Gmail for summaries and Google Sheets for the log. You own them.</p>
+    </div>
+    <div>
+      <h3>How long does a build take?</h3>
+      <p>Once your scripts, phone number and access are ready, a first working version is usually live in about a week.</p>
+    </div>
+  </div>
+</ContentPage>

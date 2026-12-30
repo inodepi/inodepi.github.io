@@ -1,0 +1,98 @@
+---
+import ContentPage from '../../components/ContentPage.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'A 3-message quote follow-up sequence that gets replies',
+  description:
+    'Three short, plain-text follow-up emails to send on day 2, 5 and 10 after a quote — with copy you can adapt for your trade.',
+  datePublished: '2026-12-30',
+  dateModified: '2026-12-30',
+  author: { '@type': 'Person', name: 'Christian John Vallejos', url: 'https://inodepi.dev/' },
+  publisher: { '@type': 'Organization', name: 'inodepi', url: 'https://inodepi.dev/' },
+  mainEntityOfPage: 'https://inodepi.dev/guides/quote-follow-up-sequence/',
+};
+---
+
+<ContentPage
+  title="Quote Follow-Up Sequence: 3 Emails That Get Replies | inodepi"
+  description="Three short follow-up emails to send on day 2, 5 and 10 after a quote — with plain-text templates you can adapt for your trade."
+  kicker="Guide"
+  heading="A 3-message quote follow-up sequence that gets replies"
+  lede="Most quiet quotes aren't a no. Three short emails in the same thread — day 2, 5 and 10 — keep the conversation open without sounding pushy."
+  jsonLd={jsonLd}
+>
+  <p>
+    The goal isn't to “check in.” It's to make it easy for the customer to either move forward
+    or say no, so you stop chasing the wrong ones. Keep each message short, plain text, and
+    in the original thread.
+  </p>
+
+  <h2>Day 2 — make it easy to respond</h2>
+  <div class="cp-box">
+    <p>
+      <strong>Subject:</strong> Re: &#123;your original subject&#125;<br />
+      Hi &#123;first name&#125;,
+    </p>
+    <p>
+      Just checking you saw the quote for &#123;job description&#125;. Is there anything you'd like
+      changed or clarified?
+    </p>
+    <p>
+      If it's easier, reply with a date that works and I'll get you on the schedule.
+    </p>
+  </div>
+  <p>
+    One question. No discount, no pressure. The reply can be a yes, a question, or a no — all
+    three are useful.
+  </p>
+
+  <h2>Day 5 — offer a smaller next step</h2>
+  <div class="cp-box">
+    <p>
+      <strong>Subject:</strong> Re: &#123;your original subject&#125;<br />
+      Hi &#123;first name&#125;,
+    </p>
+    <p>
+      Following up on the &#123;job&#125; quote. If the timing isn't right, no problem — would it help if
+      I held the price for a couple of weeks, or called to talk through the options?
+    </p>
+  </div>
+  <p>
+    Give them a lower-commitment way to stay in touch. "Hold the price" or "a quick call" is
+    easier to answer than "are you ready to book?"
+  </p>
+
+  <h2>Day 10 — close the loop politely</h2>
+  <div class="cp-box">
+    <p>
+      <strong>Subject:</strong> Re: &#123;your original subject&#125;<br />
+      Hi &#123;first name&#125;,
+    </p>
+    <p>
+      Last note from me on this one — should I close the file for now, or keep the quote open
+      for when you're ready?
+    </p>
+  </div>
+  <p>
+    A clear close gives permission to say no, which often gets a real answer. If they say "not
+    now", mark it closed and move on.
+  </p>
+
+  <h2>Rules that matter more than the copy</h2>
+  <ul>
+    <li><strong>Same thread.</strong> Reply in the original email thread so the context is right there.</li>
+    <li><strong>Stop on reply.</strong> The sequence must end the moment the customer answers — even if the answer is "not interested."</li>
+    <li><strong>Send from your own inbox.</strong> Plain text, signed by a real person, no tracking pixels or marketing template.</li>
+    <li><strong>Honor opt-outs.</strong> If someone asks you to stop, stop, and note it on the record.</li>
+    <li><strong>Keep it accurate.</strong> Don't invent scarcity or discounts you wouldn't honor.</li>
+  </ul>
+
+  <h2>Automate the chasing, not the relationship</h2>
+  <p>
+    The <a href="/quote-follow-up/">quote follow-up automation</a> sends these three touches
+    from your own Gmail, stops on reply and alerts you when someone responds. You can see a
+    sample thread in the <a href="/demo/ridgeworks/#followup">Ridgeworks follow-up demo</a>.
+  </p>
+</ContentPage>

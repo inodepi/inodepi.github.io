@@ -12,6 +12,11 @@ const PAGES = [
   ['ar-invoice-reminder/index.html', 'AR Invoice Reminder'],
   ['voice-receptionist/index.html', 'AI Voice Receptionist'],
   ['websites/index.html', 'Websites'],
+  ['ai-receptionist/index.html', 'AI receptionist'],
+  ['missed-call-textback/index.html', 'Missed-call text-back'],
+  ['quote-follow-up/index.html', 'Quote follow-up'],
+  ['guides/missed-calls-cost/index.html', 'What missed calls cost'],
+  ['guides/quote-follow-up-sequence/index.html', 'quote follow-up sequence'],
 ] as const;
 
 for (const [file, needle] of PAGES) {
@@ -42,6 +47,22 @@ test('sitemap carries priority and video entries', () => {
   assert.match(xml, /<priority>1\.0<\/priority>/);
   assert.match(xml, /<video:video>/);
   assert.match(xml, /<video:content_loc>/);
+});
+
+test('SEO solution and guide pages carry schema and appear in the sitemap', () => {
+  assert.match(read('ai-receptionist/index.html'), /"@type":"Service"/);
+  assert.match(read('missed-call-textback/index.html'), /"@type":"Service"/);
+  assert.match(read('quote-follow-up/index.html'), /"@type":"Service"/);
+  assert.match(read('guides/missed-calls-cost/index.html'), /"@type":"Article"/);
+  assert.match(read('guides/quote-follow-up-sequence/index.html'), /"@type":"Article"/);
+  const xml = read('sitemap-0.xml');
+  for (const path of ['/ai-receptionist/', '/missed-call-textback/', '/quote-follow-up/', '/guides/missed-calls-cost/', '/guides/quote-follow-up-sequence/']) {
+    assert.ok(xml.includes(`https://inodepi.dev${path}`), `sitemap includes ${path}`);
+  }
+  const home = read('index.html');
+  for (const href of ['/ai-receptionist/', '/missed-call-textback/', '/quote-follow-up/', '/guides/missed-calls-cost/', '/guides/quote-follow-up-sequence/']) {
+    assert.ok(home.includes(`href="${href}"`), `homepage links to ${href}`);
+  }
 });
 
 test('llms.txt exists and names the builds', () => {

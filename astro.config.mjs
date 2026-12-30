@@ -66,6 +66,8 @@ const BUILD_PAGES = {
   },
 };
 
+const SOLUTION_PAGES = ['/ai-receptionist/', '/missed-call-textback/', '/quote-follow-up/'];
+
 export default defineConfig({
   site: SITE,
   output: 'static',
@@ -110,6 +112,10 @@ export default defineConfig({
 
         if (path === '/websites/') {
           return { ...item, lastmod: BUILD_DATE, changefreq: 'monthly', priority: 0.8 };
+        }
+
+        if (SOLUTION_PAGES.includes(path)) {
+          return { ...item, lastmod: BUILD_DATE, changefreq: 'monthly', priority: 0.7 };
         }
 
         return { ...item, lastmod: BUILD_DATE, changefreq: 'monthly', priority: 0.6 };

@@ -41,6 +41,9 @@ npm test
   about, contact.
 - **Case studies** — `/lead-intake/`, `/lead-enrichment/`, `/dead-lead-retrieval/`,
   `/ar-invoice-reminder/`, `/voice-receptionist/`.
+- **Services** — `/ai-receptionist/`, `/missed-call-textback/`, `/quote-follow-up/`; linked
+  from the homepage services strip.
+- **Guides** — `/guides/missed-calls-cost/`, `/guides/quote-follow-up-sequence/`.
 - **Websites** — `/websites/` lists the five concept website builds; each demo lives under
   `/demo/<slug>/` and is `noindex`.
 - **Privacy** — `/privacy/` covers the demo form, live AI call and Zoho Calendar booking.
