@@ -16,15 +16,15 @@ const faqs = [
   },
   {
     q: 'Can it confirm the exact price?',
-    a: 'No. It gives honest rough local ranges only. Christian confirms the exact scope and quote on the callback.',
+    a: 'No. It gives honest rough local ranges only. I-node-Pi confirms the exact scope and quote on the callback.',
   },
   {
     q: 'What happens after the call?',
-    a: 'The call is summarized and sent to Christian on Telegram and Gmail with the details you gave. If you left an email and the call went through, you get a short confirmation too.',
+    a: 'The call is summarized and sent to I-node-Pi on Telegram and Gmail with the details you gave. If you left an email and the call went through, you get a short confirmation too.',
   },
   {
     q: 'Can I have this for my business?',
-    a: 'Yes. Email Christian and mention your business type and how you want calls handled — English, Tagalog, or both.',
+    a: 'Yes. Email I-node-Pi and mention your business type and how you want calls handled — English, Tagalog, or both.',
   },
 ];
 ---
@@ -123,7 +123,7 @@ const faqs = [
         <article class="feature-card">
           <span class="feature-num">03</span>
           <h3>Takes the callback</h3>
-          <p>Name, business, number, best time to call, and a short note — then sends it straight to Christian.</p>
+          <p>Name, business, number, best time to call, and a short note — then sends it straight to I-node-Pi.</p>
         </article>
       </div>
     </div>
@@ -140,7 +140,7 @@ const faqs = [
           the caller gets a short confirmation too.
         </p>
         <ul class="check-list">
-          <li>Telegram alert to Christian</li>
+          <li>Telegram alert to I-node-Pi</li>
           <li>Gmail summary with transcript</li>
           <li>Optional caller confirmation email</li>
         </ul>
@@ -230,7 +230,7 @@ const faqs = [
         </p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-solid" href={`mailto:${siteConfig.email}?subject=AI%20receptionist%20for%20my%20business`}>Email Christian</a>
+        <a class="btn btn-solid" href={`mailto:${siteConfig.email}?subject=AI%20receptionist%20for%20my%20business`}>Email I-node-Pi</a>
         <a class="btn btn-line" href="#try">Try the demo again</a>
       </div>
     </div>
@@ -298,7 +298,7 @@ const faqs = [
           });
           client.on('call_ended', () => {
             callId = null;
-            setStatus('Call ended — salamat! Your details were sent to Christian.', '');
+            setStatus('Call ended — salamat! Your details were sent to I-node-Pi.', '');
             resetBtn();
           });
           client.on('error', (err) => {
