@@ -96,7 +96,7 @@ test('bilingual receptionist demo builds with live call, rough prices, and no fi
     'inodepi-receptionist-web-call',
     'Live demo',
     'English at Tagalog',
-    'Kausapin mo',
+    'Talk to Jessa',
     '₱8k–₱12k',
     '₱15k–₱25k',
     'Taglish',
@@ -136,7 +136,7 @@ test('homepage is a portfolio with no sales funnel or extras', () => {
   assert.match(html, /data-booking-id/, 'themed Zoho booking widget is present');
   assert.match(html, /n8n-production-a6b8e1f9\.up\.railway\.app\/webhook\/inodepi-zoho-booking/, 'booking proxy URL is present');
   assert.match(html, /AI receptionist \+ follow-up systems for local service businesses/, 'positioning hero is present');
-  assert.match(html, /href="\/demo\/receptionist\/#try"[^>]*>Talk to my AI receptionist/, 'hero links straight to the live bilingual receptionist');
+  assert.match(html, /href="\/demo\/receptionist\/#try"[^>]*>Talk to Jessa/, 'hero links straight to the live bilingual receptionist');
   assert.ok(html.indexOf('node/voice-receptionist') < html.indexOf('node/ai-lead-enrichment'), 'voice receptionist card sits first');
   for (const gone of ['id="pricing"', '$599', '$399', '$1,799', 'extras/', 'cal.com', 'Cal.com']) {
     assert.ok(!html.includes(gone), `homepage excludes ${gone}`);
