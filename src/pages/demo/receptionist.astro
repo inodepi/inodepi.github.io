@@ -1,9 +1,8 @@
 ---
-import '@fontsource-variable/bricolage-grotesque';
-import DemoLayout from '../../layouts/DemoLayout.astro';
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import ReceptionistCall from '../../components/ReceptionistCall.astro';
 import { siteConfig } from '../../data/projects';
-
-const tokenUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/inodepi-receptionist-web-call';
 const prompts = ['What does inodepi do?', 'Magkano po?', 'Book a callback'];
 const faqs = [
   {
@@ -29,27 +28,11 @@ const faqs = [
 ];
 ---
 
-<DemoLayout
+<Base
   title="inodepi — talk to my AI receptionist"
   description="A live English and Tagalog AI receptionist demo for inodepi. Ask about services, get a rough local price range, or leave a callback request."
-  kind="live demo"
-  liveCall
+  noindex
 >
-  <header class="site-head">
-    <div class="wrap head-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">i</span>
-        <span class="brand-name">inodepi</span>
-      </a>
-      <nav class="head-nav" aria-label="Main">
-        <a href="#try">Try it</a>
-        <a href="#prices">Prices</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <a class="head-cta" href={`mailto:${siteConfig.email}?subject=AI%20receptionist%20for%20my%20business`}>Message me</a>
-    </div>
-  </header>
-
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -65,41 +48,16 @@ const faqs = [
           <li>Microphone needed</li>
         </ul>
         <div class="hero-cta">
-          <a class="btn btn-solid" href="#try">Start test call</a>
-          <a class="btn btn-line" href="#prices">See rough prices</a>
+          <a class="btn btn-primary" href="#try">Start test call</a>
+          <a class="btn btn-secondary" href="#prices">See rough prices</a>
         </div>
       </div>
 
-      <div class="call-card" id="try">
-        <div class="call-head">
-          <span class="call-kicker"><span class="live-dot" aria-hidden="true"></span>Live browser call</span>
-          <span class="call-lang">EN · FIL</span>
-        </div>
-        <div class="webcall" data-webcall data-token-url={tokenUrl}>
-          <label class="mic-label" for="receptionist-mic">Microphone</label>
-          <select class="mic-select" id="receptionist-mic" data-webcall-mic>
-            <option value="">Default microphone</option>
-          </select>
-          <button type="button" class="call-btn" data-webcall-btn>Start test call</button>
-          <p class="call-status" data-webcall-status role="status" aria-live="polite">
-            Takes 1–2 minutes · allow mic access when asked
-          </p>
-        </div>
-
-        <div class="try-ask">
-          <p class="try-label">Try asking</p>
-          <ul class="chips">
-            {prompts.map((prompt) => (
-              <li>{prompt}</li>
-            ))}
-          </ul>
-        </div>
-
-        <p class="call-note">
-          Demo calls are recorded and summarized so I can follow up. Please don't share sensitive
-          information.
-        </p>
-      </div>
+      <ReceptionistCall
+        id="try"
+        prompts={prompts}
+        note="Demo calls are recorded and summarized so I can follow up. Please don't share sensitive information."
+      />
     </div>
   </section>
 
@@ -230,125 +188,26 @@ const faqs = [
         </p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-solid" href={`mailto:${siteConfig.email}?subject=AI%20receptionist%20for%20my%20business`}>Email I-node-Pi</a>
-        <a class="btn btn-line" href="#try">Try the demo again</a>
+        <a class="btn btn-primary" href={`mailto:${siteConfig.email}?subject=AI%20receptionist%20for%20my%20business`}>Email I-node-Pi</a>
+        <a class="btn btn-secondary" href="#try">Try the demo again</a>
       </div>
     </div>
   </section>
-</DemoLayout>
-
-<script is:inline type="module">
-  const root = document.querySelector('[data-webcall]');
-  if (root) {
-    const btn = root.querySelector('[data-webcall-btn]');
-    const statusEl = root.querySelector('[data-webcall-status]');
-    const micSel = root.querySelector('[data-webcall-mic]');
-    const tokenUrl = root.getAttribute('data-token-url');
-    let client = null;
-    let callId = null;
-
-    const setStatus = (text, state) => {
-      if (!statusEl) return;
-      statusEl.textContent = text;
-      if (state) statusEl.setAttribute('data-state', state);
-      else statusEl.removeAttribute('data-state');
-    };
-    const resetBtn = () => {
-      if (!btn) return;
-      btn.disabled = false;
-      btn.classList.remove('is-live');
-      btn.textContent = 'Start test call';
-    };
-
-    (async () => {
-      try {
-        const devices = await navigator.mediaDevices.enumerateDevices();
-        const inputs = devices.filter((d) => d.kind === 'audioinput' && !/monitor of|loopback/i.test(d.label || ''));
-        if (micSel && inputs.length) {
-          micSel.innerHTML = '';
-          for (const d of inputs) {
-            const option = document.createElement('option');
-            option.value = d.deviceId;
-            option.textContent = d.label || 'Microphone';
-            micSel.appendChild(option);
-          }
-        }
-      } catch (e) {}
-    })();
-
-    btn?.addEventListener('click', async () => {
-      if (callId) {
-        try { client?.stopCall(); } catch (e) {}
-        return;
-      }
-      btn.disabled = true;
-      setStatus('Connecting…', '');
-      try {
-        if (!client) {
-          const mod = await import('https://esm.sh/retell-client-js-sdk@3.0.3');
-          client = new mod.RetellWebClient();
-          client.on('call_started', () => {
-            setStatus('Live — speak normally, the agent hears you.', 'live');
-            btn.disabled = false;
-            btn.classList.add('is-live');
-            btn.textContent = 'End call';
-          });
-          client.on('call_ready', () => {
-            client.startAudioPlayback().catch(() => setStatus('Tap the page to enable sound.', ''));
-          });
-          client.on('call_ended', () => {
-            callId = null;
-            setStatus('Call ended — salamat! Your details were sent to I-node-Pi.', '');
-            resetBtn();
-          });
-          client.on('error', (err) => {
-            callId = null;
-            setStatus('Call error: ' + (err?.message || 'could not connect') + '. Try again.', 'err');
-            resetBtn();
-          });
-        }
-        const res = await fetch(tokenUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: '{}',
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.accessToken) throw new Error(data.message || 'could not start call');
-        callId = data.callId;
-        const micId = micSel?.value || '';
-        await client.startCall({
-          accessToken: data.accessToken,
-          callId: data.callId,
-          transport: data.transport,
-          iceServers: data.iceServers,
-          captureDeviceId: micId || undefined,
-        });
-        btn.disabled = false;
-        btn.classList.add('is-live');
-        btn.textContent = 'End call';
-      } catch (err) {
-        callId = null;
-        const msg = err && err.message ? err.message : '';
-        setStatus(/too many|only accepts/i.test(msg) ? msg : 'Could not start the call. Allow microphone access and try again.', 'err');
-        resetBtn();
-      }
-    });
-  }
-</script>
+<Footer slot="footer" />
+</Base>
 
 <style is:global>
   :root {
-    color-scheme: light;
-    --d-bg: #f6f0e4;
-    --d-surface: #fffdf8;
-    --d-ink: #17231d;
-    --d-muted: #5d6b63;
-    --d-line: #ddd2bf;
-    --d-accent: #c56a2b;
-    --d-accent-ink: #fffdf8;
+    --d-bg: var(--bg);
+    --d-surface: var(--panel);
+    --d-ink: var(--ink);
+    --d-muted: var(--ink-soft);
+    --d-line: var(--line);
+    --d-accent: var(--accent);
+    --d-accent-ink: var(--accent-ink);
     --d-radius: 16px;
-    --d-display: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;
-    --d-body: 'Inter Variable', system-ui, sans-serif;
+    --d-display: var(--font-display);
+    --d-body: var(--font-body);
   }
 </style>
 
@@ -359,66 +218,6 @@ const faqs = [
   }
   @media (min-width: 768px) {
     .wrap { width: min(1120px, 100% - 5rem); }
-  }
-
-  .site-head {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    border-bottom: 1px solid var(--d-line);
-    background: color-mix(in srgb, var(--d-bg) 90%, transparent);
-    backdrop-filter: blur(10px);
-  }
-  .head-inner {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    min-height: 4rem;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    font-size: 1.1rem;
-  }
-  .brand-mark {
-    display: grid;
-    place-items: center;
-    width: 1.9rem;
-    height: 1.9rem;
-    border-radius: 999px;
-    background: var(--d-ink);
-    color: var(--d-bg);
-    font-family: var(--d-display);
-    font-size: 1.1rem;
-    line-height: 1;
-  }
-  .head-nav {
-    display: none;
-    gap: 1.25rem;
-    margin-left: auto;
-    font-size: 0.9rem;
-    color: var(--d-muted);
-  }
-  .head-nav a:hover { color: var(--d-ink); }
-  .head-cta {
-    margin-left: auto;
-    padding: 0.55rem 0.9rem;
-    border: 1px solid var(--d-ink);
-    border-radius: 999px;
-    font-size: 0.83rem;
-    font-weight: 600;
-    transition: background 150ms ease, color 150ms ease;
-  }
-  .head-cta:hover {
-    background: var(--d-ink);
-    color: var(--d-bg);
-  }
-  @media (min-width: 720px) {
-    .head-nav { display: flex; margin-left: auto; }
-    .head-cta { margin-left: 0; }
   }
 
   .hero {
@@ -448,8 +247,8 @@ const faqs = [
     width: 0.55rem;
     height: 0.55rem;
     border-radius: 999px;
-    background: #2e9d63;
-    box-shadow: 0 0 0 4px color-mix(in srgb, #2e9d63 20%, transparent);
+    background: var(--node-teal);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--node-teal) 20%, transparent);
     flex: none;
   }
   h1 {
@@ -482,120 +281,6 @@ const faqs = [
     color: var(--d-muted);
   }
   .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.9rem;
-    padding: 0.7rem 1.15rem;
-    border-radius: 999px;
-    font-weight: 650;
-    font-size: 0.92rem;
-    transition: transform 150ms ease, background 150ms ease, color 150ms ease;
-  }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-solid { background: var(--d-ink); color: var(--d-bg); }
-  .btn-solid:hover { background: var(--d-accent); color: var(--d-accent-ink); }
-  .btn-line { border: 1px solid var(--d-line); background: transparent; }
-  .btn-line:hover { border-color: var(--d-ink); }
-
-  .call-card {
-    position: relative;
-    display: grid;
-    gap: 1.2rem;
-    padding: clamp(1.25rem, 3vw, 1.75rem);
-    border: 1px solid var(--d-line);
-    border-radius: 1.25rem;
-    background:
-      radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, #e6b27a 22%, transparent), transparent 55%),
-      var(--d-surface);
-    box-shadow: 0 24px 60px -42px rgba(23, 35, 29, 0.55);
-  }
-  .call-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--d-line);
-  }
-  .call-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.82rem;
-    font-weight: 650;
-  }
-  .call-lang {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--d-muted);
-  }
-  .webcall { display: grid; gap: 0.7rem; }
-  .mic-label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--d-muted);
-  }
-  .mic-select {
-    width: 100%;
-    min-height: 2.5rem;
-    padding: 0.5rem 0.7rem;
-    border: 1px solid var(--d-line);
-    border-radius: 0.65rem;
-    background: var(--d-bg);
-    color: var(--d-ink);
-    font: inherit;
-    font-size: 0.85rem;
-  }
-  .call-btn {
-    min-height: 3.6rem;
-    border: 0;
-    border-radius: 0.9rem;
-    background: var(--d-ink);
-    color: var(--d-bg);
-    font: inherit;
-    font-weight: 700;
-    font-size: 1.05rem;
-    cursor: pointer;
-    transition: background 150ms ease, transform 150ms ease;
-  }
-  .call-btn:hover:not(:disabled) { background: var(--d-accent); color: var(--d-accent-ink); transform: translateY(-1px); }
-  .call-btn:disabled { opacity: 0.65; cursor: wait; }
-  .call-btn.is-live { background: #a43b2e; color: #fff7f2; }
-  .call-status {
-    min-height: 1.4rem;
-    margin: 0;
-    font-size: 0.8rem;
-    color: var(--d-muted);
-  }
-  .call-status[data-state="live"] { color: #25764a; font-weight: 600; }
-  .call-status[data-state="err"] { color: #a43b2e; }
-  .try-ask {
-    display: grid;
-    gap: 0.55rem;
-    padding-top: 0.2rem;
-  }
-  .try-label {
-    margin: 0;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--d-muted);
-  }
-  .call-note {
-    margin: 0;
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--d-line);
-    font-size: 0.78rem;
-    line-height: 1.5;
-    color: var(--d-muted);
-  }
 
   .section { padding-block: clamp(3.5rem, 7vw, 6rem); }
   .section-head {
@@ -662,15 +347,15 @@ const faqs = [
     border: 1px solid var(--d-line);
     border-radius: 1.1rem;
     background: var(--d-surface);
-    box-shadow: 0 20px 50px -38px rgba(23, 35, 29, 0.5);
+    box-shadow: var(--shadow);
     transform: rotate(1.1deg);
   }
   .sample-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
   .sample-badge {
     padding: 0.25rem 0.55rem;
     border-radius: 999px;
-    background: #e7f4ec;
-    color: #25764a;
+    background: color-mix(in srgb, var(--node-teal) 16%, transparent);
+    color: var(--node-teal);
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -708,7 +393,7 @@ const faqs = [
     border-radius: 1rem;
     background: var(--d-surface);
   }
-  .price-card-featured { border-color: var(--d-ink); box-shadow: 0 18px 50px -38px rgba(23, 35, 29, 0.55); }
+  .price-card-featured { border-color: var(--d-ink); box-shadow: var(--shadow); }
   .price-label { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--d-muted); }
   .price-card h3 { font-size: clamp(1.7rem, 3vw, 2.25rem); }
   .price-card h3 span { font-family: var(--d-body); font-size: 0.72rem; font-weight: 600; letter-spacing: 0; color: var(--d-muted); }
@@ -738,19 +423,19 @@ const faqs = [
     gap: 1.5rem;
     align-items: center;
     padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--d-line);
     border-radius: 1.25rem;
-    background: var(--d-ink);
-    color: var(--d-bg);
+    background:
+      radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--d-accent) 16%, transparent), transparent 55%),
+      var(--d-surface);
+    color: var(--d-ink);
+    box-shadow: var(--shadow);
   }
   @media (min-width: 820px) {
     .cta-box { grid-template-columns: 1fr auto; gap: 2.5rem; }
   }
-  .cta-box .kicker { color: #e8aa70; }
+  .cta-box .kicker { color: var(--d-accent); }
   .cta-box h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
-  .cta-box p { margin: 0.7rem 0 0; max-width: 36rem; color: color-mix(in srgb, var(--d-bg) 75%, transparent); line-height: 1.55; }
+  .cta-box p { margin: 0.7rem 0 0; max-width: 36rem; color: var(--d-muted); line-height: 1.55; }
   .cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .cta-box .btn-solid { background: var(--d-bg); color: var(--d-ink); }
-  .cta-box .btn-solid:hover { background: #e8aa70; color: var(--d-ink); }
-  .cta-box .btn-line { border-color: color-mix(in srgb, var(--d-bg) 35%, transparent); color: var(--d-bg); }
-  .cta-box .btn-line:hover { border-color: var(--d-bg); }
 </style>

@@ -106,7 +106,11 @@ test('bilingual receptionist demo builds with live call, rough prices, and no fi
   }
   assert.match(html, /name="robots" content="noindex, nofollow"/);
   assert.doesNotMatch(html, /Fictional/);
-  assert.match(read('index.html'), /\/demo\/receptionist\/#try/);
+  assert.match(html, /class="site-header"/, 'demo page uses the main site header/theme');
+  assert.match(html, /data-theme-toggle/, 'demo page has the site theme toggle');
+  const home = read('index.html');
+  assert.match(home, /\/demo\/receptionist\/#try/);
+  assert.match(home, /data-webcall/, 'homepage hero includes the live call widget');
 });
 
 test('Ridgeline roofing demo builds, is noindex, and is linked from homepage and websites', () => {

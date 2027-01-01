@@ -1,0 +1,265 @@
+---
+interface Props {
+  id?: string;
+  prompts?: string[];
+  note?: string;
+  compact?: boolean;
+}
+
+const { id, prompts = [], note = '', compact = false } = Astro.props;
+const tokenUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/inodepi-receptionist-web-call';
+const micId = `receptionist-mic-${id ?? 'hero'}`;
+---
+
+<div class:list={['rc', compact && 'rc-compact']} id={id} data-webcall data-token-url={tokenUrl}>
+  <div class="rc-head">
+    <span class="rc-kicker"><span class="live-dot" aria-hidden="true"></span>Live browser call</span>
+    <span class="rc-lang">EN · FIL</span>
+  </div>
+
+  <label class="mic-label" for={micId}>Microphone</label>
+  <select class="mic-select" id={micId} data-webcall-mic>
+    <option value="">Default microphone</option>
+  </select>
+
+  <button type="button" class="rc-btn" data-webcall-btn>Start test call</button>
+  <p class="rc-status" data-webcall-status role="status" aria-live="polite">
+    Takes 1–2 minutes · allow mic access when asked
+  </p>
+
+  {prompts.length > 0 && (
+    <div class="rc-prompts">
+      <p class="rc-label">Try asking</p>
+      <ul>
+        {prompts.map((prompt) => <li>{prompt}</li>)}
+      </ul>
+    </div>
+  )}
+
+  {note && <p class="rc-note">{note}</p>}
+</div>
+
+<script is:inline type="module">
+  const root = document.querySelector('[data-webcall]');
+  if (root) {
+    const btn = root.querySelector('[data-webcall-btn]');
+    const statusEl = root.querySelector('[data-webcall-status]');
+    const micSel = root.querySelector('[data-webcall-mic]');
+    const tokenUrl = root.getAttribute('data-token-url');
+    let client = null;
+    let callId = null;
+
+    const setStatus = (text, state) => {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      if (state) statusEl.setAttribute('data-state', state);
+      else statusEl.removeAttribute('data-state');
+    };
+    const resetBtn = () => {
+      if (!btn) return;
+      btn.disabled = false;
+      btn.classList.remove('is-live');
+      btn.textContent = 'Start test call';
+    };
+
+    (async () => {
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const inputs = devices.filter((d) => d.kind === 'audioinput' && !/monitor of|loopback/i.test(d.label || ''));
+        if (micSel && inputs.length) {
+          micSel.innerHTML = '';
+          for (const d of inputs) {
+            const option = document.createElement('option');
+            option.value = d.deviceId;
+            option.textContent = d.label || 'Microphone';
+            micSel.appendChild(option);
+          }
+        }
+      } catch (e) {}
+    })();
+
+    btn?.addEventListener('click', async () => {
+      if (callId) {
+        try { client?.stopCall(); } catch (e) {}
+        return;
+      }
+      btn.disabled = true;
+      setStatus('Connecting…', '');
+      try {
+        if (!client) {
+          const mod = await import('https://esm.sh/retell-client-js-sdk@3.0.3');
+          client = new mod.RetellWebClient();
+          client.on('call_started', () => {
+            setStatus('Live — speak normally, the agent hears you.', 'live');
+            btn.disabled = false;
+            btn.classList.add('is-live');
+            btn.textContent = 'End call';
+          });
+          client.on('call_ready', () => {
+            client.startAudioPlayback().catch(() => setStatus('Tap the page to enable sound.', ''));
+          });
+          client.on('call_ended', () => {
+            callId = null;
+            setStatus('Call ended — salamat! Your details were sent to I-node-Pi.', '');
+            resetBtn();
+          });
+          client.on('error', (err) => {
+            callId = null;
+            setStatus('Call error: ' + (err?.message || 'could not connect') + '. Try again.', 'err');
+            resetBtn();
+          });
+        }
+        const res = await fetch(tokenUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: '{}',
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.accessToken) throw new Error(data.message || 'could not start call');
+        callId = data.callId;
+        const micId = micSel?.value || '';
+        await client.startCall({
+          accessToken: data.accessToken,
+          callId: data.callId,
+          transport: data.transport,
+          iceServers: data.iceServers,
+          captureDeviceId: micId || undefined,
+        });
+        btn.disabled = false;
+        btn.classList.add('is-live');
+        btn.textContent = 'End call';
+      } catch (err) {
+        callId = null;
+        const msg = err && err.message ? err.message : '';
+        setStatus(/too many|only accepts/i.test(msg) ? msg : 'Could not start the call. Allow microphone access and try again.', 'err');
+        resetBtn();
+      }
+    });
+  }
+</script>
+
+<style>
+  .rc {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+    padding: clamp(1.15rem, 2.5vw, 1.55rem);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+      radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+      var(--panel);
+    box-shadow: var(--shadow);
+  }
+  .rc-compact { gap: 0.8rem; }
+  .rc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .rc-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .live-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--node-teal);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--node-teal) 20%, transparent);
+    flex: none;
+  }
+  .rc-lang {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink-dim);
+  }
+  .mic-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .mic-select {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.85rem;
+  }
+  .rc-btn {
+    min-height: 3.4rem;
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 150ms ease, transform 150ms ease;
+  }
+  .rc-btn:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
+  .rc-btn:disabled { opacity: 0.65; cursor: wait; }
+  .rc-btn.is-live { background: var(--node-rose); color: #fff; }
+  .rc-status {
+    min-height: 1.3rem;
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+  .rc-status[data-state="live"] { color: var(--node-teal); font-weight: 600; }
+  .rc-status[data-state="err"] { color: var(--node-rose); }
+  .rc-prompts { display: grid; gap: 0.55rem; padding-top: 0.25rem; }
+  .rc-label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .rc-prompts ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rc-prompts li {
+    padding: 0.32rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel-raised);
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+  .rc-note {
+    margin: 0;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--ink-dim);
+  }
+</style>
