@@ -8,11 +8,13 @@ interface Props {
   kind: string;
   /** Set on the one demo whose form is wired to a live test workflow. */
   liveForm?: boolean;
+  /** Set on the live inodepi receptionist demo. */
+  liveCall?: boolean;
   /** Social card image path for this demo. */
   ogImage?: string;
 }
 
-const { title, description, kind, liveForm = false, ogImage } = Astro.props;
+const { title, description, kind, liveForm = false, liveCall = false, ogImage } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(ogImage ?? '/og.png', Astro.site).href;
@@ -44,8 +46,17 @@ const socialImage = new URL(ogImage ?? '/og.png', Astro.site).href;
     <a class="demo-skip" href="#main">Skip to content</a>
 
     <div class="demo-ribbon">
-      <span class="demo-ribbon-tag">Demo build</span>
-      <span>Fictional {kind} · site and workflows by <a href={`${base}websites/`}>inodepi</a></span>
+      {liveCall ? (
+        <>
+          <span class="demo-ribbon-tag">Live demo</span>
+          <span>inodepi's AI receptionist · site and workflows by <a href={`${base}websites/`}>inodepi</a></span>
+        </>
+      ) : (
+        <>
+          <span class="demo-ribbon-tag">Demo build</span>
+          <span>Fictional {kind} · site and workflows by <a href={`${base}websites/`}>inodepi</a></span>
+        </>
+      )}
     </div>
 
     <main id="main">
@@ -53,7 +64,14 @@ const socialImage = new URL(ogImage ?? '/og.png', Astro.site).href;
     </main>
 
     <footer class="demo-foot">
-      {liveForm ? (
+      {liveCall ? (
+        <p>
+          This is a live demo: the browser test call is answered by inodepi's AI receptionist and
+          sends a call summary to inodepi. Calls are recorded and transcribed for the demo — please
+          don't share sensitive information. Price ranges shown are rough local estimates, not a
+          final quote. See the <a href={`${base}privacy/`}>privacy notice</a>.
+        </p>
+      ) : liveForm ? (
         <p>
           A concept build for a fictional business. Every detail on this page is sample content,
           except the live demo parts: the estimate form writes to inodepi's test workflow, and

@@ -1,0 +1,756 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import { siteConfig } from '../../data/projects';
+
+const tokenUrl = 'https://n8n-production-a6b8e1f9.up.railway.app/webhook/inodepi-receptionist-web-call';
+const prompts = ['What does inodepi do?', 'Magkano po?', 'Book a callback'];
+const faqs = [
+  {
+    q: 'Is this really an AI?',
+    a: 'Yes. It is a Retell voice agent with a bilingual prompt. It tells you at the start that it is an AI receptionist and that the demo call is recorded so it can send a summary.',
+  },
+  {
+    q: 'Does it speak Tagalog and English?',
+    a: 'Yes. It starts in English, switches when you speak Tagalog, and handles natural Taglish the way most local callers actually talk. Use whichever feels comfortable.',
+  },
+  {
+    q: 'Can it confirm the exact price?',
+    a: 'No. It gives honest rough local ranges only. Christian confirms the exact scope and quote on the callback.',
+  },
+  {
+    q: 'What happens after the call?',
+    a: 'The call is summarized and sent to Christian on Telegram and Gmail with the details you gave. If you left an email and the call went through, you get a short confirmation too.',
+  },
+  {
+    q: 'Can I have this for my business?',
+    a: 'Yes. Email Christian and mention your business type and how you want calls handled — English, Tagalog, or both.',
+  },
+];
+---
+
+<DemoLayout
+  title="inodepi — talk to my AI receptionist"
+  description="A live English and Tagalog AI receptionist demo for inodepi. Ask about services, get a rough local price range, or leave a callback request."
+  kind="live demo"
+  liveCall
+>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">i</span>
+        <span class="brand-name">inodepi</span>
+      </a>
+      <nav class="head-nav" aria-label="Main">
+        <a href="#try">Try it</a>
+        <a href="#prices">Prices</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="head-cta" href={`mailto:${siteConfig.email}?subject=AI%20receptionist%20for%20my%20business`}>Message me</a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Live demo · English at Tagalog</p>
+        <h1>Kausapin mo ang<br />AI receptionist ko.</h1>
+        <p class="hero-lede">
+          Ask what inodepi builds, get a rough local price, or leave a callback request. It talks
+          English, Tagalog, or Taglish — the way local callers actually speak.
+        </p>
+        <ul class="hero-points">
+          <li>Answers in your browser</li>
+          <li>1–2 minutes</li>
+          <li>Microphone needed</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#try">Start test call</a>
+          <a class="btn btn-line" href="#prices">See rough prices</a>
+        </div>
+      </div>
+
+      <div class="call-card" id="try">
+        <div class="call-head">
+          <span class="call-kicker"><span class="live-dot" aria-hidden="true"></span>Live browser call</span>
+          <span class="call-lang">EN · FIL</span>
+        </div>
+        <div class="webcall" data-webcall data-token-url={tokenUrl}>
+          <label class="mic-label" for="receptionist-mic">Microphone</label>
+          <select class="mic-select" id="receptionist-mic" data-webcall-mic>
+            <option value="">Default microphone</option>
+          </select>
+          <button type="button" class="call-btn" data-webcall-btn>Start test call</button>
+          <p class="call-status" data-webcall-status role="status" aria-live="polite">
+            Takes 1–2 minutes · allow mic access when asked
+          </p>
+        </div>
+
+        <div class="try-ask">
+          <p class="try-label">Try asking</p>
+          <ul class="chips">
+            {prompts.map((prompt) => (
+              <li>{prompt}</li>
+            ))}
+          </ul>
+        </div>
+
+        <p class="call-note">
+          Demo calls are recorded and summarized so I can follow up. Please don't share sensitive
+          information.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="what">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">What it handles</p>
+        <h2>Like a receptionist who never misses a call.</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-num">01</span>
+          <h3>Answers the basics</h3>
+          <p>What inodepi builds, how projects start, and whether the AI receptionist fits a local business.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">02</span>
+          <h3>Gives a rough price</h3>
+          <p>A plain local range for a receptionist or a website, then explains the exact quote comes after a short call.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-num">03</span>
+          <h3>Takes the callback</h3>
+          <p>Name, business, number, best time to call, and a short note — then sends it straight to Christian.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section after" id="after">
+    <div class="wrap after-grid">
+      <div class="after-copy">
+        <p class="kicker">After the call</p>
+        <h2>You get a callback.<br />I get the details.</h2>
+        <p>
+          Every demo call sends a Telegram alert and a Gmail summary with the caller details, the
+          language they used, and what they need. If an email was left and the call went through,
+          the caller gets a short confirmation too.
+        </p>
+        <ul class="check-list">
+          <li>Telegram alert to Christian</li>
+          <li>Gmail summary with transcript</li>
+          <li>Optional caller confirmation email</li>
+        </ul>
+      </div>
+
+      <figure class="sample-card" aria-label="Sample Telegram alert after a demo call">
+        <div class="sample-top">
+          <span class="sample-badge">Telegram alert</span>
+          <span class="sample-time">sample</span>
+        </div>
+        <p class="sample-title">New inodepi receptionist call</p>
+        <p class="sample-name">Juan Dela Cruz — Mabini Aircon</p>
+        <dl class="sample-details">
+          <div><dt>Phone</dt><dd>+63 917 123 4567</dd></div>
+          <div><dt>Needs</dt><dd>AI receptionist for missed calls</dd></div>
+          <div><dt>Callback</dt><dd>Tomorrow morning</dd></div>
+          <div><dt>Language</dt><dd>Taglish</dd></div>
+        </dl>
+        <p class="sample-msg">“Missed calls po during jobs. Gusto ko sana matry kung kaya ba i-handle yung bookings.”</p>
+        <figcaption>Sample owner notification · not a real caller</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section prices" id="prices">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Rough local prices</p>
+        <h2>Honest ballpark. Final scope on a call.</h2>
+        <p class="section-lede">
+          These are rough Philippine ranges for local small businesses, not a final quote. The agent
+          can say the same ranges on the demo call.
+        </p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card">
+          <p class="price-label">AI receptionist · starter</p>
+          <h3>₱8k–₱12k <span>setup</span></h3>
+          <p class="price-month">+ ₱4,000–₱5,000 / month</p>
+          <p>English/Tagalog answering, call summary, and callback requests.</p>
+        </article>
+        <article class="price-card price-card-featured">
+          <p class="price-label">AI receptionist · standard</p>
+          <h3>₱15k–₱25k <span>setup</span></h3>
+          <p class="price-month">+ ₱6,000–₱10,000 / month</p>
+          <p>More flows: FAQs, booking or callback flow, Telegram/Gmail/Sheets, and a PH number if needed.</p>
+        </article>
+        <article class="price-card">
+          <p class="price-label">Website</p>
+          <h3>₱15k–₱60k <span>one-time</span></h3>
+          <p class="price-month">Depends on pages and scope</p>
+          <p>A one-page site is usually ₱15k–₱30k; a 5-page business site is usually ₱30k–₱60k.</p>
+        </article>
+      </div>
+      <p class="price-note">
+        Phone number and call usage are separate if a real PH number is needed. Friends and first
+        pilot builds can ask about a smaller setup fee.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Questions</p>
+        <h2>Straight answers.</h2>
+      </div>
+      <div class="faq">
+        {faqs.map((faq) => (
+          <details>
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta" id="contact">
+    <div class="wrap cta-box">
+      <div>
+        <p class="kicker">For local service businesses</p>
+        <h2>Want this answering your calls?</h2>
+        <p>
+          Tell me your business type and whether you want English, Tagalog, or both. I’ll reply with
+          a simple next step and a time to talk.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-solid" href={`mailto:${siteConfig.email}?subject=AI%20receptionist%20for%20my%20business`}>Email Christian</a>
+        <a class="btn btn-line" href="#try">Try the demo again</a>
+      </div>
+    </div>
+  </section>
+</DemoLayout>
+
+<script is:inline type="module">
+  const root = document.querySelector('[data-webcall]');
+  if (root) {
+    const btn = root.querySelector('[data-webcall-btn]');
+    const statusEl = root.querySelector('[data-webcall-status]');
+    const micSel = root.querySelector('[data-webcall-mic]');
+    const tokenUrl = root.getAttribute('data-token-url');
+    let client = null;
+    let callId = null;
+
+    const setStatus = (text, state) => {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      if (state) statusEl.setAttribute('data-state', state);
+      else statusEl.removeAttribute('data-state');
+    };
+    const resetBtn = () => {
+      if (!btn) return;
+      btn.disabled = false;
+      btn.classList.remove('is-live');
+      btn.textContent = 'Start test call';
+    };
+
+    (async () => {
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const inputs = devices.filter((d) => d.kind === 'audioinput' && !/monitor of|loopback/i.test(d.label || ''));
+        if (micSel && inputs.length) {
+          micSel.innerHTML = '';
+          for (const d of inputs) {
+            const option = document.createElement('option');
+            option.value = d.deviceId;
+            option.textContent = d.label || 'Microphone';
+            micSel.appendChild(option);
+          }
+        }
+      } catch (e) {}
+    })();
+
+    btn?.addEventListener('click', async () => {
+      if (callId) {
+        try { client?.stopCall(); } catch (e) {}
+        return;
+      }
+      btn.disabled = true;
+      setStatus('Connecting…', '');
+      try {
+        if (!client) {
+          const mod = await import('https://esm.sh/retell-client-js-sdk@3.0.3');
+          client = new mod.RetellWebClient();
+          client.on('call_started', () => {
+            setStatus('Live — speak normally, the agent hears you.', 'live');
+            btn.disabled = false;
+            btn.classList.add('is-live');
+            btn.textContent = 'End call';
+          });
+          client.on('call_ready', () => {
+            client.startAudioPlayback().catch(() => setStatus('Tap the page to enable sound.', ''));
+          });
+          client.on('call_ended', () => {
+            callId = null;
+            setStatus('Call ended — salamat! Your details were sent to Christian.', '');
+            resetBtn();
+          });
+          client.on('error', (err) => {
+            callId = null;
+            setStatus('Call error: ' + (err?.message || 'could not connect') + '. Try again.', 'err');
+            resetBtn();
+          });
+        }
+        const res = await fetch(tokenUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: '{}',
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.accessToken) throw new Error(data.message || 'could not start call');
+        callId = data.callId;
+        const micId = micSel?.value || '';
+        await client.startCall({
+          accessToken: data.accessToken,
+          callId: data.callId,
+          transport: data.transport,
+          iceServers: data.iceServers,
+          captureDeviceId: micId || undefined,
+        });
+        btn.disabled = false;
+        btn.classList.add('is-live');
+        btn.textContent = 'End call';
+      } catch (err) {
+        callId = null;
+        const msg = err && err.message ? err.message : '';
+        setStatus(/too many|only accepts/i.test(msg) ? msg : 'Could not start the call. Allow microphone access and try again.', 'err');
+        resetBtn();
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --d-bg: #f6f0e4;
+    --d-surface: #fffdf8;
+    --d-ink: #17231d;
+    --d-muted: #5d6b63;
+    --d-line: #ddd2bf;
+    --d-accent: #c56a2b;
+    --d-accent-ink: #fffdf8;
+    --d-radius: 16px;
+    --d-display: 'Bricolage Grotesque Variable', 'Inter Variable', system-ui, sans-serif;
+    --d-body: 'Inter Variable', system-ui, sans-serif;
+  }
+</style>
+
+<style>
+  .wrap {
+    width: min(1120px, 100% - 2.5rem);
+    margin-inline: auto;
+  }
+  @media (min-width: 768px) {
+    .wrap { width: min(1120px, 100% - 5rem); }
+  }
+
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--d-line);
+    background: color-mix(in srgb, var(--d-bg) 90%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .head-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 4rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 1.1rem;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 999px;
+    background: var(--d-ink);
+    color: var(--d-bg);
+    font-family: var(--d-display);
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+  .head-nav {
+    display: none;
+    gap: 1.25rem;
+    margin-left: auto;
+    font-size: 0.9rem;
+    color: var(--d-muted);
+  }
+  .head-nav a:hover { color: var(--d-ink); }
+  .head-cta {
+    margin-left: auto;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--d-ink);
+    border-radius: 999px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    transition: background 150ms ease, color 150ms ease;
+  }
+  .head-cta:hover {
+    background: var(--d-ink);
+    color: var(--d-bg);
+  }
+  @media (min-width: 720px) {
+    .head-nav { display: flex; margin-left: auto; }
+    .head-cta { margin-left: 0; }
+  }
+
+  .hero {
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3rem, 6vw, 5rem);
+  }
+  .hero-grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.85fr); }
+  }
+  .hero-copy { display: grid; gap: 1.25rem; }
+  .eyebrow, .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--d-accent);
+  }
+  .live-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: #2e9d63;
+    box-shadow: 0 0 0 4px color-mix(in srgb, #2e9d63 20%, transparent);
+    flex: none;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--d-display);
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+  .hero-lede {
+    max-width: 34rem;
+    color: var(--d-muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.55;
+  }
+  .hero-points, .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hero-points li, .chips li {
+    padding: 0.38rem 0.7rem;
+    border: 1px solid var(--d-line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--d-surface) 70%, transparent);
+    font-size: 0.8rem;
+    color: var(--d-muted);
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.9rem;
+    padding: 0.7rem 1.15rem;
+    border-radius: 999px;
+    font-weight: 650;
+    font-size: 0.92rem;
+    transition: transform 150ms ease, background 150ms ease, color 150ms ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-solid { background: var(--d-ink); color: var(--d-bg); }
+  .btn-solid:hover { background: var(--d-accent); color: var(--d-accent-ink); }
+  .btn-line { border: 1px solid var(--d-line); background: transparent; }
+  .btn-line:hover { border-color: var(--d-ink); }
+
+  .call-card {
+    position: relative;
+    display: grid;
+    gap: 1.2rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border: 1px solid var(--d-line);
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, #e6b27a 22%, transparent), transparent 55%),
+      var(--d-surface);
+    box-shadow: 0 24px 60px -42px rgba(23, 35, 29, 0.55);
+  }
+  .call-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--d-line);
+  }
+  .call-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 650;
+  }
+  .call-lang {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--d-muted);
+  }
+  .webcall { display: grid; gap: 0.7rem; }
+  .mic-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--d-muted);
+  }
+  .mic-select {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--d-line);
+    border-radius: 0.65rem;
+    background: var(--d-bg);
+    color: var(--d-ink);
+    font: inherit;
+    font-size: 0.85rem;
+  }
+  .call-btn {
+    min-height: 3.6rem;
+    border: 0;
+    border-radius: 0.9rem;
+    background: var(--d-ink);
+    color: var(--d-bg);
+    font: inherit;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background 150ms ease, transform 150ms ease;
+  }
+  .call-btn:hover:not(:disabled) { background: var(--d-accent); color: var(--d-accent-ink); transform: translateY(-1px); }
+  .call-btn:disabled { opacity: 0.65; cursor: wait; }
+  .call-btn.is-live { background: #a43b2e; color: #fff7f2; }
+  .call-status {
+    min-height: 1.4rem;
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--d-muted);
+  }
+  .call-status[data-state="live"] { color: #25764a; font-weight: 600; }
+  .call-status[data-state="err"] { color: #a43b2e; }
+  .try-ask {
+    display: grid;
+    gap: 0.55rem;
+    padding-top: 0.2rem;
+  }
+  .try-label {
+    margin: 0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--d-muted);
+  }
+  .call-note {
+    margin: 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--d-line);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--d-muted);
+  }
+
+  .section { padding-block: clamp(3.5rem, 7vw, 6rem); }
+  .section-head {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 42rem;
+    margin-bottom: 2rem;
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--d-display);
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  h3 { margin: 0; font-family: var(--d-display); letter-spacing: -0.02em; }
+  .section-lede { margin: 0; color: var(--d-muted); line-height: 1.55; }
+
+  .feature-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 760px) {
+    .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .feature-card {
+    display: grid;
+    gap: 0.65rem;
+    padding: 1.35rem;
+    border: 1px solid var(--d-line);
+    border-radius: 1rem;
+    background: var(--d-surface);
+  }
+  .feature-num { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: var(--d-accent); }
+  .feature-card h3 { font-size: 1.25rem; }
+  .feature-card p { margin: 0; color: var(--d-muted); font-size: 0.92rem; line-height: 1.55; }
+
+  .after { background: color-mix(in srgb, var(--d-surface) 55%, transparent); border-block: 1px solid var(--d-line); }
+  .after-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .after-grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 0.85fr); gap: 4rem; }
+  }
+  .after-copy { display: grid; gap: 1.1rem; }
+  .after-copy p { margin: 0; color: var(--d-muted); line-height: 1.6; }
+  .check-list { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+  .check-list li {
+    display: flex;
+    gap: 0.55rem;
+    align-items: baseline;
+    font-size: 0.9rem;
+    font-weight: 550;
+  }
+  .check-list li::before { content: "✓"; color: var(--d-accent); font-weight: 800; }
+
+  .sample-card {
+    margin: 0;
+    display: grid;
+    gap: 0.8rem;
+    padding: 1.35rem;
+    border: 1px solid var(--d-line);
+    border-radius: 1.1rem;
+    background: var(--d-surface);
+    box-shadow: 0 20px 50px -38px rgba(23, 35, 29, 0.5);
+    transform: rotate(1.1deg);
+  }
+  .sample-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .sample-badge {
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    background: #e7f4ec;
+    color: #25764a;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .sample-time { font-size: 0.72rem; color: var(--d-muted); }
+  .sample-title { margin: 0.4rem 0 0; font-weight: 700; font-size: 0.95rem; }
+  .sample-name { margin: 0; color: var(--d-muted); font-size: 0.88rem; }
+  .sample-details { display: grid; gap: 0.35rem; margin: 0.2rem 0; }
+  .sample-details div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.5rem; font-size: 0.82rem; }
+  .sample-details dt { color: var(--d-muted); }
+  .sample-details dd { margin: 0; font-weight: 600; }
+  .sample-msg {
+    margin: 0.4rem 0 0;
+    padding: 0.75rem;
+    border-left: 3px solid var(--d-accent);
+    border-radius: 0 0.55rem 0.55rem 0;
+    background: var(--d-bg);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--d-muted);
+  }
+  .sample-card figcaption { font-size: 0.7rem; color: var(--d-muted); letter-spacing: 0.04em; }
+
+  .price-grid { display: grid; gap: 1rem; }
+  @media (min-width: 820px) {
+    .price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .price-card {
+    display: grid;
+    gap: 0.7rem;
+    align-content: start;
+    padding: 1.35rem;
+    border: 1px solid var(--d-line);
+    border-radius: 1rem;
+    background: var(--d-surface);
+  }
+  .price-card-featured { border-color: var(--d-ink); box-shadow: 0 18px 50px -38px rgba(23, 35, 29, 0.55); }
+  .price-label { margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--d-muted); }
+  .price-card h3 { font-size: clamp(1.7rem, 3vw, 2.25rem); }
+  .price-card h3 span { font-family: var(--d-body); font-size: 0.72rem; font-weight: 600; letter-spacing: 0; color: var(--d-muted); }
+  .price-month { margin: 0; font-size: 0.86rem; font-weight: 700; color: var(--d-accent); }
+  .price-card p:last-child { margin: 0; color: var(--d-muted); font-size: 0.86rem; line-height: 1.55; }
+  .price-note { margin: 1.25rem 0 0; color: var(--d-muted); font-size: 0.8rem; }
+
+  .faq { border-top: 1px solid var(--d-line); max-width: 52rem; }
+  .faq details { border-bottom: 1px solid var(--d-line); }
+  .faq summary {
+    padding: 1.1rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--d-display);
+    font-size: 1.15rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; float: right; color: var(--d-accent); font-size: 1.3rem; line-height: 1; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { margin: 0 0 1.1rem; max-width: 44rem; color: var(--d-muted); line-height: 1.6; }
+
+  .cta { padding-top: 1rem; }
+  .cta-box {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: 1.25rem;
+    background: var(--d-ink);
+    color: var(--d-bg);
+  }
+  @media (min-width: 820px) {
+    .cta-box { grid-template-columns: 1fr auto; gap: 2.5rem; }
+  }
+  .cta-box .kicker { color: #e8aa70; }
+  .cta-box h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+  .cta-box p { margin: 0.7rem 0 0; max-width: 36rem; color: color-mix(in srgb, var(--d-bg) 75%, transparent); line-height: 1.55; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .cta-box .btn-solid { background: var(--d-bg); color: var(--d-ink); }
+  .cta-box .btn-solid:hover { background: #e8aa70; color: var(--d-ink); }
+  .cta-box .btn-line { border-color: color-mix(in srgb, var(--d-bg) 35%, transparent); color: var(--d-bg); }
+  .cta-box .btn-line:hover { border-color: var(--d-bg); }
+</style>
